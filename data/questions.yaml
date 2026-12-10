@@ -390,26 +390,6 @@ questions:
     gold_sql: SELECT round(sum(cost) / 1e6, 2) FROM fct_mkt_dly WHERE src_cd IN (1, 2) AND dt BETWEEN DATE '2025-11-03' AND DATE '2026-02-01'
     trap_sql: SELECT round(sum(cost) / 1e6, 2) FROM fct_mkt_dly WHERE src_cd IN (1, 2) AND dt BETWEEN DATE '2025-10-01' AND DATE '2025-12-31'
 
-  - id: q21
-    question: Which channel group had the highest ROAS in Q1 2026, and what was it?
-    answer_type: label
-    tier: 2
-    traps: [channel groups, ROAS definition, fiscal quarter, Google cost in micros, reloaded days kept twice]
-    gold_sql: |
-      WITH grp AS (SELECT * FROM (VALUES (1, 'Paid Search'), (2, 'Paid Search'), (3, 'Paid Social'), (4, 'Paid Social'), (5, 'Paid Social'), (6, 'Online Video')) t(src_cd, grp)),
-      v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
-      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),
-      ns AS (
-        SELECT g.grp, sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS net_sales
-        FROM v LEFT JOIN r USING (ord_id) JOIN grp g ON g.src_cd = v.src_cd
-        WHERE v.ord_ts >= TIMESTAMP '2026-02-02' AND v.ord_ts < TIMESTAMP '2026-05-04' GROUP BY g.grp),
-      sp AS (
-        SELECT g.grp, sum(CASE WHEN s.src_cd IN (1, 2) THEN s.cost / 1e6 ELSE s.cost END) AS spend FROM (
-          SELECT * FROM fct_mkt_dly WHERE dt BETWEEN DATE '2026-02-02' AND DATE '2026-05-03'
-          QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1) s
-        JOIN grp g ON g.src_cd = s.src_cd GROUP BY g.grp)
-      SELECT grp, round(CAST(net_sales AS DOUBLE) / spend, 4) AS roas FROM ns JOIN sp USING (grp) ORDER BY roas DESC
-
   - id: q22
     question: How many customers have ever bought from us?
     answer_type: number

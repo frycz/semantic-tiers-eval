@@ -31,7 +31,7 @@ def test_warehouse_must_be_the_expected_build(data):
 
 
 def test_batch_refuses_uncommitted_changes(data, tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(runlog, "git_info", lambda path, ignore=None: {"commit": "abc", "dirty": True})
+    monkeypatch.setattr(runlog, "git_info", lambda path, ignore=(): {"commit": "abc", "dirty": True})
     monkeypatch.setattr(cli, "run_batch", lambda *a: pytest.fail("must not run"))
     with pytest.raises(SystemExit, match="uncommitted changes"):
         cli.main(["batch", "c01", "--tiers", "0", "--repeats", "1", "-y", "--model", "scripted",
@@ -48,8 +48,14 @@ def test_git_info_leaves_out_the_run_logs(tmp_path):
     subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
     subprocess.run(["git", "-C", str(repo), "commit", "-qm", "init"], check=True)
     (repo / "logs" / "experiments.jsonl").write_text("{}\n")
-    assert runlog.git_info(repo, ignore=repo / "logs")["dirty"] is False
+    assert runlog.git_info(repo, ignore=[repo / "logs"])["dirty"] is False
     assert runlog.git_info(repo)["dirty"] is True
+    # a run logging to logs/pilot while logs/experiments.jsonl has changed: neither counts
+    (repo / "logs" / "pilot").mkdir()
+    (repo / "logs" / "pilot" / "experiments.jsonl").write_text("{}\n")
+    assert runlog.git_info(repo, ignore=[repo / "logs", repo / "logs" / "pilot"])["dirty"] is False
+    (repo / "a.txt").write_text("changed")
+    assert runlog.git_info(repo, ignore=[repo / "logs"])["dirty"] is True
 
 
 def test_batch_runs_share_one_model_and_close_it_once_at_the_end(data, tmp_path):

@@ -7,6 +7,8 @@ The warehouse, the semantic layer in four tiers, the questions and the answer ke
 - `questions.yaml`: the questions, each with its reference SQL, the tier it needs, the traps it hits, a plausible wrong answer and, for rubric questions, what a correct answer must and must not say.
 - `answer_key.json`: the reference answers with their tolerances.
 
+There is no `q21`. It asked which channel group had the highest ROAS and what it was: two answers, where the agent submits a single value. In a pilot the agent put only the ROAS in the value and the group in its explanation, so automatic grading marked right answers wrong, and the question was dropped. The other ids keep their numbers.
+
 The agent under test sees only the question text, the warehouse and the layer tiers of its condition, never `questions.yaml` or `answer_key.json`.
 
 ## Where it comes from

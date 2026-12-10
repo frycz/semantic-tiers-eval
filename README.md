@@ -17,10 +17,10 @@ The agent is built with [modular-agents](https://pypi.org/project/modular-agents
 
 The warehouse is synthetic. It holds one simulated online retailer, stored the way a real company's warehouse holds it, with the traps a real warehouse has and that the schema alone does not reveal: codes instead of names, cancelled and fraud-blocked orders, staff and QA accounts, VAT and shipping inside the amount, refunds in their own table, a deprecated revenue column, a first-order flag that also fires on failed checkouts, Google cost in micros, reloaded days kept twice, a territory reorganisation, and a fiscal calendar that business questions use by default.
 
-There are 37 questions in four kinds:
+There are 36 questions in four kinds:
 
 - Controls, `c01` to `c06`: answerable from the schema alone. They check that the documentation does not hurt.
-- Definitions, `q01` to `q22`: one number each (`q21` a label and a number), needing the dictionary or the metric definitions. Most hit several traps at once.
+- Definitions, `q01` to `q22` without `q21`: one number each, needing the dictionary or the metric definitions. Most hit several traps at once.
 - Reporting rules, `t01` and `t02`: one number each, needing a rule that only tier 3 holds.
 - Rubric, `r01` to `r07`: the right answer is an explanation or a refusal, such as recognising a tracking outage, graded on the explanation.
 
@@ -43,7 +43,7 @@ cp .env.example .env           # then set ANTHROPIC_API_KEY and ANTHROPIC_MODEL
 ```sh
 uv run ste questions                     # the questions, one `id: question` per line, never the answers
 uv run ste ask q05 --tier 1              # one question at one tier, with the full trace
-uv run ste batch --tiers 0-3 --repeats 3 --max-cost 15   # every question at every tier, 3 times: 444 runs
+uv run ste batch --tiers 0-3 --repeats 3 --max-cost 15   # every question at every tier, 3 times: 432 runs
 uv run ste summary -f                    # the graded results
 ```
 
@@ -68,7 +68,6 @@ Runs are graded when the summary is printed, so a change to the grading re-grade
 
 - Numbers: correct within the question's relative tolerance (absolute when the answer is 0). A string value is parsed after dropping currency signs and spaces. With both `,` and `.` the last one is the decimal separator (`1,234.5`, `1.234,5`). A lone comma is a thousands separator when every group after it has 3 digits (`1,234`), else a decimal comma (`2,41`). A trailing `%` is divided by 100.
 - Dates: the day must match exactly. A time part is ignored, so `2026-03-01T00:00:00` counts as `2026-03-01`.
-- `q21`: the value names the right channel group and no other, and its ROAS is graded as a number, from the value or else from the explanation.
 - A wrong number that equals the question's trap value is marked as a trap hit: it shows which trap the agent fell into.
 - Null on a number, date or label question: declined, counted as wrong but not as confidently wrong.
 - A run that did not end in `submitted`: wrong.

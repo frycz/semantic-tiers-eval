@@ -10,6 +10,7 @@ import re
 import subprocess
 import uuid
 from collections import Counter
+from collections.abc import Iterable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -91,14 +92,14 @@ class UsageRecorder(EventBus):
         return await self.inner.intercept(e) if self.inner else "allow"
 
 
-def git_info(path: Path, ignore: Path | None = None) -> dict | None:
-    """The commit of the repo at path and whether it has uncommitted changes, leaving out `ignore` (the run logs, which
-    every run changes, so they would mark every run after the first as dirty)."""
+def git_info(path: Path, ignore: Iterable[Path] = ()) -> dict | None:
+    """The commit of the repo at path and whether it has uncommitted changes, leaving out the folders in `ignore` (the run
+    logs, which every run changes, so they would mark every run after the first as dirty)."""
     def git(*args: str) -> str:
         return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True, check=True).stdout.strip()
-    pathspec = []
-    if ignore is not None and ignore.resolve().is_relative_to(path.resolve()):
-        pathspec = ["--", ".", f":(exclude){ignore.resolve().relative_to(path.resolve())}"]
+    root = path.resolve()
+    excluded = [f":(exclude){p.resolve().relative_to(root)}" for p in ignore if p.resolve().is_relative_to(root)]
+    pathspec = ["--", ".", *excluded] if excluded else []
     try:
         return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", *pathspec))}
     except (subprocess.CalledProcessError, FileNotFoundError):

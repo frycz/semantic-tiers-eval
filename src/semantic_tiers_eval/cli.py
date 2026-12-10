@@ -23,7 +23,7 @@ EXAMPLES = """examples:
   uv run ste batch c01 q05 --tiers 0-3 --repeats 3
   uv run ste batch                                 every listed question, every tier, 3 times
   uv run ste questions | grep -i roas
-  uv run ste questions q05 q21
+  uv run ste questions q05 q22
   uv run ste summary -f
   uv run ste fetch-data                            download the warehouse (once)
 
@@ -91,7 +91,7 @@ async def run_one(question: str, listed: dict | None, tier: int, model: Model, a
         "run_id": run_id, "kind": "experiment" if listed else "adhoc",
         "question_id": listed["id"] if listed else None, "question": question, "tier": tier,
         "model": args.model, "temperature": args.temperature, "started_at": runlog.now().isoformat(),
-        "git": runlog.git_info(runlog.REPO_ROOT, ignore=args.log_dir),
+        "git": runlog.git_info(runlog.REPO_ROOT, ignore=[runlog.DEFAULT_LOG_DIR, args.log_dir]),
         "answer_key_sha256": runlog.file_sha256(args.data_dir / "answer_key.json"),
         "warehouse_sha256": warehouse_sha256(args.data_dir),
     }
@@ -212,7 +212,7 @@ def cmd_batch(args: argparse.Namespace) -> None:
     print(f"{len(chosen)} questions × tiers {','.join(map(str, args.tiers))} × {args.repeats} repeats = "
           f"{paint(f'{len(plan)} runs', 'bold')} on {args.model}, temperature "
           f"{args.temperature if args.temperature is not None else 'unset (the API default)'}")
-    git = runlog.git_info(runlog.REPO_ROOT, ignore=args.log_dir)
+    git = runlog.git_info(runlog.REPO_ROOT, ignore=[runlog.DEFAULT_LOG_DIR, args.log_dir])
     if git and git["dirty"] and not args.allow_dirty:
         sys.exit("Not run: the repo has uncommitted changes, so the runs could not be tied to a commit. "
                  "Commit first, or pass --allow-dirty.")
@@ -280,7 +280,7 @@ def build_parser() -> argparse.ArgumentParser:
     qp = sub.add_parser("questions", formatter_class=fmt, help="list the questions, or print the ones given",
                         description="List the experiment questions, one `id: question` per line, or print the given ones with "
                                     "their type, needed tier and traps. Never prints the answers.",
-                        epilog="examples:\n  uv run ste questions | grep -i roas\n  uv run ste questions q05 q21")
+                        epilog="examples:\n  uv run ste questions | grep -i roas\n  uv run ste questions q05 q22")
     questions.add_arguments(qp)
     qp.set_defaults(func=questions.run)
 

@@ -149,24 +149,6 @@
     "tolerance": 0.0001,
     "trap_value": 1288210.26
   },
-  "q21": {
-    "answer_type": "label",
-    "value": [
-      {
-        "grp": "Paid Search",
-        "roas": 8.6155
-      },
-      {
-        "grp": "Paid Social",
-        "roas": 3.4563
-      },
-      {
-        "grp": "Online Video",
-        "roas": 0.1993
-      }
-    ],
-    "tolerance": 0.0001
-  },
   "q22": {
     "answer_type": "number",
     "value": 1373610,

@@ -81,8 +81,8 @@ def _grade_number(value: Any, key: dict) -> dict:
 
 
 def _grade_label(value: Any, explanation: str, key: dict) -> dict:
-    """q21: the value names the gold group and no other; its ROAS is the number in the value, or else the first number in
-    the explanation that is within the tolerance."""
+    """A label question, such as the dropped q21 (no question uses it now): the value names the gold group and no other;
+    its ROAS is the number in the value, or else the first number in the explanation that is within the tolerance."""
     rows = key["value"]
     gold, others = rows[0]["grp"], [r["grp"] for r in rows[1:]]
     text = str(value).lower()

@@ -52,11 +52,11 @@ The question's `question` text from `data/questions.yaml`, nothing else. No id, 
 
 ## Questions
 
-All 37 in `data/questions.yaml`.
+All 36 in `data/questions.yaml`.
 
 Controls, c01 to c06: answerable from the schema alone; they check that the layer does not hurt.
 
-Definitions, q01 to q22: one number each (q21 a label and a number), needing the dictionary or the metric definitions.
+Definitions, q01 to q22 without q21: one number each, needing the dictionary or the metric definitions.
 
 Reporting rules, t01 and t02: one number each, needing a rule found only in tier 3.
 
@@ -67,8 +67,6 @@ Rubric, r01 to r07: an explanation or a refusal, graded on the explanation.
 Numbers: correct when the relative error against `value` in `data/answer_key.json` is within `tolerance`.
 
 Dates: exact match.
-
-q21: the label must equal the first row's `grp`, and its ROAS is graded as a number.
 
 Rubric: the explanation must cover every `must_say` point and none of the `must_not_say` points, judged by hand or by a judge model.
 
