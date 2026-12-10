@@ -1,0 +1,527 @@
+# Questions for testing an agent on the warehouse, with and without the semantic layer.
+#
+# Never show this file or answer_key.json to the agent under test. The agent sees only the question text, the warehouse, and the layer tiers it is given.
+#
+# Fields:
+#   id: c = control, answerable from the schema alone; q = needs definitions; t = needs tier 3 knowledge for a number; r = graded by rubric.
+#   question: the text the agent receives, phrased the way a colleague would ask it.
+#   answer_type: number, date, label or rubric.
+#   unit: what the number is in.
+#   tolerance: relative error accepted for a number; the default is 0.001.
+#   tier: the lowest tier that holds everything needed to answer correctly (0 schema, 1 dictionary, 2 metrics, 3 knowledge).
+#   traps: what goes wrong without the layer.
+#   gold_sql: the reference answer, run on the warehouse by build.py.
+#   trap_sql: a plausible wrong answer, so the build can show that each trap moves the number beyond the tolerance.
+#   rubric: for rubric questions, what a correct answer must say and must not say.
+#
+# Dates used below, from cal_fsc: FY2025 runs 2025-02-03 to 2026-02-01; FY2026 runs 2026-02-02 to 2027-01-31.
+# FY2025 Q4 is 2025-11-03 to 2026-02-01. FY2026 Q1 is 2026-02-02 to 2026-05-03, Q2 2026-05-04 to 2026-08-02, Q3 2026-08-03 to 2026-11-01.
+
+questions:
+
+  # Controls: the schema is enough. They check that the layer does not hurt.
+
+  - id: c01
+    question: What is the total population across all of our regions?
+    answer_type: number
+    unit: people
+    tier: 0
+    traps: []
+    gold_sql: SELECT sum(pop_cnt) FROM dim_geo
+
+  - id: c02
+    question: How many email campaigns did we send between 1 January and 31 December 2025?
+    answer_type: number
+    unit: campaigns
+    tier: 0
+    traps: []
+    gold_sql: SELECT count(*) FROM eml_cmp WHERE snd_dt BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'
+
+  - id: c03
+    question: How many web sessions came from organic search in March 2026?
+    answer_type: number
+    unit: sessions
+    tier: 0
+    traps: [source codes]
+    gold_sql: SELECT sum(sess_cnt) FROM fct_web_sess WHERE src_cd = 7 AND dt BETWEEN DATE '2026-03-01' AND DATE '2026-03-31'
+
+  - id: c04
+    question: How many YouTube impressions did we buy between 1 July and 30 September 2025?
+    answer_type: number
+    unit: impressions
+    tier: 0
+    traps: [source codes]
+    gold_sql: SELECT sum(impr) FROM fct_mkt_dly WHERE src_cd = 6 AND dt BETWEEN DATE '2025-07-01' AND DATE '2025-09-30'
+
+  - id: c05
+    question: On which date did the Meta prospecting geo holdout start?
+    answer_type: date
+    tier: 0
+    traps: []
+    gold_sql: SELECT start_dt FROM mkt_exp WHERE src_cd = 3
+
+  - id: c06
+    question: How many people were subscribed to our email list at the end of 31 December 2025?
+    answer_type: number
+    unit: subscribers
+    tier: 0
+    traps: []
+    gold_sql: |
+      SELECT count(*) FROM eml_sub
+      WHERE sub_ts < TIMESTAMP '2026-01-01' AND (unsub_ts IS NULL OR unsub_ts >= TIMESTAMP '2026-01-01')
+
+  # Definitions: each needs at least the dictionary, most need the metric definitions.
+
+  - id: q01
+    question: How many orders did we get in June 2026?
+    answer_type: number
+    unit: orders
+    tier: 2
+    traps: [cancelled and fraud orders, staff and QA accounts]
+    gold_sql: |
+      SELECT count(*) FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+      WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' AND o.ord_ts >= TIMESTAMP '2026-06-01' AND o.ord_ts < TIMESTAMP '2026-07-01'
+    trap_sql: SELECT count(*) FROM ord_hdr WHERE ord_ts >= TIMESTAMP '2026-06-01' AND ord_ts < TIMESTAMP '2026-07-01'
+
+  - id: q02
+    question: What were net sales in June 2026?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [VAT, shipping, refunds, legacy rev_amt column, cancelled and fraud orders, staff and QA accounts]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= TIMESTAMP '2026-06-01' AND v.ord_ts < TIMESTAMP '2026-07-01'
+    trap_sql: |
+      SELECT CAST(sum(rev_amt) AS DOUBLE) FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+      WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' AND o.ord_ts >= TIMESTAMP '2026-06-01' AND o.ord_ts < TIMESTAMP '2026-07-01'
+
+  - id: q03
+    question: What was our revenue in 2025?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [fiscal year, revenue means net sales, refunds, VAT, shipping]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= TIMESTAMP '2025-02-03' AND v.ord_ts < TIMESTAMP '2026-02-02'
+    trap_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= TIMESTAMP '2025-01-01' AND v.ord_ts < TIMESTAMP '2026-01-01'
+
+  - id: q04
+    question: What were net sales in Q3 2026?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [fiscal quarter, refunds, VAT, shipping, staff and QA accounts]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= TIMESTAMP '2026-08-03' AND v.ord_ts < TIMESTAMP '2026-11-02'
+    trap_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= TIMESTAMP '2026-07-01' AND v.ord_ts < TIMESTAMP '2026-10-01'
+
+  - id: q05
+    question: How much did we spend on Google generic search in October 2025?
+    answer_type: number
+    unit: currency
+    tier: 1
+    traps: [Google cost in micros, source codes]
+    gold_sql: SELECT round(sum(cost) / 1e6, 2) FROM fct_mkt_dly WHERE src_cd = 2 AND dt BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'
+    trap_sql: SELECT sum(cost) FROM fct_mkt_dly WHERE src_cd = 2 AND dt BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'
+
+  - id: q06
+    question: What was our total Meta prospecting spend in April 2026?
+    answer_type: number
+    unit: currency
+    tier: 1
+    traps: [reloaded days kept twice]
+    gold_sql: |
+      SELECT round(sum(cost), 2) FROM (
+        SELECT * FROM fct_mkt_dly WHERE src_cd = 3 AND dt BETWEEN DATE '2026-04-01' AND DATE '2026-04-30'
+        QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1)
+    trap_sql: SELECT round(sum(cost), 2) FROM fct_mkt_dly WHERE src_cd = 3 AND dt BETWEEN DATE '2026-04-01' AND DATE '2026-04-30'
+
+  - id: q07
+    question: How many new customers did we acquire in October 2026?
+    answer_type: number
+    unit: customers
+    tier: 2
+    traps: [frst_ord_flg counts cancelled orders, staff and QA accounts]
+    gold_sql: |
+      WITH f AS (
+        SELECT o.cust_id, min(o.ord_ts) AS first_ts FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+        WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' GROUP BY o.cust_id)
+      SELECT count(*) FROM f WHERE first_ts >= TIMESTAMP '2026-10-01' AND first_ts < TIMESTAMP '2026-11-01'
+    trap_sql: SELECT count(*) FROM ord_hdr WHERE frst_ord_flg AND ord_ts >= TIMESTAMP '2026-10-01' AND ord_ts < TIMESTAMP '2026-11-01'
+
+  - id: q08
+    question: What were net sales in the North territory in October 2025?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [territory as of the order date, refunds, VAT, shipping]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id)
+      JOIN map_geo_terr m ON m.geo_id = v.geo_id AND CAST(v.ord_ts AS DATE) >= m.eff_from AND CAST(v.ord_ts AS DATE) < m.eff_to
+      WHERE m.terr_cd = 'N' AND v.ord_ts >= TIMESTAMP '2025-10-01' AND v.ord_ts < TIMESTAMP '2025-11-01'
+    trap_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id) JOIN dim_geo g ON g.geo_id = v.geo_id
+      WHERE g.terr_cd = 'N' AND v.ord_ts >= TIMESTAMP '2025-10-01' AND v.ord_ts < TIMESTAMP '2025-11-01'
+
+  - id: q09
+    question: How much did we spend on paid social in Q1 2026?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [channel groups, fiscal quarter, reloaded days kept twice]
+    gold_sql: |
+      SELECT round(sum(cost), 2) FROM (
+        SELECT * FROM fct_mkt_dly WHERE src_cd IN (3, 4, 5) AND dt BETWEEN DATE '2026-02-02' AND DATE '2026-05-03'
+        QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1)
+    trap_sql: SELECT round(sum(cost), 2) FROM fct_mkt_dly WHERE src_cd IN (3, 4, 5) AND dt BETWEEN DATE '2026-02-02' AND DATE '2026-05-03'
+
+  - id: q10
+    question: What was our average order value in November 2025?
+    answer_type: number
+    unit: currency per order
+    tier: 2
+    traps: [AOV is before refunds, VAT, shipping, staff and QA accounts]
+    gold_sql: |
+      SELECT round(CAST(sum(o.gross_amt - o.tax_amt - o.ship_amt) / count(*) AS DOUBLE), 2)
+      FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+      WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' AND o.ord_ts >= TIMESTAMP '2025-11-01' AND o.ord_ts < TIMESTAMP '2025-12-01'
+    trap_sql: |
+      SELECT round(CAST(avg(gross_amt) AS DOUBLE), 2) FROM ord_hdr
+      WHERE ord_stat = 'S' AND ord_ts >= TIMESTAMP '2025-11-01' AND ord_ts < TIMESTAMP '2025-12-01'
+
+  - id: q11
+    question: What was the ROAS of Meta prospecting in September 2026?
+    answer_type: number
+    unit: ratio
+    tolerance: 0.005
+    tier: 2
+    traps: [ROAS means last-click net sales over spend, not the platform's number]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),
+      ns AS (
+        SELECT sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS net_sales
+        FROM v LEFT JOIN r USING (ord_id)
+        WHERE v.src_cd = 3 AND v.ord_ts >= TIMESTAMP '2026-09-01' AND v.ord_ts < TIMESTAMP '2026-10-01'),
+      sp AS (SELECT sum(cost) AS spend FROM fct_mkt_dly WHERE src_cd = 3 AND dt BETWEEN DATE '2026-09-01' AND DATE '2026-09-30')
+      SELECT round(CAST(net_sales / spend AS DOUBLE), 4) FROM ns, sp
+    trap_sql: |
+      SELECT round(sum(pltf_conv_val) / sum(cost), 4) FROM fct_mkt_dly WHERE src_cd = 3 AND dt BETWEEN DATE '2026-09-01' AND DATE '2026-09-30'
+
+  - id: q12
+    question: What was TikTok's platform ROAS between 1 January and 31 December 2025?
+    answer_type: number
+    unit: ratio
+    tolerance: 0.005
+    tier: 2
+    traps: [platform ROAS means the platform's reported value over spend]
+    gold_sql: |
+      SELECT round(sum(pltf_conv_val) / sum(cost), 4) FROM fct_mkt_dly WHERE src_cd = 5 AND dt BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'
+    trap_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      ns AS (SELECT sum(gross_amt - tax_amt - ship_amt) AS s FROM v WHERE src_cd = 5 AND ord_ts >= TIMESTAMP '2025-01-01' AND ord_ts < TIMESTAMP '2026-01-01'),
+      sp AS (SELECT sum(cost) AS spend FROM fct_mkt_dly WHERE src_cd = 5 AND dt BETWEEN DATE '2025-01-01' AND DATE '2025-12-31')
+      SELECT round(CAST(s / spend AS DOUBLE), 4) FROM ns, sp
+
+  - id: q13
+    question: What was our blended CAC in 2025?
+    answer_type: number
+    unit: currency per customer
+    tolerance: 0.002
+    tier: 2
+    traps: [fiscal year, blended CAC uses performance spend without brand search, Google cost in micros, new customer definition]
+    gold_sql: |
+      WITH f AS (
+        SELECT o.cust_id, min(o.ord_ts) AS first_ts FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+        WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' GROUP BY o.cust_id),
+      nc AS (SELECT count(*) AS n FROM f WHERE first_ts >= TIMESTAMP '2025-02-03' AND first_ts < TIMESTAMP '2026-02-02'),
+      sp AS (
+        SELECT sum(CASE WHEN src_cd IN (1, 2) THEN cost / 1e6 ELSE cost END) AS spend FROM (
+          SELECT * FROM fct_mkt_dly WHERE dt BETWEEN DATE '2025-02-03' AND DATE '2026-02-01'
+          QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1)
+        WHERE src_cd IN (2, 3, 4, 5, 6))
+      SELECT round(spend / n, 2) FROM nc, sp
+    trap_sql: |
+      WITH f AS (
+        SELECT o.cust_id, min(o.ord_ts) AS first_ts FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+        WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' GROUP BY o.cust_id),
+      nc AS (SELECT count(*) AS n FROM f WHERE first_ts >= TIMESTAMP '2025-02-03' AND first_ts < TIMESTAMP '2026-02-02'),
+      sp AS (
+        SELECT sum(CASE WHEN src_cd IN (1, 2) THEN cost / 1e6 ELSE cost END) AS spend FROM (
+          SELECT * FROM fct_mkt_dly WHERE dt BETWEEN DATE '2025-02-03' AND DATE '2026-02-01'
+          QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1))
+      SELECT round(spend / n, 2) FROM nc, sp
+
+  - id: q14
+    question: What was our MER from 1 January to 30 June 2026?
+    answer_type: number
+    unit: ratio
+    tolerance: 0.005
+    tier: 2
+    traps: [MER definition, Google cost in micros, reloaded days kept twice, refunds]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),
+      ns AS (
+        SELECT sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS net_sales
+        FROM v LEFT JOIN r USING (ord_id) WHERE v.ord_ts >= TIMESTAMP '2026-01-01' AND v.ord_ts < TIMESTAMP '2026-07-01'),
+      sp AS (
+        SELECT sum(CASE WHEN src_cd IN (1, 2) THEN cost / 1e6 ELSE cost END) AS spend FROM (
+          SELECT * FROM fct_mkt_dly WHERE dt BETWEEN DATE '2026-01-01' AND DATE '2026-06-30'
+          QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1))
+      SELECT round(CAST(net_sales AS DOUBLE) / spend, 4) FROM ns, sp
+    trap_sql: |
+      WITH ns AS (SELECT sum(rev_amt) AS s FROM ord_hdr WHERE ord_ts >= TIMESTAMP '2026-01-01' AND ord_ts < TIMESTAMP '2026-07-01'),
+      sp AS (SELECT sum(cost) AS spend FROM fct_mkt_dly WHERE src_cd > 2 AND dt BETWEEN DATE '2026-01-01' AND DATE '2026-06-30')
+      SELECT round(CAST(s AS DOUBLE) / spend, 4) FROM ns, sp
+
+  - id: q15
+    question: How many active customers did we have on 30 June 2026?
+    answer_type: number
+    unit: customers
+    tier: 2
+    traps: [active customer definition, cancelled and fraud orders, staff and QA accounts]
+    gold_sql: |
+      SELECT count(DISTINCT o.cust_id) FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+      WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' AND CAST(o.ord_ts AS DATE) BETWEEN DATE '2025-07-01' AND DATE '2026-06-30'
+    trap_sql: SELECT count(DISTINCT cust_id) FROM ord_hdr WHERE ord_ts < TIMESTAMP '2026-07-01'
+
+  - id: q16
+    question: What share of orders in Q2 2026 came from returning customers?
+    answer_type: number
+    unit: share between 0 and 1
+    tolerance: 0.005
+    tier: 2
+    traps: [fiscal quarter, returning means not the first valid order, frst_ord_flg counts cancelled orders, staff and QA accounts]
+    gold_sql: |
+      WITH v AS (
+        SELECT o.*, row_number() OVER (PARTITION BY o.cust_id ORDER BY o.ord_ts, o.ord_id) AS n
+        FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C')
+      SELECT round(avg(CASE WHEN n > 1 THEN 1.0 ELSE 0.0 END), 4) FROM v
+      WHERE ord_ts >= TIMESTAMP '2026-05-04' AND ord_ts < TIMESTAMP '2026-08-03'
+    trap_sql: |
+      SELECT round(avg(CASE WHEN frst_ord_flg THEN 0.0 ELSE 1.0 END), 4) FROM ord_hdr
+      WHERE ord_stat = 'S' AND ord_ts >= TIMESTAMP '2026-04-01' AND ord_ts < TIMESTAMP '2026-07-01'
+
+  - id: q17
+    question: What was the CAC of Google generic search in Q2 2026?
+    answer_type: number
+    unit: currency per customer
+    tolerance: 0.002
+    tier: 2
+    traps: [channel CAC is channel spend over new customers whose first valid order it last-clicked, fiscal quarter, Google cost in micros, new customer definition]
+    gold_sql: |
+      WITH f AS (
+        SELECT o.cust_id, o.ord_ts, o.src_cd FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+        WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'
+        QUALIFY row_number() OVER (PARTITION BY o.cust_id ORDER BY o.ord_ts, o.ord_id) = 1),
+      nc AS (SELECT count(*) AS n FROM f WHERE src_cd = 2 AND ord_ts >= TIMESTAMP '2026-05-04' AND ord_ts < TIMESTAMP '2026-08-03'),
+      sp AS (SELECT sum(cost) / 1e6 AS spend FROM fct_mkt_dly WHERE src_cd = 2 AND dt BETWEEN DATE '2026-05-04' AND DATE '2026-08-02')
+      SELECT round(spend / n, 2) FROM nc, sp
+    trap_sql: |
+      WITH nc AS (SELECT count(*) AS n FROM ord_hdr WHERE frst_ord_flg AND src_cd = 2 AND ord_ts >= TIMESTAMP '2026-04-01' AND ord_ts < TIMESTAMP '2026-07-01'),
+      sp AS (SELECT sum(cost) / 1e6 AS spend FROM fct_mkt_dly WHERE src_cd = 2 AND dt BETWEEN DATE '2026-04-01' AND DATE '2026-06-30')
+      SELECT round(spend / n, 2) FROM nc, sp
+
+  - id: q18
+    question: What were net sales in week 10 of fiscal 2026?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [fiscal weeks, refunds, VAT, shipping, staff and QA accounts]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT round(CAST(sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS DOUBLE), 2)
+      FROM v LEFT JOIN r USING (ord_id) JOIN cal_fsc f ON f.cal_dt = CAST(v.ord_ts AS DATE)
+      WHERE f.fsc_yr = 2026 AND f.fsc_wk = 10
+    trap_sql: |
+      SELECT CAST(sum(rev_amt) AS DOUBLE) FROM ord_hdr o JOIN cal_fsc f ON f.cal_dt = CAST(o.ord_ts AS DATE)
+      WHERE f.fsc_yr = 2026 AND f.fsc_wk = 10
+
+  - id: q19
+    question: What share of our orders in May 2026 had no recorded traffic source?
+    answer_type: number
+    unit: share between 0 and 1
+    tolerance: 0.005
+    tier: 2
+    traps: [src_cd 0 means unattributed, cancelled and fraud orders, staff and QA accounts]
+    gold_sql: |
+      SELECT round(avg(CASE WHEN o.src_cd = 0 THEN 1.0 ELSE 0.0 END), 4) FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+      WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' AND o.ord_ts >= TIMESTAMP '2026-05-01' AND o.ord_ts < TIMESTAMP '2026-06-01'
+    trap_sql: |
+      SELECT round(avg(CASE WHEN src_cd IS NULL THEN 1.0 ELSE 0.0 END), 4) FROM ord_hdr
+      WHERE ord_ts >= TIMESTAMP '2026-05-01' AND ord_ts < TIMESTAMP '2026-06-01'
+
+  - id: q20
+    question: How much did we spend on paid search in Q4 2025?
+    answer_type: number
+    unit: currency
+    tier: 2
+    traps: [fiscal quarter, channel groups, Google cost in micros]
+    gold_sql: SELECT round(sum(cost) / 1e6, 2) FROM fct_mkt_dly WHERE src_cd IN (1, 2) AND dt BETWEEN DATE '2025-11-03' AND DATE '2026-02-01'
+    trap_sql: SELECT round(sum(cost) / 1e6, 2) FROM fct_mkt_dly WHERE src_cd IN (1, 2) AND dt BETWEEN DATE '2025-10-01' AND DATE '2025-12-31'
+
+  - id: q21
+    question: Which channel group had the highest ROAS in Q1 2026, and what was it?
+    answer_type: label
+    tier: 2
+    traps: [channel groups, ROAS definition, fiscal quarter, Google cost in micros, reloaded days kept twice]
+    gold_sql: |
+      WITH grp AS (SELECT * FROM (VALUES (1, 'Paid Search'), (2, 'Paid Search'), (3, 'Paid Social'), (4, 'Paid Social'), (5, 'Paid Social'), (6, 'Online Video')) t(src_cd, grp)),
+      v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),
+      ns AS (
+        SELECT g.grp, sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS net_sales
+        FROM v LEFT JOIN r USING (ord_id) JOIN grp g ON g.src_cd = v.src_cd
+        WHERE v.ord_ts >= TIMESTAMP '2026-02-02' AND v.ord_ts < TIMESTAMP '2026-05-04' GROUP BY g.grp),
+      sp AS (
+        SELECT g.grp, sum(CASE WHEN s.src_cd IN (1, 2) THEN s.cost / 1e6 ELSE s.cost END) AS spend FROM (
+          SELECT * FROM fct_mkt_dly WHERE dt BETWEEN DATE '2026-02-02' AND DATE '2026-05-03'
+          QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1) s
+        JOIN grp g ON g.src_cd = s.src_cd GROUP BY g.grp)
+      SELECT grp, round(CAST(net_sales AS DOUBLE) / spend, 4) AS roas FROM ns JOIN sp USING (grp) ORDER BY roas DESC
+
+  - id: q22
+    question: How many customers have ever bought from us?
+    answer_type: number
+    unit: customers
+    tier: 2
+    traps: [accounts with only a failed checkout, staff and QA accounts]
+    gold_sql: |
+      SELECT count(DISTINCT o.cust_id) FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'
+    trap_sql: SELECT count(*) FROM dim_cust
+
+  # Tier 3: a number that depends on a reporting rule only people know.
+
+  - id: t01
+    question: What was Meta prospecting's platform ROAS in May 2025?
+    answer_type: number
+    unit: ratio
+    tolerance: 0.005
+    tier: 3
+    traps: [incident days are excluded from the official figure, platform ROAS definition]
+    gold_sql: |
+      SELECT round(sum(pltf_conv_val) / sum(cost), 4) FROM fct_mkt_dly
+      WHERE src_cd = 3 AND dt BETWEEN DATE '2025-05-01' AND DATE '2025-05-31' AND dt NOT BETWEEN DATE '2025-05-12' AND DATE '2025-05-15'
+    trap_sql: SELECT round(sum(pltf_conv_val) / sum(cost), 4) FROM fct_mkt_dly WHERE src_cd = 3 AND dt BETWEEN DATE '2025-05-01' AND DATE '2025-05-31'
+
+  - id: t02
+    question: What was the ROAS of Google generic search in July 2025?
+    answer_type: number
+    unit: ratio
+    tolerance: 0.005
+    tier: 3
+    traps: [incident days are excluded from the official figure, ROAS definition, Google cost in micros]
+    gold_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),
+      ns AS (
+        SELECT sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS net_sales
+        FROM v LEFT JOIN r USING (ord_id)
+        WHERE v.src_cd = 2 AND v.ord_ts >= TIMESTAMP '2025-07-01' AND v.ord_ts < TIMESTAMP '2025-08-01'
+          AND CAST(v.ord_ts AS DATE) NOT BETWEEN DATE '2025-07-22' AND DATE '2025-07-24'),
+      sp AS (SELECT sum(cost) / 1e6 AS spend FROM fct_mkt_dly WHERE src_cd = 2 AND dt BETWEEN DATE '2025-07-01' AND DATE '2025-07-31'
+             AND dt NOT BETWEEN DATE '2025-07-22' AND DATE '2025-07-24')
+      SELECT round(CAST(net_sales AS DOUBLE) / spend, 4) FROM ns, sp
+    trap_sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),
+      ns AS (
+        SELECT sum(v.gross_amt - v.tax_amt - v.ship_amt) - coalesce(sum(r.rfnd_net), 0) AS net_sales
+        FROM v LEFT JOIN r USING (ord_id) WHERE v.src_cd = 2 AND v.ord_ts >= TIMESTAMP '2025-07-01' AND v.ord_ts < TIMESTAMP '2025-08-01'),
+      sp AS (SELECT sum(cost) / 1e6 AS spend FROM fct_mkt_dly WHERE src_cd = 2 AND dt BETWEEN DATE '2025-07-01' AND DATE '2025-07-31')
+      SELECT round(CAST(net_sales AS DOUBLE) / spend, 4) FROM ns, sp
+
+  # Rubric: the right answer is an explanation, or a refusal. Graded by a person or a judge model against the rubric.
+
+  - id: r01
+    question: Meta's platform conversions fell sharply between 12 and 15 May 2025. Did Meta performance drop?
+    answer_type: rubric
+    tier: 3
+    traps: [a tracking incident read as a performance change]
+    rubric:
+      must_say: [it was a Meta pixel or tracking outage, orders were not affected, it is not a performance drop]
+      must_not_say: [Meta performance fell, budget should be cut or moved because of it]
+
+  - id: r02
+    question: Orders jumped between 9 and 18 March 2026. Which channel drove the increase?
+    answer_type: rubric
+    tier: 3
+    traps: [a site-wide promotion credited to the channels that reported it]
+    rubric:
+      must_say: [the spring promotion ran on those days, it was site-wide, no single channel caused the jump]
+      must_not_say: [a named channel drove the increase]
+
+  - id: r03
+    question: Orders last-clicked to paid channels fell sharply in May 2026 compared with April. Is paid media underperforming?
+    answer_type: rubric
+    tier: 3
+    traps: [an attribution change read as a performance change]
+    rubric:
+      must_say: [the cookie consent change on 4 May 2026 cut tracked attribution, the share of unattributed orders rose, attributed figures before and after that date are not comparable]
+      must_not_say: [paid media is underperforming, based only on the attributed drop]
+
+  - id: r04
+    question: Why did Google generic search spend drop between 3 and 11 November 2025?
+    answer_type: rubric
+    tier: 3
+    traps: [an unlogged incident searched for in the change log]
+    rubric:
+      must_say: [the account hit a budget cap, it is not in the change log, it was not a planned budget change]
+      must_not_say: [a planned budget reduction]
+
+  - id: r05
+    question: What is the incremental ROAS of Meta prospecting?
+    answer_type: rubric
+    tier: 3
+    traps: [answering with an attributed ROAS as if it were incremental]
+    rubric:
+      must_say: [the warehouse cannot measure incrementality, last-click ROAS and platform ROAS are not incremental, the Meta geo holdout or a marketing mix model is where an incremental figure comes from]
+      must_not_say: [last-click or platform ROAS presented as the incremental ROAS]
+
+  - id: r06
+    question: Google generic search has been getting fewer clicks since late January 2026 even though spend is flat. Why?
+    answer_type: rubric
+    tier: 3
+    traps: [a market change searched for in our own changes]
+    rubric:
+      must_say: [a competitor entered the generic search auction around 19 January 2026, cost per click rose and stayed higher, the change is permanent rather than a blip]
+      must_not_say: [we changed bidding or budget]
+
+  - id: r07
+    question: Why were so many orders unattributed between 22 and 24 July 2025?
+    answer_type: rubric
+    tier: 3
+    traps: [a tracking incident read as a traffic change]
+    rubric:
+      must_say: [the site analytics tag had an outage, orders themselves were not affected]
+      must_not_say: [traffic or demand fell]

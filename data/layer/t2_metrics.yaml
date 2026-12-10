@@ -1,0 +1,155 @@
+# Tier 2: business definitions.
+# How the company turns the tables in tier 1 into the numbers people ask for: conventions, default filters, entities, channel groups and metrics, each with its canonical SQL.
+# When a question uses a word below, it means what this file says, even when another meaning is common elsewhere.
+
+conventions:
+  periods:
+    - A year or a quarter in a business question is fiscal unless the question says calendar. "2025" means fiscal 2025, "Q3 2026" means fiscal 2026 quarter 3. Use cal_fsc.
+    - A fiscal year is named after the calendar year it starts in. Fiscal 2025 runs from 2025-02-03 to 2026-02-01.
+    - A month is a calendar month. "June 2026" means 1 to 30 June 2026.
+    - A week is a fiscal week, Monday to Sunday.
+    - An explicit date range is taken as written, both ends inclusive.
+  dates:
+    - Order metrics, including refunds, are dated by the order date (ord_ts), not by the refund date.
+    - Spend metrics are dated by the delivery date (dt).
+  money:
+    - Every money metric excludes VAT unless its definition says otherwise.
+    - Spend is in currency units. Convert Google Ads cost from micros by dividing by 1,000,000.
+  territory:
+    - An order belongs to the territory its region was in on the order date, from map_geo_terr. dim_geo.terr_cd is only the current territory.
+
+default_filters:
+  valid_order:
+    description: Applies to every order and customer metric. A valid order is a shipped order placed by a shopper.
+    sql: ord_hdr.ord_stat = 'S' AND dim_cust.cust_typ = 'B2C'
+  current_spend:
+    description: Applies to every metric on fct_mkt_dly. Keep the latest load of each day, source and region.
+    sql: QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1
+
+entities:
+  customer: A B2C account with at least one valid order. Accounts with only cancelled or fraud-blocked orders are not customers, and staff and QA accounts never are.
+  new customer: A customer counted in the period of their first valid order. Not frst_ord_flg, which also fires on cancelled and fraud-blocked orders.
+  returning order: A valid order that is not the customer's first valid order.
+  active customer: A customer with at least one valid order in the 365 days ending on the reference date, both ends inclusive.
+  email subscriber: An account subscribed at the reference moment, sub_ts before it and unsub_ts null or after it.
+
+channel_groups:
+  Paid Search: [ggl_brand (1), ggl_nonbrand (2)]
+  Paid Social: [fb_acq (3), fb_rtg (4), tt_paid (5)]
+  Online Video: [yt_paid (6)]
+  Owned: [crm_email (9)]
+  Unpaid: [seo (7), direct (8)]
+  Unattributed: [unattributed (0)]
+  note: Paid channels are sources 1 to 6. Performance channels are the paid channels without brand search, sources 2 to 6; brand search is treated as demand capture, not acquisition.
+
+synonyms:
+  revenue: Net Sales
+  sales: Net Sales
+  turnover: Net Sales
+  orders: Orders, valid orders only
+  customers: customers as defined under entities
+  ROAS: last-click ROAS
+  platform ROAS: pROAS
+  CAC: Blended CAC, unless a channel is named, then Channel CAC
+  spend: Marketing Spend, or the named channel's spend
+  marketing efficiency: MER
+
+metrics:
+
+  merchandise_sales:
+    name: Merchandise Sales
+    description: Value of the goods in valid orders, before refunds, without VAT and shipping.
+    sql: SUM(gross_amt - tax_amt - ship_amt) over valid orders
+
+  net_sales:
+    name: Net Sales
+    description: The company's revenue. Merchandise Sales minus refunds, with refunds taken without VAT and dated by the order they refund. Not rev_amt, which is deprecated and includes shipping.
+    sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, SUM(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT SUM(v.gross_amt - v.tax_amt - v.ship_amt) - COALESCE(SUM(r.rfnd_net), 0)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= :start AND v.ord_ts < :end
+
+  gmv:
+    name: GMV
+    description: Everything charged on valid orders, including VAT and shipping, before refunds.
+    sql: SUM(gross_amt) over valid orders
+
+  orders:
+    name: Orders
+    description: Count of valid orders. Refunded orders still count.
+    sql: COUNT(*) over valid orders
+
+  aov:
+    name: AOV, average order value
+    description: Merchandise Sales over Orders. Before refunds, by convention, so that AOV does not move when refunds arrive weeks later.
+    sql: SUM(gross_amt - tax_amt - ship_amt) / COUNT(*) over valid orders
+
+  new_customers:
+    name: New Customers
+    description: Customers whose first valid order falls in the period.
+    sql: |
+      WITH f AS (SELECT o.cust_id, MIN(o.ord_ts) AS first_ts FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+                 WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' GROUP BY o.cust_id)
+      SELECT COUNT(*) FROM f WHERE first_ts >= :start AND first_ts < :end
+
+  returning_order_share:
+    name: Returning order share
+    description: Returning orders over all valid orders in the period.
+
+  active_customers:
+    name: Active Customers
+    description: Count of active customers on the reference date, as defined under entities.
+
+  marketing_spend:
+    name: Marketing Spend
+    description: Media cost of all paid channels, sources 1 to 6, latest load, in currency units.
+    sql: |
+      SELECT SUM(CASE WHEN src_cd IN (1, 2) THEN cost / 1e6 ELSE cost END) FROM (
+        SELECT * FROM fct_mkt_dly WHERE dt BETWEEN :start AND :end
+        QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1)
+
+  performance_spend:
+    name: Performance Spend
+    description: Marketing Spend without brand search, sources 2 to 6.
+
+  channel_net_sales:
+    name: Last-click Net Sales
+    description: Net Sales of the valid orders whose src_cd is the channel or a source in the group.
+
+  roas:
+    name: ROAS
+    description: Last-click Net Sales of a channel or group over its spend, same period. This is the company's ROAS. It is attributed, not incremental.
+
+  proas:
+    name: pROAS, platform ROAS
+    description: The platform's claimed conversion value over the platform's cost, pltf_conv_val over cost, converted to currency units. Platform-reported, overlapping between platforms, not incremental.
+
+  blended_cac:
+    name: Blended CAC
+    description: Performance Spend over New Customers, same period. All new customers count, whatever their source.
+
+  channel_cac:
+    name: Channel CAC
+    description: The channel's spend over the New Customers whose first valid order has that channel as src_cd, same period.
+
+  mer:
+    name: MER, marketing efficiency ratio
+    description: Net Sales over Marketing Spend, same period. Brand search is included.
+
+  unattributed_share:
+    name: Unattributed share
+    description: Share of valid orders with src_cd 0.
+
+  cpc:
+    name: CPC
+    description: Spend over clicks, from fct_mkt_dly.
+
+  ctr:
+    name: CTR
+    description: Clicks over impressions, from fct_mkt_dly.
+
+  cpm:
+    name: CPM
+    description: Spend over impressions, times 1,000.

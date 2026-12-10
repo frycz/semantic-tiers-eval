@@ -1,0 +1,169 @@
+# Tier 1: data dictionary.
+# What each table and column holds, its grain, its units and its codes. It says what the data is, not how the business uses it: metric definitions are in tier 2 and reporting knowledge in tier 3.
+# All timestamps are UTC. All money is in the company's single currency.
+
+tables:
+
+  ord_hdr:
+    description: Every checkout attempt from the order system, including attempts that never shipped and orders from internal accounts.
+    grain: one row per order attempt
+    keys: {primary: ord_id, foreign: {cust_id: dim_cust, geo_id: dim_geo, src_cd: dim_src}}
+    columns:
+      ord_id: Order id.
+      cust_id: Account that placed the order.
+      ord_ts: When the order was placed, UTC.
+      geo_id: Region the order ships to.
+      ord_stat: "Order status. S shipped; C cancelled, the payment failed; F blocked by the fraud check."
+      src_cd: Last-click traffic source of the session the order was placed in, from web analytics. 0 when analytics recorded no source.
+      gross_amt: Amount charged to the customer, including VAT and shipping.
+      tax_amt: VAT on the merchandise, at 23 percent. Shipping carries no VAT here.
+      ship_amt: Shipping fee charged. 4.99 on orders whose merchandise value is below 50, otherwise 0.
+      rev_amt: Deprecated since the 2026 replatforming. The old revenue field, merchandise plus shipping, excluding VAT. Kept for old reports; do not use for new work.
+      frst_ord_flg: True on the account's earliest row in this table, whatever its status.
+
+  ord_rfnd:
+    description: Refunds paid back to customers.
+    grain: one row per refund
+    keys: {primary: rfnd_id, foreign: {ord_id: ord_hdr}}
+    columns:
+      rfnd_id: Refund id.
+      ord_id: The order refunded.
+      rfnd_dt: Date the money was returned, not the order date.
+      rfnd_amt: Amount returned to the customer, including VAT. Shipping is never refunded.
+      rsn_cd: "Refund reason. DMG damaged; SIZE wrong size or fit; OTH other."
+
+  dim_cust:
+    description: Every account, including accounts that never completed an order.
+    grain: one row per account
+    keys: {primary: cust_id, foreign: {home_geo_id: dim_geo, acq_src_cd: dim_src}}
+    columns:
+      cust_id: Account id.
+      cust_typ: "Account type. B2C a shopper; EMP a staff account buying at the staff discount; QA an account the QA team uses to run load tests against production."
+      reg_ts: When the account was created. Not when the first order was placed.
+      home_geo_id: Region of the account's address.
+      acq_src_cd: Last-click source recorded on the account's first shipped order, as the CRM stored it. Null when none was recorded.
+
+  dim_geo:
+    description: Sales regions.
+    grain: one row per region
+    keys: {primary: geo_id, foreign: {terr_cd: dim_terr}}
+    columns:
+      geo_id: Region id.
+      geo_cd: Region code as people write it, R01 to R40.
+      pop_cnt: Population.
+      terr_cd: The region's current sales territory. For the territory on a past date use map_geo_terr.
+
+  dim_terr:
+    description: Sales territories.
+    grain: one row per territory
+    columns:
+      terr_cd: "Territory code. N, S, E, W."
+      terr_nm: Territory name.
+
+  map_geo_terr:
+    description: History of which territory each region belonged to. Changes when sales territories are reorganised.
+    grain: one row per region per period
+    keys: {foreign: {geo_id: dim_geo, terr_cd: dim_terr}}
+    columns:
+      geo_id: Region.
+      terr_cd: Territory the region belonged to in the period.
+      eff_from: First day the mapping applies, inclusive.
+      eff_to: First day it no longer applies, exclusive. 9999-12-31 while current.
+
+  dim_src:
+    description: Traffic and marketing sources, as the source systems name them.
+    grain: one row per source
+    columns:
+      src_cd: "Source code. 0 unattributed, no source recorded; 1 ggl_brand, Google search ads on brand keywords; 2 ggl_nonbrand, Google search ads on generic keywords; 3 fb_acq, Meta prospecting; 4 fb_rtg, Meta retargeting; 5 tt_paid, TikTok ads; 6 yt_paid, YouTube ads; 7 seo, organic search; 8 direct; 9 crm_email, email; 10 aff_net, affiliate network."
+      src_nm: Source name in the source systems.
+      src_typ: "paid, owned, earned, or none."
+      is_actv: False for a source that was set up and never used.
+
+  fct_mkt_dly:
+    description: Ad platform delivery and the platforms' own conversion reporting, loaded daily from each platform's API.
+    grain: one row per day, source, region and load. Days that were reloaded have one row per load; the row with the latest load_ts is the current one.
+    keys: {foreign: {src_cd: dim_src, geo_id: dim_geo}}
+    columns:
+      dt: Delivery date.
+      src_cd: Paid source, 1 to 6.
+      geo_id: Region.
+      cost: Media cost as the platform reports it. Google Ads (src_cd 1 and 2) reports in micros, millionths of a currency unit; every other platform reports in currency units.
+      impr: Impressions.
+      clk: Clicks.
+      pltf_conv: Conversions the platform claims, by its own attribution. Platforms overlap, so the sum across sources exceeds orders.
+      pltf_conv_val: Order value the platform claims for those conversions.
+      load_ts: When the ingestion job loaded the row.
+
+  fct_web_sess:
+    description: Web analytics sessions.
+    grain: one row per day, region and source
+    keys: {foreign: {src_cd: dim_src, geo_id: dim_geo}}
+    columns:
+      dt: Date.
+      geo_id: Region.
+      src_cd: Session source. 0 when analytics recorded no source, mostly visitors who declined cookies.
+      sess_cnt: Sessions.
+
+  eml_sub:
+    description: Email list membership.
+    grain: one row per subscriber
+    keys: {foreign: {cust_id: dim_cust}}
+    columns:
+      cust_id: Account.
+      sub_ts: When they subscribed.
+      unsub_ts: When they unsubscribed. Null while still subscribed.
+
+  eml_cmp:
+    description: Email campaigns sent.
+    grain: one row per campaign
+    columns:
+      cmp_id: Campaign id.
+      snd_dt: Send date.
+      rcpt_cnt: Recipients.
+      open_cnt: Opens.
+      clk_cnt: Clicks.
+
+  mkt_chg_log:
+    description: Planned marketing changes, as the marketing team logged them.
+    grain: one row per change
+    keys: {foreign: {src_cd: dim_src}}
+    columns:
+      chg_dt: Date the change took effect.
+      src_cd: Source changed.
+      geo_scope: ALL, or a comma-separated list of region codes.
+      chg_typ: "BUDG budget change; PAUS pause; LNCH launch; RSUM resume; PRCE price change."
+      old_val: Value before. Daily budget for BUDG, price index for PRCE.
+      new_val: Value after.
+
+  mkt_exp:
+    description: Register of marketing experiments.
+    grain: one row per experiment
+    keys: {foreign: {src_cd: dim_src}}
+    columns:
+      exp_id: Experiment id.
+      exp_design: Design, in words.
+      src_cd: Source tested.
+      trt_geos: Treated regions, comma-separated region codes.
+      ctl_geos: Control regions, comma-separated region codes.
+      start_dt: First day of the treatment.
+      end_dt: Last day of the treatment.
+
+  cal_fsc:
+    description: Fiscal calendar.
+    grain: one row per calendar day
+    columns:
+      cal_dt: Calendar date.
+      fsc_yr: Fiscal year. Named after the calendar year in which it starts.
+      fsc_qtr: Fiscal quarter, 1 to 4.
+      fsc_prd: Fiscal period, 1 to 12. Quarters are 4, 5 and 4 weeks.
+      fsc_wk: Fiscal week of the year, 1 to 52, or 53 in a long year.
+      wk_start_dt: Monday that starts the fiscal week.
+      dow: Day of week, 1 Monday to 7 Sunday.
+
+joins:
+  - ord_hdr.cust_id = dim_cust.cust_id
+  - ord_hdr.geo_id = dim_geo.geo_id
+  - ord_hdr.src_cd = dim_src.src_cd
+  - ord_rfnd.ord_id = ord_hdr.ord_id, zero or more refunds per order; aggregate refunds per order before joining to avoid fan-out
+  - map_geo_terr.geo_id = dim_geo.geo_id, with the date between eff_from inclusive and eff_to exclusive
+  - cal_fsc.cal_dt = CAST(timestamp AS DATE)

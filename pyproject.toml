@@ -1,0 +1,26 @@
+[project]
+name = "semantic-tiers-eval"
+version = "0.1.0"
+description = "How much does a semantic layer help an AI agent that answers business questions with raw SQL? The same agent, four tiers of documentation, one answer key."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "modular-agents==0.1.4",
+    "duckdb>=1.1",
+    "pyyaml>=6.0.2",
+]
+
+[project.scripts]
+ste = "semantic_tiers_eval.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

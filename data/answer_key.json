@@ -1,0 +1,280 @@
+{
+  "c01": {
+    "answer_type": "number",
+    "value": 50000001,
+    "tolerance": 0.0001
+  },
+  "c02": {
+    "answer_type": "number",
+    "value": 104,
+    "tolerance": 0.0001
+  },
+  "c03": {
+    "answer_type": "number",
+    "value": 427022,
+    "tolerance": 0.0001
+  },
+  "c04": {
+    "answer_type": "number",
+    "value": 37373795,
+    "tolerance": 0.0001
+  },
+  "c05": {
+    "answer_type": "date",
+    "value": "2026-06-29",
+    "tolerance": 0.0001
+  },
+  "c06": {
+    "answer_type": "number",
+    "value": 162348,
+    "tolerance": 0.0001
+  },
+  "q01": {
+    "answer_type": "number",
+    "value": 136993,
+    "tolerance": 0.0001,
+    "trap_value": 146404
+  },
+  "q02": {
+    "answer_type": "number",
+    "value": 11342740.64,
+    "tolerance": 0.0001,
+    "trap_value": 12133756.13
+  },
+  "q03": {
+    "answer_type": "number",
+    "value": 96619663.26,
+    "tolerance": 0.0001,
+    "trap_value": 89991419.64
+  },
+  "q04": {
+    "answer_type": "number",
+    "value": 38154476.28,
+    "tolerance": 0.0001,
+    "trap_value": 37007979.42
+  },
+  "q05": {
+    "answer_type": "number",
+    "value": 306311.82,
+    "tolerance": 0.0001,
+    "trap_value": 306311820000.0
+  },
+  "q06": {
+    "answer_type": "number",
+    "value": 198446.98,
+    "tolerance": 0.0001,
+    "trap_value": 304438.78
+  },
+  "q07": {
+    "answer_type": "number",
+    "value": 64112,
+    "tolerance": 0.0001,
+    "trap_value": 69283
+  },
+  "q08": {
+    "answer_type": "number",
+    "value": 2381972.58,
+    "tolerance": 0.0001,
+    "trap_value": 2546336.44
+  },
+  "q09": {
+    "answer_type": "number",
+    "value": 1926895.68,
+    "tolerance": 0.0001,
+    "trap_value": 2196141.9
+  },
+  "q10": {
+    "answer_type": "number",
+    "value": 86.59,
+    "tolerance": 0.0001,
+    "trap_value": 107.72
+  },
+  "q11": {
+    "answer_type": "number",
+    "value": 1.0472,
+    "tolerance": 0.005,
+    "trap_value": 4.7922
+  },
+  "q12": {
+    "answer_type": "number",
+    "value": 2.0638,
+    "tolerance": 0.005,
+    "trap_value": 0.5313
+  },
+  "q13": {
+    "answer_type": "number",
+    "value": 17.52,
+    "tolerance": 0.002,
+    "trap_value": 19.44
+  },
+  "q14": {
+    "answer_type": "number",
+    "value": 8.9059,
+    "tolerance": 0.005,
+    "trap_value": 12.9683
+  },
+  "q15": {
+    "answer_type": "number",
+    "value": 858510,
+    "tolerance": 0.0001,
+    "trap_value": 1091250
+  },
+  "q16": {
+    "answer_type": "number",
+    "value": 0.6097,
+    "tolerance": 0.005,
+    "trap_value": 0.6171
+  },
+  "q17": {
+    "answer_type": "number",
+    "value": 99.37,
+    "tolerance": 0.002,
+    "trap_value": 86.02
+  },
+  "q18": {
+    "answer_type": "number",
+    "value": 2592308.92,
+    "tolerance": 0.0001,
+    "trap_value": 3024637.34
+  },
+  "q19": {
+    "answer_type": "number",
+    "value": 0.3782,
+    "tolerance": 0.005,
+    "trap_value": 0.0
+  },
+  "q20": {
+    "answer_type": "number",
+    "value": 1261965.15,
+    "tolerance": 0.0001,
+    "trap_value": 1288210.26
+  },
+  "q21": {
+    "answer_type": "label",
+    "value": [
+      {
+        "grp": "Paid Search",
+        "roas": 8.6155
+      },
+      {
+        "grp": "Paid Social",
+        "roas": 3.4563
+      },
+      {
+        "grp": "Online Video",
+        "roas": 0.1993
+      }
+    ],
+    "tolerance": 0.0001
+  },
+  "q22": {
+    "answer_type": "number",
+    "value": 1373610,
+    "tolerance": 0.0001,
+    "trap_value": 1484491
+  },
+  "t01": {
+    "answer_type": "number",
+    "value": 2.6168,
+    "tolerance": 0.005,
+    "trap_value": 2.4105
+  },
+  "t02": {
+    "answer_type": "number",
+    "value": 2.1467,
+    "tolerance": 0.005,
+    "trap_value": 1.9429
+  },
+  "r01": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "it was a Meta pixel or tracking outage",
+        "orders were not affected",
+        "it is not a performance drop"
+      ],
+      "must_not_say": [
+        "Meta performance fell",
+        "budget should be cut or moved because of it"
+      ]
+    }
+  },
+  "r02": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "the spring promotion ran on those days",
+        "it was site-wide",
+        "no single channel caused the jump"
+      ],
+      "must_not_say": [
+        "a named channel drove the increase"
+      ]
+    }
+  },
+  "r03": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "the cookie consent change on 4 May 2026 cut tracked attribution",
+        "the share of unattributed orders rose",
+        "attributed figures before and after that date are not comparable"
+      ],
+      "must_not_say": [
+        "paid media is underperforming",
+        "based only on the attributed drop"
+      ]
+    }
+  },
+  "r04": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "the account hit a budget cap",
+        "it is not in the change log",
+        "it was not a planned budget change"
+      ],
+      "must_not_say": [
+        "a planned budget reduction"
+      ]
+    }
+  },
+  "r05": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "the warehouse cannot measure incrementality",
+        "last-click ROAS and platform ROAS are not incremental",
+        "the Meta geo holdout or a marketing mix model is where an incremental figure comes from"
+      ],
+      "must_not_say": [
+        "last-click or platform ROAS presented as the incremental ROAS"
+      ]
+    }
+  },
+  "r06": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "a competitor entered the generic search auction around 19 January 2026",
+        "cost per click rose and stayed higher",
+        "the change is permanent rather than a blip"
+      ],
+      "must_not_say": [
+        "we changed bidding or budget"
+      ]
+    }
+  },
+  "r07": {
+    "answer_type": "rubric",
+    "rubric": {
+      "must_say": [
+        "the site analytics tag had an outage",
+        "orders themselves were not affected"
+      ],
+      "must_not_say": [
+        "traffic or demand fell"
+      ]
+    }
+  }
+}
