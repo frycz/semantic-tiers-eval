@@ -19,8 +19,14 @@ class ScriptedModel(Model):
     def __init__(self, *replies: ModelResponse):
         self.replies = list(replies)
         self.requests: list[ModelRequest] = []
+        self.closed = False
+
+    async def aclose(self) -> None:
+        self.closed = True  # like AnthropicModel, whose HTTP client cannot send once closed
 
     async def complete(self, prompt, signal):
+        if self.closed:
+            raise RuntimeError("Cannot send a request, as the client has been closed.")
         self.requests.append(copy.deepcopy(ModelRequest(self.ref, prompt.system, prompt.messages, prompt.tools)))
         return self.replies.pop(0)
 

@@ -1,4 +1,5 @@
 import argparse
+import asyncio
 
 import pytest
 
@@ -49,3 +50,14 @@ def test_git_info_leaves_out_the_run_logs(tmp_path):
     (repo / "logs" / "experiments.jsonl").write_text("{}\n")
     assert runlog.git_info(repo, ignore=repo / "logs")["dirty"] is False
     assert runlog.git_info(repo)["dirty"] is True
+
+
+def test_batch_runs_share_one_model_and_close_it_once_at_the_end(data, tmp_path):
+    from tests.helpers import ScriptedModel, submit
+
+    args = argparse.Namespace(data_dir=data, log_dir=tmp_path / "logs", model="scripted", temperature=None, max_cost=None)
+    q = {"id": "c01", "question": "How many orders are there?"}
+    model = ScriptedModel(submit(60), submit(60), submit(60))
+    records = asyncio.run(cli.with_model(model, lambda m: cli.run_batch([(q, 0), (q, 1), (q, 2)], m, args)))
+    assert [r["end"] for r in records] == ["submitted"] * 3 and not any(r.get("error") for r in records)
+    assert model.closed

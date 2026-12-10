@@ -66,8 +66,8 @@ A run ends in one of these ways, recorded as `end`: `submitted`, `no_submit` (th
 
 Runs are graded when the summary is printed, so a change to the grading re-grades every past run without new model calls. Only runs whose `answer_key_sha256` matches the current answer key are graded. The code is in `grading.py`.
 
-- Numbers: correct within the question's relative tolerance (absolute when the answer is 0). A string value is parsed after dropping thousands separators, currency signs and spaces, and a trailing `%` is divided by 100.
-- Dates: exact match.
+- Numbers: correct within the question's relative tolerance (absolute when the answer is 0). A string value is parsed after dropping currency signs and spaces. With both `,` and `.` the last one is the decimal separator (`1,234.5`, `1.234,5`). A lone comma is a thousands separator when every group after it has 3 digits (`1,234`), else a decimal comma (`2,41`). A trailing `%` is divided by 100.
+- Dates: the day must match exactly. A time part is ignored, so `2026-03-01T00:00:00` counts as `2026-03-01`.
 - `q21`: the value names the right channel group and no other, and its ROAS is graded as a number, from the value or else from the explanation.
 - A wrong number that equals the question's trap value is marked as a trap hit: it shows which trap the agent fell into.
 - Null on a number, date or label question: declined, counted as wrong but not as confidently wrong.

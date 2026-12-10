@@ -10,14 +10,31 @@ grade() returns a dict with `result` and details. `result` is one of:
 - unknown: the question id is not in the answer key."""
 
 import re
+from datetime import datetime
 from typing import Any
 
-NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
+# a number in text: with thousands separators (1,234.5) or without (1234.5)
+NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?")
+
+
+def _separators(s: str) -> tuple[str, list[str]]:
+    """The number with only a decimal point. With both separators the last one is the decimal one (1.234,56 or 1,234.56).
+    A lone comma is a thousands separator when every group after it has 3 digits (1,234 or 1,234,567), else a decimal
+    comma (2,41)."""
+    if "," in s and "." in s:
+        return (s.replace(".", "").replace(",", "."), ["decimal_comma"]) if s.rfind(",") > s.rfind(".") else (s.replace(",", ""), [])
+    if "," in s:
+        if all(len(g) == 3 for g in s.split(",")[1:]):
+            return s.replace(",", ""), []
+        if s.count(",") == 1:
+            return s.replace(",", "."), ["decimal_comma"]
+    return s, []
 
 
 def parse_number(value: Any) -> tuple[float | None, list[str]]:
-    """A number from a number or a string. Thousands separators, currency signs and spaces are dropped; a trailing % divides
-    by 100, since the prompt asks for decimals. Returns the number and what was coerced, so it can be checked."""
+    """A number from a number or a string. Currency signs and spaces are dropped, thousands separators and decimal commas
+    are read as in _separators, and a trailing % divides by 100, since the prompt asks for decimals. Returns the number
+    and what was coerced, so it can be checked."""
     if isinstance(value, bool):
         return None, []
     if isinstance(value, (int, float)):
@@ -25,14 +42,27 @@ def parse_number(value: Any) -> tuple[float | None, list[str]]:
     if not isinstance(value, str):
         return None, []
     notes = ["parsed_from_string"]
-    s = re.sub(r"[,\s$€£]|PLN|zł", "", value.strip())
+    s = re.sub(r"[\s$€£]|PLN|zł", "", value.strip())
     if s.endswith("%"):
         s, notes = s[:-1], notes + ["percent_given"]
+    s, more = _separators(s)
     try:
         n = float(s)
     except ValueError:
         return None, []
-    return (n / 100 if "percent_given" in notes else n), notes
+    return (n / 100 if "percent_given" in notes else n), notes + more
+
+
+def parse_date(value: Any) -> str | None:
+    """An ISO date (YYYY-MM-DD) from a date or a datetime string, such as 2026-03-01T00:00:00 or 2026-03-01 00:00."""
+    try:
+        return datetime.fromisoformat(str(value).strip()).date().isoformat()
+    except ValueError:
+        return None
+
+
+def _number_in_text(n: str) -> float:
+    return float(n.replace(",", ""))
 
 
 def within(v: float, gold: float, tolerance: float) -> bool:
@@ -60,8 +90,9 @@ def _grade_label(value: Any, explanation: str, key: dict) -> dict:
         return {"result": "wrong", "notes": ["wrong_label"]}
     roas, tol = rows[0]["roas"], key["tolerance"]
     if nums := NUMBER.findall(str(value)):
-        return {"result": "correct" if within(float(nums[0]), roas, tol) else "wrong", "notes": [] if within(float(nums[0]), roas, tol) else ["wrong_roas"]}
-    if any(within(float(n), roas, tol) for n in NUMBER.findall(explanation or "")):
+        ok = within(_number_in_text(nums[0]), roas, tol)
+        return {"result": "correct" if ok else "wrong", "notes": [] if ok else ["wrong_roas"]}
+    if any(within(_number_in_text(n), roas, tol) for n in NUMBER.findall(explanation or "")):
         return {"result": "correct", "notes": ["roas_from_explanation"]}
     return {"result": "wrong", "notes": ["no_roas"]}
 
@@ -84,7 +115,11 @@ def grade(run: dict, key: dict) -> dict:
         case "number":
             return _grade_number(value, entry)
         case "date":
-            return {"result": "correct" if str(value).strip() == entry["value"] else "wrong"}
+            date = parse_date(value)
+            if date is None:
+                return {"result": "wrong", "notes": ["not_a_date"]}
+            notes = [] if date == str(value).strip() else ["parsed_from_datetime"]
+            return {"result": "correct" if date == entry["value"] else "wrong", "notes": notes}
         case "label":
             return _grade_label(value, answer.get("explanation", ""), entry)
     return {"result": "unknown"}

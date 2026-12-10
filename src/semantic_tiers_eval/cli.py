@@ -72,7 +72,10 @@ def make_model(args: argparse.Namespace) -> AnthropicModel:
 async def run_one(question: str, listed: dict | None, tier: int, model: Model, args: argparse.Namespace,
                   trace: TraceBus | None = None, reraise: bool = True) -> dict:
     """One run of one question at one tier, appended to the run log whatever happens. Returns the log record.
-    With reraise=False an error in the run is only recorded in the record's `error`; an interrupt is always raised."""
+    With reraise=False an error in the run is only recorded in the record's `error`; an interrupt is always raised.
+
+    The run starts and closes only its own tools. The model belongs to the caller, which shares it between runs and
+    closes it once at the end: closing the agent would close the model's HTTP client, and every later run would fail."""
     layer_dir = args.data_dir / "layer"
     run_id = runlog.new_run_id()
     recorder = runlog.UsageRecorder(trace)
@@ -95,8 +98,11 @@ async def run_one(question: str, listed: dict | None, tier: int, model: Model, a
     t0 = time.monotonic()
     out = None
     try:
-        async with agent:
+        try:
+            await agent.harness.start()
             out = await agent.run(question)
+        finally:
+            await agent.harness.aclose()
     except BaseException as e:
         record["error"] = f"{type(e).__name__}: {e}"
         if reraise or not isinstance(e, Exception):
@@ -138,7 +144,7 @@ def cmd_ask(args: argparse.Namespace) -> None:
         return
 
     trace = None if args.silent else TraceBus()
-    record = asyncio.run(run_one(question, listed, args.tier, make_model(args), args, trace))
+    record = asyncio.run(with_model(make_model(args), lambda model: run_one(question, listed, args.tier, model, args, trace)))
     if trace:
         print(f"\n{section('done')} {trace.calls} model calls · {paint(f'${trace.cost_usd:.4f}', 'bold', 'cyan')}\n")
     answer = record["answer"] or {}
@@ -149,6 +155,15 @@ def cmd_ask(args: argparse.Namespace) -> None:
     print(f"{paint('explanation:', 'bold')} {answer.get('explanation')}")
     log = runlog.EXPERIMENTS_LOG if listed else runlog.ADHOC_LOG
     print(paint(f"logged as run {len(runs) + 1} in {args.log_dir / log}, run id {record['run_id']}", "dim"))
+
+
+async def with_model(model: Model, work):
+    """Runs work(model) with the model started, and closes it afterwards, whatever happens."""
+    await model.start()
+    try:
+        return await work(model)
+    finally:
+        await model.aclose()
 
 
 MAX_ERRORS_IN_A_ROW = 3
@@ -217,7 +232,7 @@ def cmd_batch(args: argparse.Namespace) -> None:
         print(paint(warning, "yellow"))
     if not confirm(args.yes):
         return
-    records = asyncio.run(run_batch(plan, make_model(args), args))
+    records = asyncio.run(with_model(make_model(args), lambda model: run_batch(plan, model, args)))
     cost = sum(r["totals"]["cost_usd"] for r in records)
     failed = sum(bool(r.get("error")) for r in records)
     print(f"\n{len(records)} of {len(plan)} runs done{f' ({failed} failed)' if failed else ''} · ${cost:.4f}."
