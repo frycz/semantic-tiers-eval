@@ -1,4 +1,5 @@
-"""Draw the report's charts from results/results.json into results/charts/, as SVG and PNG.
+"""Draw the report's charts from results/results.json into results/charts/, as SVG and PNG, in a light and a dark
+theme: <name>.svg and <name>-dark.svg.
 
     uv run --group charts python scripts/charts.py
 
@@ -28,28 +29,42 @@ TIER_TICKS = [f"Tier {i}\n{n}" for i, n in enumerate(TIER_NAMES)]
 INPUT_PRICE, CACHE_READ_PRICE = 1.0, 0.1
 QUESTION_TOKENS = 60  # roughly the question's share of the first call's input, the rest is the cacheable prompt
 
-SURFACE, TEXT, TEXT_2, GRID = "#ffffff", "#191919", "#666666", "#e6e6e6"
-BLUE, ORANGE, GREY = "#257de0", "#f47230", "#b3b3b3"
-RAMP = ["#f4f8fd", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+# Each theme: surface, text, secondary text, grid, the two series, text on a bar, and the heatmap ramp from 0% to 100%
+# with the share above which a cell's text turns light.
+THEMES = {
+    "light": dict(SURFACE="#ffffff", TEXT="#191919", TEXT_2="#666666", GRID="#e6e6e6", BLUE="#257de0",
+                  ORANGE="#f47230", ON_BAR="#ffffff", RAMP_TEXT_AT=0.55,
+                  RAMP=["#f4f8fd", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]),
+    "dark": dict(SURFACE="#191919", TEXT="#efefef", TEXT_2="#9c9c9c", GRID="#333333", BLUE="#338ced",
+                 ORANGE="#e76624", ON_BAR="#ffffff", RAMP_TEXT_AT=0.0,
+                 RAMP=["#24272c", "#162d4d", "#0f3d7a", "#0f4a96", "#1757ac", "#1b64be", "#2370cd", "#338ced"]),
+}
+SUFFIX = ""
 
-plt.rcParams.update({
-    "font.family": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
-    "font.size": 11,
-    "text.color": TEXT,
-    "axes.labelcolor": TEXT_2,
-    "axes.edgecolor": GRID,
-    "xtick.color": TEXT_2,
-    "ytick.color": TEXT_2,
-    "figure.facecolor": SURFACE,
-    "axes.facecolor": SURFACE,
-    "svg.fonttype": "none",
-})
+
+def set_theme(name):
+    global SUFFIX
+    globals().update(THEMES[name])
+    SUFFIX = "" if name == "light" else f"-{name}"
+    plt.rcParams.update({
+        "font.family": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
+        "font.size": 11,
+        "text.color": TEXT,
+        "axes.labelcolor": TEXT_2,
+        "axes.edgecolor": GRID,
+        "xtick.color": TEXT_2,
+        "ytick.color": TEXT_2,
+        "figure.facecolor": SURFACE,
+        "axes.facecolor": SURFACE,
+        "savefig.facecolor": SURFACE,
+        "svg.fonttype": "none",
+    })
 
 
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("svg", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.25)
+        fig.savefig(OUT / f"{name}{SUFFIX}.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 
@@ -115,9 +130,9 @@ def accuracy_cost(results):
     cached = {t: per_run_cached[t] * tiers[t]["graded"] / tiers[t]["correct"] for t in per_run_cached}
     for t, v in cached.items():
         i = TIERS.index(t)
-        right.plot([i - 0.275, i + 0.275], [v, v], color=SURFACE, linewidth=1.8, linestyle=(0, (3, 2)))
+        right.plot([i - 0.275, i + 0.275], [v, v], color=ON_BAR, linewidth=1.8, linestyle=(0, (3, 2)))
         right.annotate(f"${v:.3f}", (i, v), textcoords="offset points", xytext=(0, 5), ha="center", fontsize=9.5,
-                       color=SURFACE)
+                       color=ON_BAR)
     right.set_xticks(list(x), TIER_TICKS, fontsize=9.5)
     right.set_ylim(0, max(cost) * 1.18)
     right.yaxis.set_major_formatter(lambda v, _: f"${v:.2f}")
@@ -171,7 +186,7 @@ def traps(results):
             a = acc(trap, t)
             ax.add_patch(plt.Rectangle((i + 0.03, r + 0.06), 0.94, 0.88, color=cmap(a), linewidth=0))
             ax.text(i + 0.5, r + 0.5, f"{c['correct']}/{c['graded']}", ha="center", va="center", fontsize=8.5,
-                    color=SURFACE if a >= 0.55 else TEXT)
+                    color="#ffffff" if a >= RAMP_TEXT_AT else TEXT)
     ax.set_xlim(0, 4)
     ax.set_ylim(len(rows), 0)
     ax.set_xticks([0.5, 1.5, 2.5, 3.5], TIER_TICKS, fontsize=9.5)
@@ -190,8 +205,10 @@ def traps(results):
 
 def main():
     results = json.loads(RESULTS.read_text())
-    accuracy_cost(results)
-    traps(results)
+    for theme in THEMES:
+        set_theme(theme)
+        accuracy_cost(results)
+        traps(results)
     print(f"Wrote {', '.join(sorted(p.name for p in OUT.iterdir()))} to {OUT}")
 
 

@@ -1,4 +1,5 @@
-// Render the "same question, four tiers" cards from results/results.json into results/cards/, as 1080x1350 PNGs.
+// Render the "same question, four tiers" cards from results/results.json into results/cards/, as 1080x1350 PNGs, in
+// a light and a dark theme: card<n>.png and card<n>-dark.png.
 //
 //   NODE_PATH=$(npm root -g) node scripts/cards.js
 //
@@ -49,37 +50,46 @@ function mode(runs) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
 }
 
+const THEMES = {
+  light: { surface: "#ffffff", text: "#191919", "text-2": "#666666", rule: "#efefef", muted: "#9c9c9c",
+           ok: "#006c10", no: "#b42d2e", "fix-bg": "#f4f8fd", accent: "#257de0", "fix-label": "#1757ac" },
+  dark: { surface: "#191919", text: "#efefef", "text-2": "#9c9c9c", rule: "#2e2e2e", muted: "#7a7a7a",
+          ok: "#0aac23", no: "#eb6263", "fix-bg": "#16243a", accent: "#338ced", "fix-label": "#84b9f3" },
+};
+const themeCss = (t) => `:root { ${Object.entries(THEMES[t]).map(([k, v]) => `--${k}: ${v};`).join(" ")} }`;
+
 const CSS = `
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1080px; height: 1350px; background: #ffffff; color: #191919;
+  body { width: 1080px; height: 1350px; background: var(--surface); color: var(--text);
          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
   .card { width: 1080px; height: 1350px; padding: 96px 88px 80px; display: flex; flex-direction: column; }
-  .kicker { font-size: 26px; color: #666666; letter-spacing: 0.02em; }
+  .kicker { font-size: 26px; color: var(--text-2); letter-spacing: 0.02em; }
   h1 { font-size: 58px; line-height: 1.15; font-weight: 700; margin-top: 24px; }
   .rows { margin-top: 48px; display: flex; flex-direction: column; gap: 6px; }
   .row { display: grid; grid-template-columns: 280px 1fr 120px; align-items: center; padding: 20px 0;
-         border-bottom: 2px solid #efefef; }
-  .tier { font-size: 26px; color: #666666; line-height: 1.3; }
-  .tier b { display: block; color: #191919; font-weight: 600; }
+         border-bottom: 2px solid var(--rule); }
+  .tier { font-size: 26px; color: var(--text-2); line-height: 1.3; }
+  .tier b { display: block; color: var(--text); font-weight: 600; }
   .value { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .value.long { font-size: 40px; }
-  .value.wrong { color: #9c9c9c; text-decoration: line-through; text-decoration-thickness: 4px; font-weight: 500; }
-  .note { font-size: 22px; color: #666666; margin-top: 6px; }
+  .value.wrong { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 4px; font-weight: 500; }
+  .note { font-size: 22px; color: var(--text-2); margin-top: 6px; }
   .verdict { font-size: 26px; font-weight: 600; text-align: right; }
-  .verdict.ok { color: #006c10; }
-  .verdict.no { color: #b42d2e; }
-  .fix { margin-top: 48px; background: #f4f8fd; border-left: 8px solid #257de0; padding: 32px 36px; }
-  .fix .label { font-size: 22px; color: #1757ac; font-weight: 600; letter-spacing: 0.02em; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.no { color: var(--no); }
+  .fix { margin-top: 48px; background: var(--fix-bg); border-left: 8px solid var(--accent); padding: 32px 36px; }
+  .fix .label { font-size: 22px; color: var(--fix-label); font-weight: 600; letter-spacing: 0.02em; }
   .fix code { display: block; font-family: "SF Mono", Menlo, monospace; font-size: 28px; line-height: 1.45; margin-top: 14px; }
   .takeaway { font-size: 30px; line-height: 1.4; margin-top: 40px; }
   .big { font-size: 150px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
   .stat { margin-top: 56px; }
-  .stat .label { font-size: 28px; color: #666666; margin-top: 12px; line-height: 1.35; }
-  .arrow { color: #9c9c9c; font-weight: 400; }
-  .foot { margin-top: auto; font-size: 22px; color: #666666; line-height: 1.5; }
+  .stat .label { font-size: 28px; color: var(--text-2); margin-top: 12px; line-height: 1.35; }
+  .arrow { color: var(--muted); font-weight: 400; }
+  .foot { margin-top: auto; font-size: 22px; color: var(--text-2); line-height: 1.5; }
 `;
 
-const page = (body) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="card">${body}</div></body></html>`;
+let THEME = "light";
+const page = (body) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${themeCss(THEME)}${CSS}</style></head><body><div class="card">${body}</div></body></html>`;
 
 function exampleCard(ex, n, total) {
   const q = results.questions.find((x) => x.id === ex.id);
@@ -143,17 +153,20 @@ function closingCard(n, total) {
 
 (async () => {
   const total = EXAMPLES.length + 2;
-  const cards = [titleCard(total), ...EXAMPLES.map((ex, i) => exampleCard(ex, i + 2, total)), closingCard(total, total)];
   fs.mkdirSync(OUT, { recursive: true });
   // Playwright's own Chromium when it is downloaded, else the installed Google Chrome.
   const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
   const tab = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
-  for (const [i, html] of cards.entries()) {
-    await tab.setContent(html);
-    const overflow = await tab.evaluate(() => document.body.scrollHeight > 1350);
-    const file = path.join(OUT, `card${i + 1}.png`);
-    await tab.screenshot({ path: file, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
-    console.log(`${file}${overflow ? "  (content overflows the card)" : ""}`);
+  for (const theme of Object.keys(THEMES)) {
+    THEME = theme;
+    const cards = [titleCard(total), ...EXAMPLES.map((ex, i) => exampleCard(ex, i + 2, total)), closingCard(total, total)];
+    for (const [i, html] of cards.entries()) {
+      await tab.setContent(html);
+      const overflow = await tab.evaluate(() => document.body.scrollHeight > 1350);
+      const file = path.join(OUT, `card${i + 1}${theme === "light" ? "" : `-${theme}`}.png`);
+      await tab.screenshot({ path: file, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
+      console.log(`${file}${overflow ? "  (content overflows the card)" : ""}`);
+    }
   }
   await browser.close();
 })();
