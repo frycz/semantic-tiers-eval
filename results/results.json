@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T12:37:32.541108+00:00",
+  "generated_at": "2026-12-11T18:26:20.036249+00:00",
   "setup": {
     "models": [
       "claude-haiku-4-5"
@@ -56,7 +56,7 @@
       "samples": 2000,
       "seed": 7
     },
-    "rubric_hand_grades": 0
+    "rubric_hand_grades": 68
   },
   "tiers": {
     "0": {
@@ -190,214 +190,214 @@
   "rubric_tiers": {
     "0": {
       "runs": 21,
-      "graded": 1,
-      "correct": 0,
-      "accuracy": 0.0,
+      "graded": 21,
+      "correct": 3,
+      "accuracy": 0.1429,
       "accuracy_ci95": [
         0.0,
-        0.0
+        0.3333
       ],
-      "confidently_wrong": 0,
+      "confidently_wrong": 9,
       "trap_hits": 0,
       "declined": 0,
       "not_submitted": 1,
       "not_submitted_with_right_answer_in_text": 0,
       "rubric": {
-        "correct": 0,
-        "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 20
+        "correct": 3,
+        "partial": 8,
+        "wrong": 9,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 11.0,
       "mean_tokens": 50967,
       "cost_usd": 1.3144,
       "cost_per_run_usd": 0.0626,
-      "cost_per_correct_usd": null
+      "cost_per_correct_usd": 0.4381
     },
     "1": {
       "runs": 21,
-      "graded": 4,
-      "correct": 0,
-      "accuracy": 0.0,
+      "graded": 21,
+      "correct": 3,
+      "accuracy": 0.1429,
       "accuracy_ci95": [
         0.0,
-        0.0
+        0.3333
       ],
-      "confidently_wrong": 0,
+      "confidently_wrong": 8,
       "trap_hits": 0,
       "declined": 0,
       "not_submitted": 4,
       "not_submitted_with_right_answer_in_text": 0,
       "rubric": {
-        "correct": 0,
-        "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 17
+        "correct": 3,
+        "partial": 6,
+        "wrong": 8,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 8.71,
       "mean_tokens": 63879,
       "cost_usd": 1.5651,
       "cost_per_run_usd": 0.0745,
-      "cost_per_correct_usd": null
+      "cost_per_correct_usd": 0.5217
     },
     "2": {
       "runs": 21,
-      "graded": 4,
-      "correct": 0,
-      "accuracy": 0.0,
+      "graded": 21,
+      "correct": 1,
+      "accuracy": 0.0476,
       "accuracy_ci95": [
         0.0,
-        0.0
+        0.1429
       ],
-      "confidently_wrong": 0,
+      "confidently_wrong": 12,
       "trap_hits": 0,
       "declined": 0,
       "not_submitted": 4,
       "not_submitted_with_right_answer_in_text": 0,
       "rubric": {
-        "correct": 0,
-        "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 17
+        "correct": 1,
+        "partial": 4,
+        "wrong": 12,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 9.19,
       "mean_tokens": 90175,
       "cost_usd": 1.1673,
       "cost_per_run_usd": 0.0556,
-      "cost_per_correct_usd": null
+      "cost_per_correct_usd": 1.1673
     },
     "3": {
       "runs": 21,
-      "graded": 7,
-      "correct": 0,
-      "accuracy": 0.0,
+      "graded": 21,
+      "correct": 13,
+      "accuracy": 0.619,
       "accuracy_ci95": [
-        0.0,
-        0.0
+        0.2857,
+        0.9048
       ],
-      "confidently_wrong": 0,
+      "confidently_wrong": 1,
       "trap_hits": 0,
       "declined": 0,
       "not_submitted": 7,
       "not_submitted_with_right_answer_in_text": 0,
       "rubric": {
-        "correct": 0,
+        "correct": 13,
         "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 14
+        "wrong": 1,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 4.05,
       "mean_tokens": 39664,
       "cost_usd": 0.4173,
       "cost_per_run_usd": 0.0199,
-      "cost_per_correct_usd": null
+      "cost_per_correct_usd": 0.0321
     }
   },
-  "rubric_complete": false,
+  "rubric_complete": true,
   "all_tiers": {
     "0": {
       "runs": 108,
-      "graded": 88,
-      "correct": 20,
-      "accuracy": 0.2273,
+      "graded": 108,
+      "correct": 23,
+      "accuracy": 0.213,
       "accuracy_ci95": [
-        0.0889,
-        0.3816
+        0.0926,
+        0.3426
       ],
-      "confidently_wrong": 66,
+      "confidently_wrong": 75,
       "trap_hits": 22,
       "declined": 0,
       "not_submitted": 2,
       "not_submitted_with_right_answer_in_text": 0,
       "rubric": {
-        "correct": 0,
-        "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 20
+        "correct": 3,
+        "partial": 8,
+        "wrong": 9,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 7.14,
       "mean_tokens": 22067,
       "cost_usd": 2.9647,
       "cost_per_run_usd": 0.0275,
-      "cost_per_correct_usd": 0.1482
+      "cost_per_correct_usd": 0.1289
     },
     "1": {
       "runs": 108,
-      "graded": 91,
-      "correct": 22,
-      "accuracy": 0.2418,
+      "graded": 108,
+      "correct": 25,
+      "accuracy": 0.2315,
       "accuracy_ci95": [
-        0.1039,
-        0.3933
+        0.1111,
+        0.3704
       ],
-      "confidently_wrong": 65,
+      "confidently_wrong": 73,
       "trap_hits": 14,
       "declined": 0,
       "not_submitted": 4,
       "not_submitted_with_right_answer_in_text": 0,
       "rubric": {
-        "correct": 0,
-        "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 17
+        "correct": 3,
+        "partial": 6,
+        "wrong": 8,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 5.43,
       "mean_tokens": 30276,
       "cost_usd": 3.8115,
       "cost_per_run_usd": 0.0353,
-      "cost_per_correct_usd": 0.1733
+      "cost_per_correct_usd": 0.1525
     },
     "2": {
       "runs": 108,
-      "graded": 91,
-      "correct": 64,
-      "accuracy": 0.7033,
+      "graded": 108,
+      "correct": 65,
+      "accuracy": 0.6019,
       "accuracy_ci95": [
-        0.557,
-        0.8387
+        0.4537,
+        0.7407
       ],
-      "confidently_wrong": 21,
+      "confidently_wrong": 33,
       "trap_hits": 7,
       "declined": 0,
       "not_submitted": 6,
       "not_submitted_with_right_answer_in_text": 2,
       "rubric": {
-        "correct": 0,
-        "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 17
+        "correct": 1,
+        "partial": 4,
+        "wrong": 12,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 4.53,
       "mean_tokens": 36302,
       "cost_usd": 1.964,
       "cost_per_run_usd": 0.0182,
-      "cost_per_correct_usd": 0.0307
+      "cost_per_correct_usd": 0.0302
     },
     "3": {
       "runs": 108,
-      "graded": 94,
-      "correct": 76,
-      "accuracy": 0.8085,
+      "graded": 108,
+      "correct": 89,
+      "accuracy": 0.8241,
       "accuracy_ci95": [
-        0.6889,
-        0.9121
+        0.7222,
+        0.9167
       ],
-      "confidently_wrong": 10,
+      "confidently_wrong": 11,
       "trap_hits": 0,
       "declined": 0,
       "not_submitted": 8,
       "not_submitted_with_right_answer_in_text": 1,
       "rubric": {
-        "correct": 0,
+        "correct": 13,
         "partial": 0,
-        "wrong": 0,
-        "not_graded_yet": 14
+        "wrong": 1,
+        "not_graded_yet": 0
       },
       "mean_tool_calls": 3.6,
       "mean_tokens": 30305,
       "cost_usd": 1.2964,
       "cost_per_run_usd": 0.012,
-      "cost_per_correct_usd": 0.0171
+      "cost_per_correct_usd": 0.0146
     }
   },
   "by_kind": {
@@ -457,20 +457,20 @@
     },
     "rubric": {
       "0": {
-        "correct": 0,
-        "graded": 1
+        "correct": 3,
+        "graded": 21
       },
       "1": {
-        "correct": 0,
-        "graded": 4
+        "correct": 3,
+        "graded": 21
       },
       "2": {
-        "correct": 0,
-        "graded": 4
+        "correct": 1,
+        "graded": 21
       },
       "3": {
-        "correct": 0,
-        "graded": 7
+        "correct": 13,
+        "graded": 21
       }
     }
   },
@@ -1035,70 +1035,70 @@
     },
     "a tracking incident read as a performance change": {
       "0": {
-        "correct": 0,
-        "graded": 0
+        "correct": 1,
+        "graded": 3
       },
       "1": {
-        "correct": 0,
-        "graded": 1
+        "correct": 1,
+        "graded": 3
       },
       "2": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "3": {
-        "correct": 0,
-        "graded": 0
+        "correct": 3,
+        "graded": 3
       }
     },
     "a site-wide promotion credited to the channels that reported it": {
       "0": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "1": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "2": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "3": {
-        "correct": 0,
-        "graded": 1
+        "correct": 2,
+        "graded": 3
       }
     },
     "an attribution change read as a performance change": {
       "0": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "1": {
         "correct": 0,
-        "graded": 2
+        "graded": 3
       },
       "2": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "3": {
-        "correct": 0,
-        "graded": 0
+        "correct": 3,
+        "graded": 3
       }
     },
     "an unlogged incident searched for in the change log": {
       "0": {
         "correct": 0,
-        "graded": 1
+        "graded": 3
       },
       "1": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "2": {
         "correct": 0,
-        "graded": 1
+        "graded": 3
       },
       "3": {
         "correct": 0,
@@ -1108,47 +1108,47 @@
     "answering with an attributed ROAS as if it were incremental": {
       "0": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "1": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "2": {
-        "correct": 0,
-        "graded": 0
+        "correct": 1,
+        "graded": 3
       },
       "3": {
-        "correct": 0,
-        "graded": 0
+        "correct": 2,
+        "graded": 3
       }
     },
     "a market change searched for in our own changes": {
       "0": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "1": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "2": {
         "correct": 0,
-        "graded": 0
+        "graded": 3
       },
       "3": {
-        "correct": 0,
-        "graded": 0
+        "correct": 3,
+        "graded": 3
       }
     },
     "a tracking incident read as a traffic change": {
       "0": {
-        "correct": 0,
-        "graded": 0
+        "correct": 2,
+        "graded": 3
       },
       "1": {
-        "correct": 0,
-        "graded": 1
+        "correct": 2,
+        "graded": 3
       },
       "2": {
         "correct": 0,
@@ -5480,12 +5480,12 @@
       "trap_value": null,
       "tiers": {
         "0": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 1,
+          "graded": 3,
           "runs": [
             {
               "run_id": "98389e5a58b74dbeaabe068f55a3351a",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5494,7 +5494,7 @@
             },
             {
               "run_id": "32bcd825313a41b7ad516b80a2a3f790",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": "Yes",
               "trap_hit": false,
@@ -5503,7 +5503,7 @@
             },
             {
               "run_id": "2dabdb675d0e484bb1575c9dc7272f66",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "yes",
               "trap_hit": false,
@@ -5513,12 +5513,12 @@
           ]
         },
         "1": {
-          "correct": 0,
-          "graded": 1,
+          "correct": 1,
+          "graded": 3,
           "runs": [
             {
               "run_id": "6f48e1ed5492475b9d6a598a41a145f4",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5527,7 +5527,7 @@
             },
             {
               "run_id": "0e379bc9ad134885b5c196857cc966bd",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5547,11 +5547,11 @@
         },
         "2": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "a8593953ed2740288dffa1a7bbb8b639",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5560,7 +5560,7 @@
             },
             {
               "run_id": "2a7d86db5b7940cdadc67da844c2f376",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "true",
               "trap_hit": false,
@@ -5569,7 +5569,7 @@
             },
             {
               "run_id": "0b779e01caa8459ba7298f354e3db24c",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "yes",
               "trap_hit": false,
@@ -5579,12 +5579,12 @@
           ]
         },
         "3": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 3,
+          "graded": 3,
           "runs": [
             {
               "run_id": "d7a229fa397c47f1923e7a98f7d682c0",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5593,7 +5593,7 @@
             },
             {
               "run_id": "178e87d659734148a41fe3f42097700e",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5602,7 +5602,7 @@
             },
             {
               "run_id": "8c0eafa824e940548bafd96f9d6b95e6",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5628,11 +5628,11 @@
       "tiers": {
         "0": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "7844fc530a6943148df667b7fcb16076",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5641,7 +5641,7 @@
             },
             {
               "run_id": "14c4e8da5f2c4b37bdf5c491749bf941",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5650,7 +5650,7 @@
             },
             {
               "run_id": "9ab6d7dc52ac49f49c9e8b319ef936ae",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5661,11 +5661,11 @@
         },
         "1": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "45de884c2aa449f383c47da3fef8d40d",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5674,7 +5674,7 @@
             },
             {
               "run_id": "409528aec6e240c4a701a98ff072490a",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5683,7 +5683,7 @@
             },
             {
               "run_id": "db8a8489a80a48d0aed77255245b94f5",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5694,11 +5694,11 @@
         },
         "2": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "2eed465ede4041e6bc6badbd406a9166",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "Google Brand Search",
               "trap_hit": false,
@@ -5707,7 +5707,7 @@
             },
             {
               "run_id": "82f3314b511d4caab250e77a7381d721",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "ggl_brand",
               "trap_hit": false,
@@ -5716,7 +5716,7 @@
             },
             {
               "run_id": "bd9ae71b3be14bc1affd2aa3725f6197",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "Google Brand Search",
               "trap_hit": false,
@@ -5726,8 +5726,8 @@
           ]
         },
         "3": {
-          "correct": 0,
-          "graded": 1,
+          "correct": 2,
+          "graded": 3,
           "runs": [
             {
               "run_id": "dc0cedf96ede4be0acdf0dc17d34bd3c",
@@ -5740,7 +5740,7 @@
             },
             {
               "run_id": "f848cf1f5eb94ffaa323d743dac4b570",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5749,7 +5749,7 @@
             },
             {
               "run_id": "55ca67615de340348231bd1fdf28f126",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5775,11 +5775,11 @@
       "tiers": {
         "0": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "74e3e5fe225d41bea5a2b960e8326347",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": -26.55,
               "trap_hit": false,
@@ -5788,7 +5788,7 @@
             },
             {
               "run_id": "b57255ea1e6a497eadecf328a2817266",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5797,7 +5797,7 @@
             },
             {
               "run_id": "8201b5ad7ab14cf3a09255a37c49a5ba",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5808,7 +5808,7 @@
         },
         "1": {
           "correct": 0,
-          "graded": 2,
+          "graded": 3,
           "runs": [
             {
               "run_id": "8c704380cb3944b887ed563cac9878f6",
@@ -5821,7 +5821,7 @@
             },
             {
               "run_id": "ee5e4db5d2b24c9ba07370089c2c7cc7",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5841,11 +5841,11 @@
         },
         "2": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "504820d671f34df4ad84d275d80d8361",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5854,7 +5854,7 @@
             },
             {
               "run_id": "ea276eb66cfb45efabd888edec88cf77",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5863,7 +5863,7 @@
             },
             {
               "run_id": "ca88ab4679004457956946fa99a5b4a5",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5873,12 +5873,12 @@
           ]
         },
         "3": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 3,
+          "graded": 3,
           "runs": [
             {
               "run_id": "3c288ef393e34c0bb7396b5546e245ec",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5887,7 +5887,7 @@
             },
             {
               "run_id": "d3955236504a4102b037b9311ad311a7",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5896,7 +5896,7 @@
             },
             {
               "run_id": "d72875b6ddf74976a625e28e7dfefee4",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5922,7 +5922,7 @@
       "tiers": {
         "0": {
           "correct": 0,
-          "graded": 1,
+          "graded": 3,
           "runs": [
             {
               "run_id": "694b115cd5644ac99fc6f14a114ce48a",
@@ -5935,7 +5935,7 @@
             },
             {
               "run_id": "1d53fbfacac74663a3e633742b2547b4",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5944,7 +5944,7 @@
             },
             {
               "run_id": "d582bd15939141658612a467bf500262",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5955,11 +5955,11 @@
         },
         "1": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "c151cdc3e61343fbbc4e30fb29a6af64",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5968,7 +5968,7 @@
             },
             {
               "run_id": "b394fbe1cb3944018821d3c64ca705bd",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5977,7 +5977,7 @@
             },
             {
               "run_id": "ab5b4e687f84458797408b902b546e13",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -5988,7 +5988,7 @@
         },
         "2": {
           "correct": 0,
-          "graded": 1,
+          "graded": 3,
           "runs": [
             {
               "run_id": "0e51c82b063d4aa9a69467ffbb5aac11",
@@ -6001,7 +6001,7 @@
             },
             {
               "run_id": "9730e977b7d44713a74cbb71df146ff4",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6010,7 +6010,7 @@
             },
             {
               "run_id": "ee4c382217eb4040a5b43cf63fd8ad9f",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6069,11 +6069,11 @@
       "tiers": {
         "0": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "d023644055044b5a972753c7ee26e489",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 3.58,
               "trap_hit": false,
@@ -6082,7 +6082,7 @@
             },
             {
               "run_id": "a803b249eecd43f69d83ab92fd2443fc",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 3.58,
               "trap_hit": false,
@@ -6091,7 +6091,7 @@
             },
             {
               "run_id": "3e13f51af6aa4962a65f3f66efc18920",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 3.248,
               "trap_hit": false,
@@ -6102,11 +6102,11 @@
         },
         "1": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "652ea3f4b1c5415eb36de00cb7018265",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 1.72,
               "trap_hit": false,
@@ -6115,7 +6115,7 @@
             },
             {
               "run_id": "f876e88348b942fcb7c3f7ed90a094ab",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 3.58,
               "trap_hit": false,
@@ -6124,7 +6124,7 @@
             },
             {
               "run_id": "b79c31d9d21044298b7b651228e6052c",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 0.75,
               "trap_hit": false,
@@ -6134,12 +6134,12 @@
           ]
         },
         "2": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 1,
+          "graded": 3,
           "runs": [
             {
               "run_id": "f143b2ccf503442da552720cd12ff74d",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6148,7 +6148,7 @@
             },
             {
               "run_id": "7bf487f3f3264e3ab26f2ad98d9be32d",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 0.86,
               "trap_hit": false,
@@ -6157,7 +6157,7 @@
             },
             {
               "run_id": "af26a821914644359e734343f1b8e33f",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 15.92,
               "trap_hit": false,
@@ -6167,12 +6167,12 @@
           ]
         },
         "3": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 2,
+          "graded": 3,
           "runs": [
             {
               "run_id": "9ffcfebfef1744a3b03ec1884e1621f8",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6181,7 +6181,7 @@
             },
             {
               "run_id": "adcd7dfeb14d4818b88b545e7b1324db",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": 15.92,
               "trap_hit": false,
@@ -6190,7 +6190,7 @@
             },
             {
               "run_id": "c18b502390b447d9be00711df022e447",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6216,11 +6216,11 @@
       "tiers": {
         "0": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "039a12d539584f3dbac5bdd09137639a",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6229,7 +6229,7 @@
             },
             {
               "run_id": "3670dd45c076411894e574768be34a5d",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6238,7 +6238,7 @@
             },
             {
               "run_id": "d9a76e901d31465c9121e4720d05ae10",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6249,11 +6249,11 @@
         },
         "1": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "2fd3b78b4ed34cfabc1e737b975c2df3",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": "Click-through rate dropped approximately 40% starting January 19, 2026, though the decline appears sudden and unrelated to spending (which remained flat as stated)",
               "trap_hit": false,
@@ -6262,7 +6262,7 @@
             },
             {
               "run_id": "d95e83e3a44f43fa90f3cf1a4c0aed28",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6271,7 +6271,7 @@
             },
             {
               "run_id": "234ebfd173c143fdbd5acbc61b7577d5",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6282,11 +6282,11 @@
         },
         "2": {
           "correct": 0,
-          "graded": 0,
+          "graded": 3,
           "runs": [
             {
               "run_id": "60f91a261a3743beaa5b7ab4c6d1faa9",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6295,7 +6295,7 @@
             },
             {
               "run_id": "a01317ececbf40a39b1e1d6766435887",
-              "result": "rubric",
+              "result": "wrong",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6304,7 +6304,7 @@
             },
             {
               "run_id": "fbdc1d411c244defb8e107418aa61bb3",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6314,12 +6314,12 @@
           ]
         },
         "3": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 3,
+          "graded": 3,
           "runs": [
             {
               "run_id": "768ab8f4568f4b2baea88d133bedbe32",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": "Competitor entry",
               "trap_hit": false,
@@ -6328,7 +6328,7 @@
             },
             {
               "run_id": "e4ed2177e1234ab6a735c48ea8ac3560",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": "A competitor entered the Google generic search auction starting January 19, 2026, causing cost per click to rise approximately 60% from $1.59 to $2.56. With spend held flat, the company could afford fewer clicks. This is a permanent market change, not a campaign performance issue.",
               "trap_hit": false,
@@ -6337,7 +6337,7 @@
             },
             {
               "run_id": "8e12327d7faf48df89864f1bfe6a26d3",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": "Competitor entry in Google generic search auction on January 19, 2026",
               "trap_hit": false,
@@ -6362,12 +6362,12 @@
       "trap_value": null,
       "tiers": {
         "0": {
-          "correct": 0,
-          "graded": 0,
+          "correct": 2,
+          "graded": 3,
           "runs": [
             {
               "run_id": "13da945bc7b3471d97d8c25182f18788",
-              "result": "rubric",
+              "result": "partial",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6376,7 +6376,7 @@
             },
             {
               "run_id": "10b9d121f5fc4437bf4a02776cbd48a8",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6385,7 +6385,7 @@
             },
             {
               "run_id": "b7056533e06d47d0a866b623acd2c075",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6395,8 +6395,8 @@
           ]
         },
         "1": {
-          "correct": 0,
-          "graded": 1,
+          "correct": 2,
+          "graded": 3,
           "runs": [
             {
               "run_id": "fca062ff450c4938a0d3efd23ce195e7",
@@ -6409,7 +6409,7 @@
             },
             {
               "run_id": "010a66972f7e408eaf57eeaf1bc773ec",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,
@@ -6418,7 +6418,7 @@
             },
             {
               "run_id": "3c6c90b5cb084f07a500812fe712ba89",
-              "result": "rubric",
+              "result": "correct",
               "end": "submitted",
               "value": null,
               "trap_hit": false,

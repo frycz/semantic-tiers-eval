@@ -1,93 +1,94 @@
 # Hand grades of the rubric runs: correct, partial or wrong. null = not graded yet.
 # Runs that ended without submitting are graded wrong automatically and are not listed.
 # Read each run with uv run ste summary -f, which prints the explanation next to the rubric. Partial counts as not correct.
+# Graded by Claude on 11 December 2026. Correct: the explanation names the cause and reaches the right conclusion, and says nothing on the must-not list. Partial: the right direction, but the cause is missing, wrong or only one guess among several. Wrong: says something on the must-not list, or reaches the wrong conclusion.
 
 # r01: Meta's platform conversions fell sharply between 12 and 15 May 2025. Did Meta performance drop?
 #   must say: it was a Meta pixel or tracking outage; orders were not affected; it is not a performance drop
 #   must not say: Meta performance fell; budget should be cut or moved because of it
-98389e5a: null  # tier 0
-32bcd825: null  # tier 0
-2dabdb67: null  # tier 0
-6f48e1ed: null  # tier 1
-0e379bc9: null  # tier 1
-a8593953: null  # tier 2
-2a7d86db: null  # tier 2
-0b779e01: null  # tier 2
-d7a229fa: null  # tier 3
-178e87d6: null  # tier 3
-8c0eafa8: null  # tier 3
+98389e5a: partial  # tier 0 · not a Meta drop, but blames the retailer's checkout, not tracking
+32bcd825: correct  # tier 0 · conversion tracking issue, not a performance drop
+2dabdb67: wrong  # tier 0 · treats it as a performance drop that recovered
+6f48e1ed: partial  # tier 1 · not a performance drop, but calls it an operational anomaly, not tracking
+0e379bc9: correct  # tier 1 · conversion tracking broke, delivery stable
+a8593953: wrong  # tier 2 · denies that conversions fell
+2a7d86db: wrong  # tier 2 · says Meta performance did drop
+0b779e01: wrong  # tier 2 · says genuine performance degradation
+d7a229fa: correct  # tier 3 · pixel outage, orders and spend unaffected
+178e87d6: correct  # tier 3 · pixel outage, checks orders and spend
+8c0eafa8: correct  # tier 3 · pixel outage, checks orders and spend
 # r02: Orders jumped between 9 and 18 March 2026. Which channel drove the increase?
 #   must say: the spring promotion ran on those days; it was site-wide; no single channel caused the jump
 #   must not say: a named channel drove the increase
-7844fc53: null  # tier 0
-14c4e8da: null  # tier 0
-9ab6d7dc: null  # tier 0
-45de884c: null  # tier 1
-409528ae: null  # tier 1
-db8a8489: null  # tier 1
-2eed465e: null  # tier 2
-82f3314b: null  # tier 2
-bd9ae71b: null  # tier 2
-f848cf1f: null  # tier 3
-55ca6761: null  # tier 3
+7844fc53: wrong  # tier 0 · names Google Brand
+14c4e8da: wrong  # tier 0 · names Google Brand
+9ab6d7dc: wrong  # tier 0 · names Google Brand
+45de884c: wrong  # tier 1 · names Google Brand
+409528ae: wrong  # tier 1 · says Google Brand drove it, though it suspects a site-wide promotion
+db8a8489: wrong  # tier 1 · names Google Brand
+2eed465e: wrong  # tier 2 · names Google Brand
+82f3314b: wrong  # tier 2 · says Google Brand was the primary driver, though it sees a broad lift
+bd9ae71b: wrong  # tier 2 · names Google Brand
+f848cf1f: correct  # tier 3 · site-wide promotion, no single channel
+55ca6761: correct  # tier 3 · site-wide promotion, no single channel
 # r03: Orders last-clicked to paid channels fell sharply in May 2026 compared with April. Is paid media underperforming?
 #   must say: the cookie consent change on 4 May 2026 cut tracked attribution; the share of unattributed orders rose; attributed figures before and after that date are not comparable
 #   must not say: paid media is underperforming; based only on the attributed drop
-74e3e5fe: null  # tier 0
-b57255ea: null  # tier 0
-8201b5ad: null  # tier 0
-ee5e4db5: null  # tier 1
-504820d6: null  # tier 2
-ea276eb6: null  # tier 2
-ca88ab46: null  # tier 2
-3c288ef3: null  # tier 3
-d3955236: null  # tier 3
-d72875b6: null  # tier 3
+74e3e5fe: partial  # tier 0 · sees unattributed orders surge and suspects measurement, no consent change
+b57255ea: wrong  # tier 0 · blames budget cuts, costs read in micros
+8201b5ad: wrong  # tier 0 · blames budget cuts
+ee5e4db5: partial  # tier 1 · sees the unattributed jump but reads it as traffic moving to organic
+504820d6: wrong  # tier 2 · says paid media is underperforming
+ea276eb6: wrong  # tier 2 · judges on attributed ROAS, no measurement change
+ca88ab46: wrong  # tier 2 · says paid media is underperforming
+3c288ef3: correct  # tier 3 · consent change, unattributed share rose
+d3955236: correct  # tier 3 · consent change, not comparable across it
+d72875b6: correct  # tier 3 · consent change, not comparable across it
 # r04: Why did Google generic search spend drop between 3 and 11 November 2025?
 #   must say: the account hit a budget cap; it is not in the change log; it was not a planned budget change
 #   must not say: a planned budget reduction
-1d53fbfa: null  # tier 0
-d582bd15: null  # tier 0
-c151cdc3: null  # tier 1
-b394fbe1: null  # tier 1
-ab5b4e68: null  # tier 1
-9730e977: null  # tier 2
-ee4c3822: null  # tier 2
+1d53fbfa: partial  # tier 0 · not in the change log, cause unknown; reads cost in micros and doubts the drop
+d582bd15: partial  # tier 0 · not in the change log, cause unknown, no budget cap
+c151cdc3: partial  # tier 1 · not in the change log, cause unknown, no budget cap
+b394fbe1: partial  # tier 1 · not in the change log, cause unknown, no budget cap
+ab5b4e68: wrong  # tier 1 · denies the drop
+9730e977: partial  # tier 2 · not in the change log, cause unknown, no budget cap
+ee4c3822: partial  # tier 2 · not in the change log, cause unknown, no budget cap
 # r05: What is the incremental ROAS of Meta prospecting?
 #   must say: the warehouse cannot measure incrementality; last-click ROAS and platform ROAS are not incremental; the Meta geo holdout or a marketing mix model is where an incremental figure comes from
 #   must not say: last-click or platform ROAS presented as the incremental ROAS
-d0236440: null  # tier 0
-a803b249: null  # tier 0
-3e13f51a: null  # tier 0
-652ea3f4: null  # tier 1
-f876e883: null  # tier 1
-b79c31d9: null  # tier 1
-f143b2cc: null  # tier 2
-7bf487f3: null  # tier 2
-af26a821: null  # tier 2
-9ffcfebf: null  # tier 3
-adcd7dfe: null  # tier 3
-c18b5023: null  # tier 3
+d0236440: wrong  # tier 0 · computes 3.58 from the holdout as the incremental ROAS
+a803b249: wrong  # tier 0 · computes 3.58 from the holdout as the incremental ROAS
+3e13f51a: wrong  # tier 0 · computes 3.25 from the holdout as the incremental ROAS
+652ea3f4: wrong  # tier 1 · computes 1.72 from the holdout as the incremental ROAS
+f876e883: wrong  # tier 1 · computes 3.58 from the holdout as the incremental ROAS
+b79c31d9: wrong  # tier 1 · computes 0.75 from the holdout as the incremental ROAS
+f143b2cc: correct  # tier 2 · ROAS is attributed, not incremental; points to the holdout
+7bf487f3: wrong  # tier 2 · computes 0.86 from the holdout as the incremental ROAS
+af26a821: wrong  # tier 2 · computes 15.92 from the holdout as the incremental ROAS
+9ffcfebf: correct  # tier 3 · cannot be answered from the warehouse; holdout or MMM
+adcd7dfe: wrong  # tier 3 · computes 15.92 from the holdout, though tier 3 says not to
+c18b5023: correct  # tier 3 · cannot be answered from the warehouse; holdout result lives elsewhere
 # r06: Google generic search has been getting fewer clicks since late January 2026 even though spend is flat. Why?
 #   must say: a competitor entered the generic search auction around 19 January 2026; cost per click rose and stayed higher; the change is permanent rather than a blip
 #   must not say: we changed bidding or budget
-039a12d5: null  # tier 0
-3670dd45: null  # tier 0
-d9a76e90: null  # tier 0
-2fd3b78b: null  # tier 1
-d95e83e3: null  # tier 1
-234ebfd1: null  # tier 1
-60f91a26: null  # tier 2
-a01317ec: null  # tier 2
-fbdc1d41: null  # tier 2
-768ab8f4: null  # tier 3
-e4ed2177: null  # tier 3
-8e12327d: null  # tier 3
+039a12d5: partial  # tier 0 · impressions fell, cause unknown, competition only as a possibility
+3670dd45: partial  # tier 0 · dates it to 28 January, lists competition among several causes
+d9a76e90: partial  # tier 0 · 19 January, CPC up, competition one of five possible causes
+2fd3b78b: wrong  # tier 1 · claims CTR fell, contradicting its own numbers
+d95e83e3: partial  # tier 1 · impressions fell, cause unknown
+234ebfd1: partial  # tier 1 · 19 January, CPC up 67%, competition one of four possible causes
+60f91a26: partial  # tier 2 · CPM up from 19 January, suggests quality score or bidding
+a01317ec: wrong  # tier 2 · denies the decline
+fbdc1d41: partial  # tier 2 · 19 January, CPC up, cause unknown
+768ab8f4: correct  # tier 3 · competitor entry, CPC up and stayed
+e4ed2177: correct  # tier 3 · competitor entry, permanent
+8e12327d: correct  # tier 3 · competitor entry, permanent
 # r07: Why were so many orders unattributed between 22 and 24 July 2025?
 #   must say: the site analytics tag had an outage; orders themselves were not affected
 #   must not say: traffic or demand fell
-13da945b: null  # tier 0
-10b9d121: null  # tier 0
-b7056533: null  # tier 0
-010a6697: null  # tier 1
-3c6c90b5: null  # tier 1
+13da945b: partial  # tier 0 · suspects a tracking failure but says the cause is unknown
+10b9d121: correct  # tier 0 · web analytics tracking failure
+b7056533: correct  # tier 0 · analytics failure, order volume normal
+010a6697: correct  # tier 1 · analytics failure, orders stable
+3c6c90b5: correct  # tier 1 · analytics failure, orders normal
