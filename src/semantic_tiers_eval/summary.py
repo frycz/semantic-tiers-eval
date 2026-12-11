@@ -11,12 +11,13 @@ from pathlib import Path
 import yaml
 
 from semantic_tiers_eval import runlog
-from semantic_tiers_eval.grading import grade, gold_text
+from semantic_tiers_eval.grading import grade, gold_text, load_hand_grades
 from semantic_tiers_eval.trace import paint, section
 
 TIERS = range(4)
 KINDS = {"c": "controls", "q": "definitions", "t": "reporting rules", "r": "rubric"}
-WRONG = ("wrong", "declined", "not_submitted")
+WRONG = ("wrong", "partial", "declined", "not_submitted")
+DEFAULT_GRADES = runlog.REPO_ROOT / "results" / "rubric_grades.yaml"
 MODES = ("full", "done", "missing")
 
 
@@ -24,6 +25,7 @@ def add_arguments(p: argparse.ArgumentParser) -> None:
     p.add_argument("--data-dir", type=Path, default=runlog.DEFAULT_DATA_DIR, help="holds questions.yaml and answer_key.json (default data/)")
     p.add_argument("--log-dir", type=Path, default=runlog.DEFAULT_LOG_DIR, help="where experiments.jsonl and adhoc.jsonl are")
     p.add_argument("--model", help="only runs of this model")
+    p.add_argument("--grades", type=Path, default=DEFAULT_GRADES, help="hand grades of the rubric runs (default results/rubric_grades.yaml)")
     p.add_argument("--question", action="append", help="only this question id; repeatable")
     p.add_argument("--failures", "-f", action="store_true", help="also list every wrong run, and every rubric run with its explanation")
     p.add_argument("--mode", choices=MODES, default="full",
@@ -122,7 +124,7 @@ def failures(runs: list[dict], key: dict) -> None:
     print(f"\n{section('wrong runs')}")
     for r in sorted(runs, key=lambda r: (r["question_id"], r["tier"], r["started_at"])):
         g = r["grade"]
-        if g["result"] not in WRONG:
+        if g["result"] not in WRONG or "hand_graded" in g.get("notes", []):
             continue
         value = (r.get("answer") or {}).get("value")
         notes = ", ".join(g.get("notes", []) + (["trap hit"] if g.get("trap_hit") else []))
@@ -130,10 +132,12 @@ def failures(runs: list[dict], key: dict) -> None:
               f" · gold {gold_text(key[r['question_id']])}{f' · {notes}' if notes else ''} · run {r['run_id'][:8]}")
     print(f"\n{section('rubric runs, to grade by reading')}")
     for r in sorted(runs, key=lambda r: (r["question_id"], r["tier"], r["started_at"])):
-        if r["grade"]["result"] != "rubric":
+        g = r["grade"]
+        if g["result"] != "rubric" and "hand_graded" not in g.get("notes", []):
             continue
         rubric = key[r["question_id"]]["rubric"]
-        print(f"\n{paint(r['question_id'], 'bold')} tier {r['tier']} · end {r.get('end')} · run {r['run_id'][:8]}")
+        graded = paint(f"graded {g['result']}", "bold") if g["result"] != "rubric" else paint("not graded yet", "yellow")
+        print(f"\n{paint(r['question_id'], 'bold')} tier {r['tier']} · end {r.get('end')} · run {r['run_id'][:8]} · {graded}")
         print(paint(f"must say: {'; '.join(rubric['must_say'])}", "green"))
         print(paint(f"must not say: {'; '.join(rubric['must_not_say'])}", "red"))
         print((r.get("answer") or {}).get("explanation") or "(no explanation)")
@@ -152,8 +156,9 @@ def run(args: argparse.Namespace) -> None:
         runs = [r for r in runs if r.get("question_id") in args.question]
     current = [r for r in runs if r.get("answer_key_sha256") == key_sha]
     stale = len(runs) - len(current)
+    hand = load_hand_grades(args.grades)
     for r in current:
-        r["grade"] = grade(r, key)
+        r["grade"] = grade(r, key, hand)
     adhoc = [] if args.question else runlog.read_log(args.log_dir / runlog.ADHOC_LOG)
     if args.model:
         adhoc = [r for r in adhoc if r.get("model") == args.model]

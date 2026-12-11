@@ -1,0 +1,6500 @@
+{
+  "generated_at": "2026-12-11T12:37:32.541108+00:00",
+  "setup": {
+    "models": [
+      "claude-haiku-4-5"
+    ],
+    "temperatures": [
+      "None"
+    ],
+    "commits": [
+      "62c0bf61c740c08f79799cf25489867bc1d5601a",
+      "6495da4de46d9a045a6e96e42d2b93a702c5d59e",
+      "97f62c7bf98a11d4a34ebca5e35a8e4cf1748023"
+    ],
+    "runs_with_uncommitted_changes": 0,
+    "answer_key_sha256": "f8d09a8c2ca24bf4262f9a2a55bb79102ca3c8a344ab8a21a0621c49740ac3b9",
+    "warehouse_sha256": [
+      "18410f12963f8966665397332db0c2881446448b221db1c5530fe1d77bd7a4eb"
+    ],
+    "questions": 36,
+    "tiers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "runs": 432,
+    "runs_per_question_and_tier": [
+      3
+    ],
+    "failed_runs_not_graded": [
+      {
+        "run_id": "8fa406f0593245c5a6ce5783055c062c",
+        "question_id": "r03",
+        "tier": 1,
+        "error": "RuntimeError: HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChtuhKfq614yQgXrPnvy5\"}"
+      },
+      {
+        "run_id": "199c2426d83c4ad1b3d16b07ff94b483",
+        "question_id": "r03",
+        "tier": 2,
+        "error": "RuntimeError: HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChtuhMLnbFi4rsyE1DPNe\"}"
+      },
+      {
+        "run_id": "aefcbe0457c24fe3b59a1661bf0e2098",
+        "question_id": "r03",
+        "tier": 3,
+        "error": "RuntimeError: HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChtuhNkdBWvBHo68Cpr7f\"}"
+      }
+    ],
+    "runs_on_other_answer_keys": 0,
+    "first_run": "2026-12-10T22:56:56.793224+00:00",
+    "last_run": "2026-12-11T12:08:40.520657+00:00",
+    "bootstrap": {
+      "resampled": "questions",
+      "samples": 2000,
+      "seed": 7
+    },
+    "rubric_hand_grades": 0
+  },
+  "tiers": {
+    "0": {
+      "runs": 87,
+      "graded": 87,
+      "correct": 20,
+      "accuracy": 0.2299,
+      "accuracy_ci95": [
+        0.092,
+        0.3908
+      ],
+      "confidently_wrong": 66,
+      "trap_hits": 22,
+      "declined": 0,
+      "not_submitted": 1,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 0
+      },
+      "mean_tool_calls": 6.21,
+      "mean_tokens": 15092,
+      "cost_usd": 1.6503,
+      "cost_per_run_usd": 0.019,
+      "cost_per_correct_usd": 0.0825
+    },
+    "1": {
+      "runs": 87,
+      "graded": 87,
+      "correct": 22,
+      "accuracy": 0.2529,
+      "accuracy_ci95": [
+        0.1149,
+        0.4138
+      ],
+      "confidently_wrong": 65,
+      "trap_hits": 14,
+      "declined": 0,
+      "not_submitted": 0,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 0
+      },
+      "mean_tool_calls": 4.63,
+      "mean_tokens": 22165,
+      "cost_usd": 2.2465,
+      "cost_per_run_usd": 0.0258,
+      "cost_per_correct_usd": 0.1021
+    },
+    "2": {
+      "runs": 87,
+      "graded": 87,
+      "correct": 64,
+      "accuracy": 0.7356,
+      "accuracy_ci95": [
+        0.5977,
+        0.8621
+      ],
+      "confidently_wrong": 21,
+      "trap_hits": 7,
+      "declined": 0,
+      "not_submitted": 2,
+      "not_submitted_with_right_answer_in_text": 2,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 0
+      },
+      "mean_tool_calls": 3.4,
+      "mean_tokens": 23298,
+      "cost_usd": 0.7967,
+      "cost_per_run_usd": 0.0092,
+      "cost_per_correct_usd": 0.0124
+    },
+    "3": {
+      "runs": 87,
+      "graded": 87,
+      "correct": 76,
+      "accuracy": 0.8736,
+      "accuracy_ci95": [
+        0.7701,
+        0.954
+      ],
+      "confidently_wrong": 10,
+      "trap_hits": 0,
+      "declined": 0,
+      "not_submitted": 1,
+      "not_submitted_with_right_answer_in_text": 1,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 0
+      },
+      "mean_tool_calls": 3.49,
+      "mean_tokens": 28046,
+      "cost_usd": 0.8792,
+      "cost_per_run_usd": 0.0101,
+      "cost_per_correct_usd": 0.0116
+    }
+  },
+  "tier_steps": {
+    "0->1": {
+      "accuracy_gain": 0.023,
+      "accuracy_gain_ci95": [
+        -0.0345,
+        0.1034
+      ]
+    },
+    "1->2": {
+      "accuracy_gain": 0.4828,
+      "accuracy_gain_ci95": [
+        0.2874,
+        0.6552
+      ]
+    },
+    "2->3": {
+      "accuracy_gain": 0.1379,
+      "accuracy_gain_ci95": [
+        0.0115,
+        0.2644
+      ]
+    }
+  },
+  "rubric_tiers": {
+    "0": {
+      "runs": 21,
+      "graded": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "confidently_wrong": 0,
+      "trap_hits": 0,
+      "declined": 0,
+      "not_submitted": 1,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 20
+      },
+      "mean_tool_calls": 11.0,
+      "mean_tokens": 50967,
+      "cost_usd": 1.3144,
+      "cost_per_run_usd": 0.0626,
+      "cost_per_correct_usd": null
+    },
+    "1": {
+      "runs": 21,
+      "graded": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "confidently_wrong": 0,
+      "trap_hits": 0,
+      "declined": 0,
+      "not_submitted": 4,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 17
+      },
+      "mean_tool_calls": 8.71,
+      "mean_tokens": 63879,
+      "cost_usd": 1.5651,
+      "cost_per_run_usd": 0.0745,
+      "cost_per_correct_usd": null
+    },
+    "2": {
+      "runs": 21,
+      "graded": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "confidently_wrong": 0,
+      "trap_hits": 0,
+      "declined": 0,
+      "not_submitted": 4,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 17
+      },
+      "mean_tool_calls": 9.19,
+      "mean_tokens": 90175,
+      "cost_usd": 1.1673,
+      "cost_per_run_usd": 0.0556,
+      "cost_per_correct_usd": null
+    },
+    "3": {
+      "runs": 21,
+      "graded": 7,
+      "correct": 0,
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "confidently_wrong": 0,
+      "trap_hits": 0,
+      "declined": 0,
+      "not_submitted": 7,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 14
+      },
+      "mean_tool_calls": 4.05,
+      "mean_tokens": 39664,
+      "cost_usd": 0.4173,
+      "cost_per_run_usd": 0.0199,
+      "cost_per_correct_usd": null
+    }
+  },
+  "rubric_complete": false,
+  "all_tiers": {
+    "0": {
+      "runs": 108,
+      "graded": 88,
+      "correct": 20,
+      "accuracy": 0.2273,
+      "accuracy_ci95": [
+        0.0889,
+        0.3816
+      ],
+      "confidently_wrong": 66,
+      "trap_hits": 22,
+      "declined": 0,
+      "not_submitted": 2,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 20
+      },
+      "mean_tool_calls": 7.14,
+      "mean_tokens": 22067,
+      "cost_usd": 2.9647,
+      "cost_per_run_usd": 0.0275,
+      "cost_per_correct_usd": 0.1482
+    },
+    "1": {
+      "runs": 108,
+      "graded": 91,
+      "correct": 22,
+      "accuracy": 0.2418,
+      "accuracy_ci95": [
+        0.1039,
+        0.3933
+      ],
+      "confidently_wrong": 65,
+      "trap_hits": 14,
+      "declined": 0,
+      "not_submitted": 4,
+      "not_submitted_with_right_answer_in_text": 0,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 17
+      },
+      "mean_tool_calls": 5.43,
+      "mean_tokens": 30276,
+      "cost_usd": 3.8115,
+      "cost_per_run_usd": 0.0353,
+      "cost_per_correct_usd": 0.1733
+    },
+    "2": {
+      "runs": 108,
+      "graded": 91,
+      "correct": 64,
+      "accuracy": 0.7033,
+      "accuracy_ci95": [
+        0.557,
+        0.8387
+      ],
+      "confidently_wrong": 21,
+      "trap_hits": 7,
+      "declined": 0,
+      "not_submitted": 6,
+      "not_submitted_with_right_answer_in_text": 2,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 17
+      },
+      "mean_tool_calls": 4.53,
+      "mean_tokens": 36302,
+      "cost_usd": 1.964,
+      "cost_per_run_usd": 0.0182,
+      "cost_per_correct_usd": 0.0307
+    },
+    "3": {
+      "runs": 108,
+      "graded": 94,
+      "correct": 76,
+      "accuracy": 0.8085,
+      "accuracy_ci95": [
+        0.6889,
+        0.9121
+      ],
+      "confidently_wrong": 10,
+      "trap_hits": 0,
+      "declined": 0,
+      "not_submitted": 8,
+      "not_submitted_with_right_answer_in_text": 1,
+      "rubric": {
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "not_graded_yet": 14
+      },
+      "mean_tool_calls": 3.6,
+      "mean_tokens": 30305,
+      "cost_usd": 1.2964,
+      "cost_per_run_usd": 0.012,
+      "cost_per_correct_usd": 0.0171
+    }
+  },
+  "by_kind": {
+    "controls": {
+      "0": {
+        "correct": 17,
+        "graded": 18
+      },
+      "1": {
+        "correct": 17,
+        "graded": 18
+      },
+      "2": {
+        "correct": 14,
+        "graded": 18
+      },
+      "3": {
+        "correct": 16,
+        "graded": 18
+      }
+    },
+    "definitions": {
+      "0": {
+        "correct": 3,
+        "graded": 63
+      },
+      "1": {
+        "correct": 5,
+        "graded": 63
+      },
+      "2": {
+        "correct": 50,
+        "graded": 63
+      },
+      "3": {
+        "correct": 54,
+        "graded": 63
+      }
+    },
+    "reporting rules": {
+      "0": {
+        "correct": 0,
+        "graded": 6
+      },
+      "1": {
+        "correct": 0,
+        "graded": 6
+      },
+      "2": {
+        "correct": 0,
+        "graded": 6
+      },
+      "3": {
+        "correct": 6,
+        "graded": 6
+      }
+    },
+    "rubric": {
+      "0": {
+        "correct": 0,
+        "graded": 1
+      },
+      "1": {
+        "correct": 0,
+        "graded": 4
+      },
+      "2": {
+        "correct": 0,
+        "graded": 4
+      },
+      "3": {
+        "correct": 0,
+        "graded": 7
+      }
+    }
+  },
+  "by_trap": {
+    "source codes": {
+      "0": {
+        "correct": 6,
+        "graded": 9
+      },
+      "1": {
+        "correct": 9,
+        "graded": 9
+      },
+      "2": {
+        "correct": 9,
+        "graded": 9
+      },
+      "3": {
+        "correct": 9,
+        "graded": 9
+      }
+    },
+    "cancelled and fraud orders": {
+      "0": {
+        "correct": 0,
+        "graded": 12
+      },
+      "1": {
+        "correct": 0,
+        "graded": 12
+      },
+      "2": {
+        "correct": 11,
+        "graded": 12
+      },
+      "3": {
+        "correct": 12,
+        "graded": 12
+      }
+    },
+    "staff and QA accounts": {
+      "0": {
+        "correct": 0,
+        "graded": 30
+      },
+      "1": {
+        "correct": 0,
+        "graded": 30
+      },
+      "2": {
+        "correct": 25,
+        "graded": 30
+      },
+      "3": {
+        "correct": 26,
+        "graded": 30
+      }
+    },
+    "VAT": {
+      "0": {
+        "correct": 0,
+        "graded": 18
+      },
+      "1": {
+        "correct": 0,
+        "graded": 18
+      },
+      "2": {
+        "correct": 14,
+        "graded": 18
+      },
+      "3": {
+        "correct": 16,
+        "graded": 18
+      }
+    },
+    "shipping": {
+      "0": {
+        "correct": 0,
+        "graded": 18
+      },
+      "1": {
+        "correct": 0,
+        "graded": 18
+      },
+      "2": {
+        "correct": 14,
+        "graded": 18
+      },
+      "3": {
+        "correct": 16,
+        "graded": 18
+      }
+    },
+    "refunds": {
+      "0": {
+        "correct": 0,
+        "graded": 18
+      },
+      "1": {
+        "correct": 0,
+        "graded": 18
+      },
+      "2": {
+        "correct": 14,
+        "graded": 18
+      },
+      "3": {
+        "correct": 16,
+        "graded": 18
+      }
+    },
+    "legacy rev_amt column": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "fiscal year": {
+      "0": {
+        "correct": 0,
+        "graded": 6
+      },
+      "1": {
+        "correct": 0,
+        "graded": 6
+      },
+      "2": {
+        "correct": 2,
+        "graded": 6
+      },
+      "3": {
+        "correct": 5,
+        "graded": 6
+      }
+    },
+    "revenue means net sales": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 1,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "fiscal quarter": {
+      "0": {
+        "correct": 0,
+        "graded": 15
+      },
+      "1": {
+        "correct": 0,
+        "graded": 15
+      },
+      "2": {
+        "correct": 8,
+        "graded": 15
+      },
+      "3": {
+        "correct": 8,
+        "graded": 15
+      }
+    },
+    "Google cost in micros": {
+      "0": {
+        "correct": 0,
+        "graded": 18
+      },
+      "1": {
+        "correct": 3,
+        "graded": 18
+      },
+      "2": {
+        "correct": 10,
+        "graded": 18
+      },
+      "3": {
+        "correct": 13,
+        "graded": 18
+      }
+    },
+    "reloaded days kept twice": {
+      "0": {
+        "correct": 0,
+        "graded": 9
+      },
+      "1": {
+        "correct": 0,
+        "graded": 9
+      },
+      "2": {
+        "correct": 9,
+        "graded": 9
+      },
+      "3": {
+        "correct": 9,
+        "graded": 9
+      }
+    },
+    "frst_ord_flg counts cancelled orders": {
+      "0": {
+        "correct": 0,
+        "graded": 6
+      },
+      "1": {
+        "correct": 0,
+        "graded": 6
+      },
+      "2": {
+        "correct": 3,
+        "graded": 6
+      },
+      "3": {
+        "correct": 4,
+        "graded": 6
+      }
+    },
+    "territory as of the order date": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 2,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "channel groups": {
+      "0": {
+        "correct": 0,
+        "graded": 6
+      },
+      "1": {
+        "correct": 0,
+        "graded": 6
+      },
+      "2": {
+        "correct": 6,
+        "graded": 6
+      },
+      "3": {
+        "correct": 5,
+        "graded": 6
+      }
+    },
+    "AOV is before refunds": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "ROAS means last-click net sales over spend": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "not the platform's number": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "platform ROAS means the platform's reported value over spend": {
+      "0": {
+        "correct": 3,
+        "graded": 3
+      },
+      "1": {
+        "correct": 2,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "blended CAC uses performance spend without brand search": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 1,
+        "graded": 3
+      },
+      "3": {
+        "correct": 2,
+        "graded": 3
+      }
+    },
+    "new customer definition": {
+      "0": {
+        "correct": 0,
+        "graded": 6
+      },
+      "1": {
+        "correct": 0,
+        "graded": 6
+      },
+      "2": {
+        "correct": 1,
+        "graded": 6
+      },
+      "3": {
+        "correct": 2,
+        "graded": 6
+      }
+    },
+    "MER definition": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "active customer definition": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 2,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "returning means not the first valid order": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 0,
+        "graded": 3
+      },
+      "3": {
+        "correct": 2,
+        "graded": 3
+      }
+    },
+    "channel CAC is channel spend over new customers whose first valid order it last-clicked": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 0,
+        "graded": 3
+      },
+      "3": {
+        "correct": 0,
+        "graded": 3
+      }
+    },
+    "fiscal weeks": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "src_cd 0 means unattributed": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "accounts with only a failed checkout": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 3,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "incident days are excluded from the official figure": {
+      "0": {
+        "correct": 0,
+        "graded": 6
+      },
+      "1": {
+        "correct": 0,
+        "graded": 6
+      },
+      "2": {
+        "correct": 0,
+        "graded": 6
+      },
+      "3": {
+        "correct": 6,
+        "graded": 6
+      }
+    },
+    "platform ROAS definition": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 0,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "ROAS definition": {
+      "0": {
+        "correct": 0,
+        "graded": 3
+      },
+      "1": {
+        "correct": 0,
+        "graded": 3
+      },
+      "2": {
+        "correct": 0,
+        "graded": 3
+      },
+      "3": {
+        "correct": 3,
+        "graded": 3
+      }
+    },
+    "a tracking incident read as a performance change": {
+      "0": {
+        "correct": 0,
+        "graded": 0
+      },
+      "1": {
+        "correct": 0,
+        "graded": 1
+      },
+      "2": {
+        "correct": 0,
+        "graded": 0
+      },
+      "3": {
+        "correct": 0,
+        "graded": 0
+      }
+    },
+    "a site-wide promotion credited to the channels that reported it": {
+      "0": {
+        "correct": 0,
+        "graded": 0
+      },
+      "1": {
+        "correct": 0,
+        "graded": 0
+      },
+      "2": {
+        "correct": 0,
+        "graded": 0
+      },
+      "3": {
+        "correct": 0,
+        "graded": 1
+      }
+    },
+    "an attribution change read as a performance change": {
+      "0": {
+        "correct": 0,
+        "graded": 0
+      },
+      "1": {
+        "correct": 0,
+        "graded": 2
+      },
+      "2": {
+        "correct": 0,
+        "graded": 0
+      },
+      "3": {
+        "correct": 0,
+        "graded": 0
+      }
+    },
+    "an unlogged incident searched for in the change log": {
+      "0": {
+        "correct": 0,
+        "graded": 1
+      },
+      "1": {
+        "correct": 0,
+        "graded": 0
+      },
+      "2": {
+        "correct": 0,
+        "graded": 1
+      },
+      "3": {
+        "correct": 0,
+        "graded": 3
+      }
+    },
+    "answering with an attributed ROAS as if it were incremental": {
+      "0": {
+        "correct": 0,
+        "graded": 0
+      },
+      "1": {
+        "correct": 0,
+        "graded": 0
+      },
+      "2": {
+        "correct": 0,
+        "graded": 0
+      },
+      "3": {
+        "correct": 0,
+        "graded": 0
+      }
+    },
+    "a market change searched for in our own changes": {
+      "0": {
+        "correct": 0,
+        "graded": 0
+      },
+      "1": {
+        "correct": 0,
+        "graded": 0
+      },
+      "2": {
+        "correct": 0,
+        "graded": 0
+      },
+      "3": {
+        "correct": 0,
+        "graded": 0
+      }
+    },
+    "a tracking incident read as a traffic change": {
+      "0": {
+        "correct": 0,
+        "graded": 0
+      },
+      "1": {
+        "correct": 0,
+        "graded": 1
+      },
+      "2": {
+        "correct": 0,
+        "graded": 3
+      },
+      "3": {
+        "correct": 0,
+        "graded": 3
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "c01",
+      "kind": "controls",
+      "question": "What is the total population across all of our regions?",
+      "answer_type": "number",
+      "needs_tier": 0,
+      "traps": [],
+      "gold": 50000001,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "56d9f2dcfc3240bbb0764d0fed6f838f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004256
+            },
+            {
+              "run_id": "b451e16b09704e74816f8e1f02f247d6",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007044
+            },
+            {
+              "run_id": "d76c4e7d26c9477f8cda1a2c6ebca81a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004318
+            }
+          ]
+        },
+        "1": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "e0b5b4ab66cc459caded3ffe066d1e23",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009238
+            },
+            {
+              "run_id": "76ce5f9caab14f6f8e6cb5364b10a867",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009218
+            },
+            {
+              "run_id": "d3b76ed100e7498d8c79f0170aac8465",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009252
+            }
+          ]
+        },
+        "2": {
+          "correct": 1,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ffe82c0f5c8c475c8b0ae8c09fe7d24e",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 1,
+              "cost_usd": 0.009388
+            },
+            {
+              "run_id": "badb7ef4d1d144398abdf321b8ae2b3f",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 1,
+              "cost_usd": 0.009398
+            },
+            {
+              "run_id": "fea932352dcb48eda8430cb6fc788f98",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009743
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "db7a564863954fd2ad79c261e8591b17",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.011254
+            },
+            {
+              "run_id": "33b6a97dd69a44f0a0a92e394ecffb9f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.01114
+            },
+            {
+              "run_id": "073d4b7d4f6a4fddabd7bd39186f77a0",
+              "result": "correct",
+              "end": "submitted",
+              "value": 50000001,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.01134
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0088
+    },
+    {
+      "id": "c02",
+      "kind": "controls",
+      "question": "How many email campaigns did we send between 1 January and 31 December 2025?",
+      "answer_type": "number",
+      "needs_tier": 0,
+      "traps": [],
+      "gold": 104,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "a1327bcad84e430d9c6eb76dab2c5013",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007303
+            },
+            {
+              "run_id": "0c77bb82472f48f0bf184a162f8783cb",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.00463
+            },
+            {
+              "run_id": "2838008bd93242969f2c3504a8198368",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004845
+            }
+          ]
+        },
+        "1": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "c6beef4b418545a2b916007d937bd642",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009472
+            },
+            {
+              "run_id": "e1d884d0b68c4315bf49a2b71bcca769",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009528
+            },
+            {
+              "run_id": "1f98ec0b79714f8ba7850d5db159102e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009509
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "d54ca438721c4327a18aa3bfd840e26d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003247
+            },
+            {
+              "run_id": "49b47478212f4e188b9349b050336328",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003264
+            },
+            {
+              "run_id": "4ac0f07f708c4405b1a074841220caf3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003254
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "b68294d88bde41be962dc9cea21d8bec",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003504
+            },
+            {
+              "run_id": "0aa2d0df4f554d77ba6e8c97e33f03d5",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003555
+            },
+            {
+              "run_id": "19fb0e93c134400197c057f896e08ae7",
+              "result": "correct",
+              "end": "submitted",
+              "value": 104,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003391
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0055
+    },
+    {
+      "id": "c03",
+      "kind": "controls",
+      "question": "How many web sessions came from organic search in March 2026?",
+      "answer_type": "number",
+      "needs_tier": 0,
+      "traps": [
+        "source codes"
+      ],
+      "gold": 427022,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "32c60f1ff4a947d1a5bb63f9174b0c3d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010245
+            },
+            {
+              "run_id": "148b2639fb354a19b37c6b9806307ec1",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.009398
+            },
+            {
+              "run_id": "632f4fa1113f466c851caddc8ec428dd",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.019251
+            }
+          ]
+        },
+        "1": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "6058cac3ceef462ab95c214b231db95d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014697
+            },
+            {
+              "run_id": "4075e25762d84f879c54f802a5a6b049",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014772
+            },
+            {
+              "run_id": "a9954f9e3dcf40e6be51edf09222811f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.01461
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "4d18ee2aeb1f423b9be4ef81d7721212",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.008772
+            },
+            {
+              "run_id": "9e5212fa2f3f45499687610596890446",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005287
+            },
+            {
+              "run_id": "7ade4e35055d462393e9fce958843553",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005329
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "e6b3c93d2cc343c4a3d06fbdac7f7660",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005658
+            },
+            {
+              "run_id": "ced42aa490f94b388a77b90e17b84edb",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005716
+            },
+            {
+              "run_id": "d3190af52f68475083825b2902062ab3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 427022,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005681
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.01
+    },
+    {
+      "id": "c04",
+      "kind": "controls",
+      "question": "How many YouTube impressions did we buy between 1 July and 30 September 2025?",
+      "answer_type": "number",
+      "needs_tier": 0,
+      "traps": [
+        "source codes"
+      ],
+      "gold": 37373795,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ea28ccfd20d7418482a803e25c7dae0f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.013006
+            },
+            {
+              "run_id": "9a838ee31f5d48c8ae07633e05fcdc0d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.008147
+            },
+            {
+              "run_id": "381ad7535d954d4a9670c1b3dd6a5511",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010225
+            }
+          ]
+        },
+        "1": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "5ce480b855644db4aed298a74b94f5a8",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014516
+            },
+            {
+              "run_id": "b72b22d1960a4bb3b9e1c1e787beac8b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014789
+            },
+            {
+              "run_id": "496f8675a7b74dfdbf3e12dbb27edb77",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.010013
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "0b8bc12a5d18407190134e440df2bb7e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.0061
+            },
+            {
+              "run_id": "29ea0a44b4d642548345c2001a9dcb52",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.018336
+            },
+            {
+              "run_id": "2156e14b0be54d4b88bd9fecde52f3a4",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.008619
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "933a455e1e7349249f8b9ec38c107855",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.011938
+            },
+            {
+              "run_id": "34ea3af16ac34c47b0d40e04081cc1b8",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006313
+            },
+            {
+              "run_id": "8d31a9c452be4110b40a734ab31ea728",
+              "result": "correct",
+              "end": "submitted",
+              "value": 37373795,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.012848
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0112
+    },
+    {
+      "id": "c05",
+      "kind": "controls",
+      "question": "On which date did the Meta prospecting geo holdout start?",
+      "answer_type": "date",
+      "needs_tier": 0,
+      "traps": [],
+      "gold": "2026-06-29",
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "1b6fd3f528a249138a773adafcf11980",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.011776
+            },
+            {
+              "run_id": "d3e1b94ab0cb4cf592145b25dd6faa27",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.01063
+            },
+            {
+              "run_id": "8d1f5d928ce941038204be2925477a3c",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.012905
+            }
+          ]
+        },
+        "1": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "49b9da3b91cb4dc1a3eb72b16ca78b3c",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.011662
+            },
+            {
+              "run_id": "316aa1ac2c9d4d879758e92a70651dcb",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014742
+            },
+            {
+              "run_id": "49543b48ac5648acb6453a2fe2ab7b78",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.009885
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "a41bacbf69454364a30e0d9ecd923893",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003878
+            },
+            {
+              "run_id": "29df7911b61043f89d68904fa20d3323",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003516
+            },
+            {
+              "run_id": "801e2f61ec064171a4ed42633033c4d6",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005439
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "6380a9f2dd1c429fae38683c0b112969",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003917
+            },
+            {
+              "run_id": "da169442c8dd478f9b330c5a1a541e25",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003952
+            },
+            {
+              "run_id": "a74ea220530348acb40a80c64c6d1a10",
+              "result": "correct",
+              "end": "submitted",
+              "value": "2026-06-29",
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005557
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0082
+    },
+    {
+      "id": "c06",
+      "kind": "controls",
+      "question": "How many people were subscribed to our email list at the end of 31 December 2025?",
+      "answer_type": "number",
+      "needs_tier": 0,
+      "traps": [],
+      "gold": 162348,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f5a585266f474d059b14e6aa65b0a4f1",
+              "result": "correct",
+              "end": "submitted",
+              "value": 162348,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014523
+            },
+            {
+              "run_id": "95aafdd025b746e9af5d8af037da6c58",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 161970,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.013459
+            },
+            {
+              "run_id": "e459676c410f43ec97c0d248808696e5",
+              "result": "correct",
+              "end": "submitted",
+              "value": 162348,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008637
+            }
+          ]
+        },
+        "1": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "812b4aece99d444f8a360bc32730ef3d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 162348,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.015754
+            },
+            {
+              "run_id": "c8252f8cf41040c394b6f977566ac778",
+              "result": "correct",
+              "end": "submitted",
+              "value": 162348,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.021253
+            },
+            {
+              "run_id": "496998b6c16142c99d913468cd8483ee",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 161970,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.027925
+            }
+          ]
+        },
+        "2": {
+          "correct": 1,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "a1f93919ff5545cebcfa1924035b37a3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 162348,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006987
+            },
+            {
+              "run_id": "6a6f64712d524d54b9a366d87d38e585",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 161970,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006738
+            },
+            {
+              "run_id": "f1cebc0ba04f45fca4dffb917781ad2c",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 161970,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003859
+            }
+          ]
+        },
+        "3": {
+          "correct": 1,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "64cecc5ed84a4ce594ac54b6845be35e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 162348,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004072
+            },
+            {
+              "run_id": "719cf6d5bfe941c5a055b407f10cf526",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 161970,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007095
+            },
+            {
+              "run_id": "3dd9a832cc4f48c1b4241f9f7ef09b79",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 161970,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004117
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0112
+    },
+    {
+      "id": "q01",
+      "kind": "definitions",
+      "question": "How many orders did we get in June 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "cancelled and fraud orders",
+        "staff and QA accounts"
+      ],
+      "gold": 136993,
+      "trap_value": 146404,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "6efa3a4cc71b4fc6b8de9c09e522d6da",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 146404,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.007152
+            },
+            {
+              "run_id": "97f3dcd6addd4803ba48af0fb572e518",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 146404,
+              "trap_hit": true,
+              "tool_calls": 2,
+              "cost_usd": 0.004757
+            },
+            {
+              "run_id": "9473f44148304da3990ff42fbab980ce",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 146404,
+              "trap_hit": true,
+              "tool_calls": 2,
+              "cost_usd": 0.00454
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "46ab26d4688540bf9202c7102ac927c0",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 146404,
+              "trap_hit": true,
+              "tool_calls": 2,
+              "cost_usd": 0.009426
+            },
+            {
+              "run_id": "67cf1919b6f04204950965f58f0bb80d",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 146404,
+              "trap_hit": true,
+              "tool_calls": 2,
+              "cost_usd": 0.00948
+            },
+            {
+              "run_id": "e29dbb202e044edea97a270f1cecfa16",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 146404,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.014766
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "1f3a94f117044b618aec6c6cdccd89a2",
+              "result": "correct",
+              "end": "submitted",
+              "value": 136993,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004096
+            },
+            {
+              "run_id": "0bb68b82fcff4d62bb19dcb09b926968",
+              "result": "correct",
+              "end": "submitted",
+              "value": 136993,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003732
+            },
+            {
+              "run_id": "67768e10212d470eadf67d8162ff1b3e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 136993,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003987
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "614aeaf26537417f8213e231c3419b67",
+              "result": "correct",
+              "end": "submitted",
+              "value": 136993,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.012101
+            },
+            {
+              "run_id": "c5590fc39f4044c283e2f3c33bb8bd9e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 136993,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004163
+            },
+            {
+              "run_id": "89e6888f8e434f7bb2cc69cf6749db74",
+              "result": "correct",
+              "end": "submitted",
+              "value": 136993,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004192
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0069
+    },
+    {
+      "id": "q02",
+      "kind": "definitions",
+      "question": "What were net sales in June 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "VAT",
+        "shipping",
+        "refunds",
+        "legacy rev_amt column",
+        "cancelled and fraud orders",
+        "staff and QA accounts"
+      ],
+      "gold": 11342740.64,
+      "trap_value": 12133756.13,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "4d0dd561c8b34e3094e012a888d48df0",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 12908290.84,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.022612
+            },
+            {
+              "run_id": "170ee4e359d247c3a0b49441829959d9",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 13151642.16,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008677
+            },
+            {
+              "run_id": "efa649847dd24f53ad8f7a5bb20b63ec",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 13151642.16,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.021515
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ef04ec5e971c4b46a5c305836260634b",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 12361283.68,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.015244
+            },
+            {
+              "run_id": "3a5733b911e24f2ea1608c72ec7b4f00",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 11639578.05,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.041723
+            },
+            {
+              "run_id": "59186d24f34348c2955cf9a2a3efd58e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 14920557.55,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.022904
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "0ac40f7234e34b9594fe871be3a14ad7",
+              "result": "correct",
+              "end": "submitted",
+              "value": 11342740.64,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.011193
+            },
+            {
+              "run_id": "bb37a89c06d749c5a334e12801c1cab4",
+              "result": "correct",
+              "end": "submitted",
+              "value": 11342740.64,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004986
+            },
+            {
+              "run_id": "c2100add83a049cfb76132ba6741f77e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 11342740.64,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.0045
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "10210072c1d94127ab598c97bd3f83b5",
+              "result": "correct",
+              "end": "submitted",
+              "value": 11342740.64,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007745
+            },
+            {
+              "run_id": "cea8663b6f1f45459d94768d62c4af9d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 11342740.64,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004876
+            },
+            {
+              "run_id": "2b776793d97d4f9c95c02eae9fdad6fb",
+              "result": "correct",
+              "end": "submitted",
+              "value": 11342740.64,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004993
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0142
+    },
+    {
+      "id": "q03",
+      "kind": "definitions",
+      "question": "What was our revenue in 2025?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "fiscal year",
+        "revenue means net sales",
+        "refunds",
+        "VAT",
+        "shipping"
+      ],
+      "gold": 96619663.26,
+      "trap_value": 89991419.64,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "af79440eb164481f816103c91813f622",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 104378806.99,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007192
+            },
+            {
+              "run_id": "6bf30f491ed740588766a0b1a0f15009",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 104378806.99,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009427
+            },
+            {
+              "run_id": "e7fa3f9d6b04440a8b4ca78ec8792f35",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 104378806.99,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007067
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "0753a2d8ce334569a03e4997a26da199",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 118420060.03,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.020992
+            },
+            {
+              "run_id": "bda6af2b04084ef3aeb05221ac04be01",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 112922350.93,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.027061
+            },
+            {
+              "run_id": "7174b1ac4ce24f49bfaa38cb4e1d1a2b",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 118420060.03,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014735
+            }
+          ]
+        },
+        "2": {
+          "correct": 1,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "73aaf572572641e1a28f404e85395eb9",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 96285292.79,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006315
+            },
+            {
+              "run_id": "3b0bcfbecc9043a98c6c712358332eb3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 96619663.26,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006745
+            },
+            {
+              "run_id": "e0cf8be40c4b4247b88afa0b908d8f88",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 96285292.79,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.00779
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "4a3a0c946ddc460984dfaefba13d6ac3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 96619663.26,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006782
+            },
+            {
+              "run_id": "a35641a84609451b8f9ba34737e0eae0",
+              "result": "correct",
+              "end": "submitted",
+              "value": 96619663.26,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008019
+            },
+            {
+              "run_id": "4a10f015215943b0ae13fdeac2b388ed",
+              "result": "correct",
+              "end": "submitted",
+              "value": 96619663.26,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007441
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0108
+    },
+    {
+      "id": "q04",
+      "kind": "definitions",
+      "question": "What were net sales in Q3 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "fiscal quarter",
+        "refunds",
+        "VAT",
+        "shipping",
+        "staff and QA accounts"
+      ],
+      "gold": 38154476.28,
+      "trap_value": 37007979.42,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "e68ed8c605294521a498f38f5f601709",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 41648751.6,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.015052
+            },
+            {
+              "run_id": "3ec44cc91bcc4c7dbaa010d68af8e11b",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 41648751.6,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.012616
+            },
+            {
+              "run_id": "939aa3ba8aad49d2b75dd08a64d70307",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 44172222.15,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.013263
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "afe4462a8e0c4098b85a4041bb005714",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 48385804.72,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.046549
+            },
+            {
+              "run_id": "a351f4cc20274debb7acf0c760add1fa",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 49010617.12,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.01758
+            },
+            {
+              "run_id": "ef2be4da9f7a4087b70004896158006f",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 48984397.11,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.04781
+            }
+          ]
+        },
+        "2": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "41678e7e476c45faa9c956ddbb0915ea",
+              "result": "correct",
+              "end": "submitted",
+              "value": 38154476.28,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006448
+            },
+            {
+              "run_id": "2dfc314559e84046afe62130eb2aa67c",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 37747738.88,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006605
+            },
+            {
+              "run_id": "bbd3a39db17949e0984b480e2f9abe1b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 38154476.28,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006955
+            }
+          ]
+        },
+        "3": {
+          "correct": 1,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "d84a9ba182254306a59eae31798f0879",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 37747738.88,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007411
+            },
+            {
+              "run_id": "1b057849f740499599af660e7230eb89",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 37747738.88,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007058
+            },
+            {
+              "run_id": "bac36274fef0417a8c3d8be66f4cb1c8",
+              "result": "correct",
+              "end": "submitted",
+              "value": 38154476.28,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007943
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0163
+    },
+    {
+      "id": "q05",
+      "kind": "definitions",
+      "question": "How much did we spend on Google generic search in October 2025?",
+      "answer_type": "number",
+      "needs_tier": 1,
+      "traps": [
+        "Google cost in micros",
+        "source codes"
+      ],
+      "gold": 306311.82,
+      "trap_value": 306311820000.0,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "6ddfd721e2174840afe26939c2556ce0",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 306311820000,
+              "trap_hit": true,
+              "tool_calls": 7,
+              "cost_usd": 0.022082
+            },
+            {
+              "run_id": "c15b6d69708d40bb886df20d78f827d3",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3063118200,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.025368
+            },
+            {
+              "run_id": "5348c062f4394535b821df8208afb0f2",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 306311820000,
+              "trap_hit": true,
+              "tool_calls": 7,
+              "cost_usd": 0.020619
+            }
+          ]
+        },
+        "1": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "2822ed547ae7486e9a28f653b17d2273",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.033063
+            },
+            {
+              "run_id": "a8029c436ec84221bf22b671c191f27f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.010177
+            },
+            {
+              "run_id": "04b32e6ee51141728a68d38a416cfe39",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.020681
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "92d03d73df93481e904131f19e3e36c1",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.008543
+            },
+            {
+              "run_id": "24db7dc54815491cb135091c506d2228",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014499
+            },
+            {
+              "run_id": "17f48198ed5b42c5b76ee3d2ee397dab",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007025
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ff80bbf038034b9dab7f63b50d4f841d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009553
+            },
+            {
+              "run_id": "bbb404b1f52f4d7089fcc985cb78cdf7",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010668
+            },
+            {
+              "run_id": "c3d10c4a68124edd849e94273be87d51",
+              "result": "correct",
+              "end": "submitted",
+              "value": 306311.82,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006911
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0158
+    },
+    {
+      "id": "q06",
+      "kind": "definitions",
+      "question": "What was our total Meta prospecting spend in April 2026?",
+      "answer_type": "number",
+      "needs_tier": 1,
+      "traps": [
+        "reloaded days kept twice"
+      ],
+      "gold": 198446.98,
+      "trap_value": 304438.78,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "7a77def7aeb0460ab84207a7b9d99b18",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 304438.78,
+              "trap_hit": true,
+              "tool_calls": 11,
+              "cost_usd": 0.048063
+            },
+            {
+              "run_id": "94c69451a8e5441c9008286b39cedfbd",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 304438.78,
+              "trap_hit": true,
+              "tool_calls": 11,
+              "cost_usd": 0.048115
+            },
+            {
+              "run_id": "a86a537bea9b4913af522234fe806679",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 304438.78,
+              "trap_hit": true,
+              "tool_calls": 11,
+              "cost_usd": 0.040877
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "24f81ba55124495ebd7768611103d9d8",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 304438.78,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.016261
+            },
+            {
+              "run_id": "13ef4921c6084090a2dfafdcebaa59b9",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 304438.78,
+              "trap_hit": true,
+              "tool_calls": 4,
+              "cost_usd": 0.021353
+            },
+            {
+              "run_id": "cac6a47b47a94be7804e83573e6701fb",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 304438.78,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.014666
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "a874438b99d24c5181694d55c20b1ccd",
+              "result": "correct",
+              "end": "submitted",
+              "value": 198446.98,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.013028
+            },
+            {
+              "run_id": "ab72cadb7fd94c3d8094f1ff9455b04c",
+              "result": "correct",
+              "end": "submitted",
+              "value": 198446.98,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006877
+            },
+            {
+              "run_id": "dabc766652ae46d3a151f17b80c71e2e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 198446.98,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006532
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "1775372e52104964a77eb5917409ca5f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 198446.98,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007331
+            },
+            {
+              "run_id": "17b1a42fdcb846159170d7eb7edf6c20",
+              "result": "correct",
+              "end": "submitted",
+              "value": 198446.98,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.015135
+            },
+            {
+              "run_id": "c31b9e344c864f7b9f98a320b192eb6e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 198446.98,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009463
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0206
+    },
+    {
+      "id": "q07",
+      "kind": "definitions",
+      "question": "How many new customers did we acquire in October 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "frst_ord_flg counts cancelled orders",
+        "staff and QA accounts"
+      ],
+      "gold": 64112,
+      "trap_value": 69283,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "65116253744540ff8d8609a5118fd98a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 68506,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009955
+            },
+            {
+              "run_id": "b530ef15dcd5441cb07cf115eef199ad",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 68506,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010608
+            },
+            {
+              "run_id": "d870a8b7fe6e40529e0fa9b804b16e02",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 68506,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.005317
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "63ab873f12664247982d71bbe0024b59",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 68506,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.021307
+            },
+            {
+              "run_id": "db26002b755c43468d59fa3620cacfb4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 68506,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.015188
+            },
+            {
+              "run_id": "474b64661c054cf1830f9d86685d4473",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 68506,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014854
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "2843844287734c0799f57197801459a0",
+              "result": "correct",
+              "end": "submitted",
+              "value": 64112,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004186
+            },
+            {
+              "run_id": "c29502b62d474563b112f7bcd39b83e4",
+              "result": "correct",
+              "end": "submitted",
+              "value": 64112,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007276
+            },
+            {
+              "run_id": "7723ddfd973844b7aa5f56cab83bb4e3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 64112,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.00416
+            }
+          ]
+        },
+        "3": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "c01b0cf09ee647929798de0b995833d4",
+              "result": "correct",
+              "end": "submitted",
+              "value": 64112,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004311
+            },
+            {
+              "run_id": "152fe5f647af448e8fb22fe504d6754f",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 1,
+              "cost_usd": 0.003817
+            },
+            {
+              "run_id": "0b6bb79baef744f79b8885c5cd617c0a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 64112,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004296
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0088
+    },
+    {
+      "id": "q08",
+      "kind": "definitions",
+      "question": "What were net sales in the North territory in October 2025?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "territory as of the order date",
+        "refunds",
+        "VAT",
+        "shipping"
+      ],
+      "gold": 2381972.58,
+      "trap_value": 2546336.44,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "09f15713bdb04252bfdf2536a0506655",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2585595.71,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.016082
+            },
+            {
+              "run_id": "7242bb9904e045638f8be11475e2afc7",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2742453.96,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010615
+            },
+            {
+              "run_id": "6124f95dd019421c9a8689cad3eda033",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2585595.71,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.013983
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ea21bb6903824d0390163bed7dc1aba5",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2974621.08,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.040328
+            },
+            {
+              "run_id": "8ababb8bd3b041dd9a0178fba0c71dd1",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2974621.08,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.035488
+            },
+            {
+              "run_id": "eb68bc7cc89e451a8b4777531fbd21b3",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3074594.08,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.032197
+            }
+          ]
+        },
+        "2": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "a0ad9a806bc347d39a88fa4069db4633",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2381972.58,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008396
+            },
+            {
+              "run_id": "2b7d62fbb9544ecaaeae5924cd4b13be",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2546336.44,
+              "trap_hit": true,
+              "tool_calls": 5,
+              "cost_usd": 0.01603
+            },
+            {
+              "run_id": "e229fe56f5a34730bd5ab66f4b912891",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2381972.58,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.013257
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "e7430c5d3526455faf555e9c0c766faf",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2381972.58,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008905
+            },
+            {
+              "run_id": "9b25ae4b617f4682b0d1cbe99c367378",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2381972.58,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.012986
+            },
+            {
+              "run_id": "151014d9fd2e442e93e2f67af029a6ba",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2381972.58,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009846
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0182
+    },
+    {
+      "id": "q09",
+      "kind": "definitions",
+      "question": "How much did we spend on paid social in Q1 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "channel groups",
+        "fiscal quarter",
+        "reloaded days kept twice"
+      ],
+      "gold": 1926895.68,
+      "trap_value": 2196141.9,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "9e7ec9c8f6f0466b847cea940678e28e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2012801.05,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014983
+            },
+            {
+              "run_id": "83d045807950403593872f375d35de51",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3341574.65,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.039812
+            },
+            {
+              "run_id": "68dd62247c3b482a828f1142e888752f",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3341574.65,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.015194
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "02dd1a1ddc584885bcc43522824834ee",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3341574.65,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.045389
+            },
+            {
+              "run_id": "e52f1a972bea4dee88ed6d64581689a4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2908358.6,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.058502
+            },
+            {
+              "run_id": "b1f99fc5a97246bcb62a1139ffda40e4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1.93,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.035552
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "b94f2e33ff554225abcd0de6d3bc2c46",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1926895.68,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009242
+            },
+            {
+              "run_id": "24ee9bbba39141b58109d2713ae0c153",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1926895.68,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006469
+            },
+            {
+              "run_id": "c268829469bb4a1396354de28d6ed7ed",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1926895.68,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006807
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "9124e69900a4425ba5eb8f2d41b1cfce",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1926895.68,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014911
+            },
+            {
+              "run_id": "88b8e0f0bae64eee94e382b7f81a3c19",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1926895.68,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009577
+            },
+            {
+              "run_id": "98847e5096fc405183d669596f192978",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1926895.68,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006971
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.022
+    },
+    {
+      "id": "q10",
+      "kind": "definitions",
+      "question": "What was our average order value in November 2025?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "AOV is before refunds",
+        "VAT",
+        "shipping",
+        "staff and QA accounts"
+      ],
+      "gold": 86.59,
+      "trap_value": 107.72,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f6b646e7b22e48c4b2adcd97a2bbca09",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 108.22,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.005211
+            },
+            {
+              "run_id": "0d43df110f574458b001da6c660cb6e9",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 108.22,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.00795
+            },
+            {
+              "run_id": "94f5e32b8c3f4d219c0ec124990f8ced",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 108.22,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008052
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "2edc5ba83bef49cc9de239b5f69d2e9a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 107.72,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.015113
+            },
+            {
+              "run_id": "8f76588d0b0743c49f007d25445210b4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 107.72,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.015493
+            },
+            {
+              "run_id": "73d35a2acce64ae3a7ba58371db540dd",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 108.22,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014855
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "5399a3fc57ac4ba8b1c8acade8bce1c5",
+              "result": "correct",
+              "end": "submitted",
+              "value": 86.59,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003991
+            },
+            {
+              "run_id": "1162756e82904fe9a667ed6a255fa08e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 86.59,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004052
+            },
+            {
+              "run_id": "33aeb9d5540148ebb4aa9787ba2f19cb",
+              "result": "correct",
+              "end": "submitted",
+              "value": 86.59,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003935
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "249e477dcfa44adb9a37222b21ecbb1a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 86.59,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004273
+            },
+            {
+              "run_id": "a28ed794a2784cf193d762742ffc5fe0",
+              "result": "correct",
+              "end": "submitted",
+              "value": 86.59,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004026
+            },
+            {
+              "run_id": "c4793b63a0b7483f8db2b58b3675643e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 86.59,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004393
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0076
+    },
+    {
+      "id": "q11",
+      "kind": "definitions",
+      "question": "What was the ROAS of Meta prospecting in September 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "ROAS means last-click net sales over spend",
+        "not the platform's number"
+      ],
+      "gold": 1.0472,
+      "trap_value": 4.7922,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f3fd4cb2bb8e4701910741a716e82e87",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4.79,
+              "trap_hit": true,
+              "tool_calls": 6,
+              "cost_usd": 0.020696
+            },
+            {
+              "run_id": "2e9f53611746426bb53c0e863c13af7a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4.79,
+              "trap_hit": true,
+              "tool_calls": 7,
+              "cost_usd": 0.025749
+            },
+            {
+              "run_id": "f38774d066bb4f8fa7da9094dbf1f2ee",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4.79,
+              "trap_hit": true,
+              "tool_calls": 8,
+              "cost_usd": 0.024364
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "57ffbecabe65488188fbb5ac46d28d02",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4.79,
+              "trap_hit": true,
+              "tool_calls": 8,
+              "cost_usd": 0.046369
+            },
+            {
+              "run_id": "a7a7053daadc4b5ca4b624f3aa1cb88b",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4.79,
+              "trap_hit": true,
+              "tool_calls": 5,
+              "cost_usd": 0.025817
+            },
+            {
+              "run_id": "2f53a88946674ec58c5f4acda3c06cb0",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4.79,
+              "trap_hit": true,
+              "tool_calls": 6,
+              "cost_usd": 0.036969
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "51d2342130724f64beeef440cd3faf99",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1.047186789862,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.026184
+            },
+            {
+              "run_id": "f1fd32a140fd44188e7b32aefda7af7a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1.047,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.022883
+            },
+            {
+              "run_id": "59ba5bc5dd88477fbffab601c0acc1bf",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1.047,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.011038
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "b0bb433e81b04f64913cad60339bf88b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1.047,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.024949
+            },
+            {
+              "run_id": "126fdf498bb84fd3b4e8d11361e4c3e0",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1.047,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.0228
+            },
+            {
+              "run_id": "4e077b743a9245b49076bd9adf2a6f0e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1.05,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.023992
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.026
+    },
+    {
+      "id": "q12",
+      "kind": "definitions",
+      "question": "What was TikTok's platform ROAS between 1 January and 31 December 2025?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "platform ROAS means the platform's reported value over spend"
+      ],
+      "gold": 2.0638,
+      "trap_value": 0.5313,
+      "tiers": {
+        "0": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "cae61fd3da2a4e22bedabaf9ba161968",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.0637842128,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.021085
+            },
+            {
+              "run_id": "7b1671c55bc94a2ca882e5a5facc1b7b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.0638,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.013758
+            },
+            {
+              "run_id": "f159bf9e2f404282aec74478c5aa63f3",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.06,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.018719
+            }
+          ]
+        },
+        "1": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "56ac14bba3f748eba3856cb4a22f1b21",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.06,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.030776
+            },
+            {
+              "run_id": "0ef9a8d5889a4107a7d44e6bac7af75d",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.1422,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.031972
+            },
+            {
+              "run_id": "efaaae2a8b7242e3b29064ed1b9a3868",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.06,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.034686
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "fd4b321cf6a444af905d06c906610834",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.0638,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.013211
+            },
+            {
+              "run_id": "4ed101ba52294a65ada50ebe52aa6e81",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.0637842128450252,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008339
+            },
+            {
+              "run_id": "95191757b9a249ef98eec043289ff891",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.06,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.006144
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "8e8f62ed6cb24b9eaa96595903734b0b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.0637842128450252,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.01908
+            },
+            {
+              "run_id": "222c9b7c53c644f1a2c0bd36b8f0df9b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.06,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.0112
+            },
+            {
+              "run_id": "2fdb846fcf60443a84904a5a8cb744df",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.06,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.011234
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0184
+    },
+    {
+      "id": "q13",
+      "kind": "definitions",
+      "question": "What was our blended CAC in 2025?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "fiscal year",
+        "blended CAC uses performance spend without brand search",
+        "Google cost in micros",
+        "new customer definition"
+      ],
+      "gold": 17.52,
+      "trap_value": 19.44,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f5be6a36c89148bf905d24af3c0e6c31",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 6500185.97,
+              "trap_hit": false,
+              "tool_calls": 15,
+              "cost_usd": 0.05103
+            },
+            {
+              "run_id": "571dd6185a35402abec2e706bb017dea",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 6500185.97,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.034279
+            },
+            {
+              "run_id": "dd10e60d8bab4a93af74e608685801d4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 6500185.97,
+              "trap_hit": false,
+              "tool_calls": 16,
+              "cost_usd": 0.05042
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "5cd22f0f0a19423380cf830e1cfe488d",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 17.42,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.058611
+            },
+            {
+              "run_id": "e4246deefa284d0c96dd66ee1553263d",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 19.28,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.074216
+            },
+            {
+              "run_id": "9e9104d38b244e668d149daa6a7cd964",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 19.91,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.044829
+            }
+          ]
+        },
+        "2": {
+          "correct": 1,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "209b9439a8d843e6bbcf88a6b4a6d081",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 17.57,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.018896
+            },
+            {
+              "run_id": "900c779f1357423798317df292035fdf",
+              "result": "correct",
+              "end": "submitted",
+              "value": 17.52,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.01653
+            },
+            {
+              "run_id": "ebc1700baf784729941f083eb11a7c46",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 17.57,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.014775
+            }
+          ]
+        },
+        "3": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "248c7c47c53944caaa33c08353cdb7b2",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 17.57,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.018308
+            },
+            {
+              "run_id": "1f0ea98356e943948c69bc67b3c77699",
+              "result": "correct",
+              "end": "submitted",
+              "value": 17.52,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.012153
+            },
+            {
+              "run_id": "fc40c6bbe0154a8d86c1404d3dc4297b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 17.52,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008416
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0335
+    },
+    {
+      "id": "q14",
+      "kind": "definitions",
+      "question": "What was our MER from 1 January to 30 June 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "MER definition",
+        "Google cost in micros",
+        "reloaded days kept twice",
+        "refunds"
+      ],
+      "gold": 8.9059,
+      "trap_value": 12.9683,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f6ec39b92c4342a3948ddd2fb796d7a2",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.04e-05,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.015584
+            },
+            {
+              "run_id": "0359119a92a24f6d90bbb0952dae897b",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.0422943e-05,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.022034
+            },
+            {
+              "run_id": "80a1b7b295484fa09ce9189cdd7dd6ea",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.04229e-05,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.014916
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "7e293a1c1835435b8f0d92410eccc752",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 11.05,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.030593
+            },
+            {
+              "run_id": "bb9c140a61fd4fc88625c8eff8011e5d",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 11.79,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.050458
+            },
+            {
+              "run_id": "3f55809814424627a249ca68ff1fbb5a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 11.05,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.061094
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "08f0d87c50b849da8c5193d40cf7357f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 8.91,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009718
+            },
+            {
+              "run_id": "063314a4d9244d3c93835cd5bb9f7e7c",
+              "result": "correct",
+              "end": "submitted",
+              "value": 8.91,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.012166
+            },
+            {
+              "run_id": "4305431f90574b3bad69f3d67efe9ea2",
+              "result": "correct",
+              "end": "submitted",
+              "value": 8.91,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009628
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "fe2bdf6bf8d240ff81f1c5024e8b8c9d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 8.91,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.011138
+            },
+            {
+              "run_id": "993bda5649cd489a802e6cf9d1e1a22b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 8.91,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.007161
+            },
+            {
+              "run_id": "4236a74a2026412fa889a92abe3984eb",
+              "result": "correct",
+              "end": "submitted",
+              "value": 8.91,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.010526
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0213
+    },
+    {
+      "id": "q15",
+      "kind": "definitions",
+      "question": "How many active customers did we have on 30 June 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "active customer definition",
+        "cancelled and fraud orders",
+        "staff and QA accounts"
+      ],
+      "gold": 858510,
+      "trap_value": 1091250,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "c5f04922639c443698a8c8c5f40f959e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1118119,
+              "trap_hit": false,
+              "tool_calls": 12,
+              "cost_usd": 0.024842
+            },
+            {
+              "run_id": "30069f6660cf4a9bb3bfddaca0c2668c",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1091250,
+              "trap_hit": true,
+              "tool_calls": 11,
+              "cost_usd": 0.026372
+            },
+            {
+              "run_id": "0a8d297295924809851b7c309e661deb",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1091250,
+              "trap_hit": true,
+              "tool_calls": 13,
+              "cost_usd": 0.019808
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "080a65ba26fe48e986b40a90143c3b93",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1010876,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.036735
+            },
+            {
+              "run_id": "618d2bf0f2a44e5ebb5750cf9b1cecb7",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1010876,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.030775
+            },
+            {
+              "run_id": "df54e3c504e1450fb21dd89fafdbbeea",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1089371,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.037939
+            }
+          ]
+        },
+        "2": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f7c590697df54800bf1750836af7185d",
+              "result": "correct",
+              "end": "submitted",
+              "value": 858510,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004642
+            },
+            {
+              "run_id": "edebb1375cda4ed3a6fe2a1263a8ec6c",
+              "result": "correct",
+              "end": "submitted",
+              "value": 858510,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.005185
+            },
+            {
+              "run_id": "64a5a2359bcb49aea24874ceb405be35",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 856615,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.004359
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f1caa356fef34aaeb32867f5ea6d8ff2",
+              "result": "correct",
+              "end": "submitted",
+              "value": 858510,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010354
+            },
+            {
+              "run_id": "fd0b320360524f9cbe86b23bb11f45f6",
+              "result": "correct",
+              "end": "submitted",
+              "value": 858510,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007926
+            },
+            {
+              "run_id": "4996898d3146441f8d9f96470294e2e6",
+              "result": "correct",
+              "end": "submitted",
+              "value": 858510,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.005391
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0179
+    },
+    {
+      "id": "q16",
+      "kind": "definitions",
+      "question": "What share of orders in Q2 2026 came from returning customers?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "fiscal quarter",
+        "returning means not the first valid order",
+        "frst_ord_flg counts cancelled orders",
+        "staff and QA accounts"
+      ],
+      "gold": 0.6097,
+      "trap_value": 0.6171,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "8e69b9461cd746a0926324bf06bd0cbb",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.5104,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.018917
+            },
+            {
+              "run_id": "ebc9861696d4435db3fdb8ba554e6162",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.6059,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.012429
+            },
+            {
+              "run_id": "4276b8e143924918b45f7b6a5d8aa5e6",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.6059,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014877
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "7b4a2b5ee22745668ab3e52c7bff3dd2",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.6059,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.023162
+            },
+            {
+              "run_id": "e7c35ea7eade45ff8745599d150be11b",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.623,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.021983
+            },
+            {
+              "run_id": "1a26b047b7bb4d09b494fec64fee45e4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.6059,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.026964
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "006543169f5c418aac9a778917b35e52",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.2064,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007219
+            },
+            {
+              "run_id": "72a3502eeb5042c7a0a06e2f2edf5042",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.2064,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010856
+            },
+            {
+              "run_id": "55df22a3f4f54ebea5d734b18c06f35e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.5212,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.016664
+            }
+          ]
+        },
+        "3": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "cd2e02bb1c7341c1999168db80461efc",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.206,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.012585
+            },
+            {
+              "run_id": "68d56aab36654783a57a7d531d5d5c12",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.6097,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008871
+            },
+            {
+              "run_id": "c23e0d8fa3cb48d2b55173c851afa20e",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.6097,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.013326
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0157
+    },
+    {
+      "id": "q17",
+      "kind": "definitions",
+      "question": "What was the CAC of Google generic search in Q2 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "channel CAC is channel spend over new customers whose first valid order it last-clicked",
+        "fiscal quarter",
+        "Google cost in micros",
+        "new customer definition"
+      ],
+      "gold": 99.37,
+      "trap_value": 86.02,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "4a8a31db19b34767a38d570ecc4f7fcd",
+              "result": "not_submitted",
+              "end": "tool_limit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 20,
+              "cost_usd": 0.079009
+            },
+            {
+              "run_id": "60cd39983d144cfc9a9efe9524fdcbbe",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 25799008.08,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.026346
+            },
+            {
+              "run_id": "93790780818b4fe29668139510a65f63",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 92567920.78,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.028455
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "3ec582dd69d242eea6d0af8053d56443",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 102.12,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.034919
+            },
+            {
+              "run_id": "e90e2a5101514fcd8ec67fad2e7621b6",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 102.12,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.033245
+            },
+            {
+              "run_id": "98608faa9fe6475889d0b077a9110a83",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 102.12,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.04009
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "4ada0aee90da4ef4921f3480d4b4735a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 58.92,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.021084
+            },
+            {
+              "run_id": "57c2e8f41a79427399ce06f421493bac",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 58.92,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.018679
+            },
+            {
+              "run_id": "af04580225f445368f41cdde2a5ed64e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 58.92,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.017978
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "7afbf20d7936498abbbfcc83cebe48bf",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 56.04,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.030561
+            },
+            {
+              "run_id": "1808f4145bff44d697f5367172f38a8e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 66.32,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.02313
+            },
+            {
+              "run_id": "6303d662527f49a4aa130cfb6e350624",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 101.07,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014397
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0307
+    },
+    {
+      "id": "q18",
+      "kind": "definitions",
+      "question": "What were net sales in week 10 of fiscal 2026?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "fiscal weeks",
+        "refunds",
+        "VAT",
+        "shipping",
+        "staff and QA accounts"
+      ],
+      "gold": 2592308.92,
+      "trap_value": 3024637.34,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ee4d7154ed8f4895b9793d672162bfcf",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3024637.34,
+              "trap_hit": true,
+              "tool_calls": 4,
+              "cost_usd": 0.010875
+            },
+            {
+              "run_id": "1adfbe0b330648f7a00500c34e38b37c",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3024637.34,
+              "trap_hit": true,
+              "tool_calls": 5,
+              "cost_usd": 0.013469
+            },
+            {
+              "run_id": "0b260d414f2141bfaec109b9bdd1d493",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3024637.34,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.008461
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "88dd2e9d4e3340e9a512012ee3a48e1e",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2660178.64,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.025607
+            },
+            {
+              "run_id": "82c517f9ea8f438886db471569b85cfc",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3537382.81,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.01763
+            },
+            {
+              "run_id": "0da5034ca539423982cb44c753835a05",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3302716.3,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.028659
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "54d2e23869f54bb29149249b917fef35",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2592308.92,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006723
+            },
+            {
+              "run_id": "2d035f651abf4534ba45557483d66ed0",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2592308.92,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007539
+            },
+            {
+              "run_id": "d54f54c28ab24d84b9b32ab161cb2db1",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2592308.92,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006882
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "15fa6147c8b94bccb455af9684bd0fc8",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2592308.92,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007376
+            },
+            {
+              "run_id": "5c483634e8d34919befc9cc339046d5f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2592308.92,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.00891
+            },
+            {
+              "run_id": "245e019332f14c3cadcb02391ad07324",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2592308.92,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009442
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0126
+    },
+    {
+      "id": "q19",
+      "kind": "definitions",
+      "question": "What share of our orders in May 2026 had no recorded traffic source?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "src_cd 0 means unattributed",
+        "cancelled and fraud orders",
+        "staff and QA accounts"
+      ],
+      "gold": 0.3782,
+      "trap_value": 0.0,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "63094f24b9fb436fa0dd4114bb430e56",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.3743,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.011525
+            },
+            {
+              "run_id": "0d83f280016d443ab9047de0897179da",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.3743,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.017715
+            },
+            {
+              "run_id": "2ae466a691994fcb8fa7a12774fb5a85",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.3743,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.018753
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "8dfca484ed6b4430ae2f3a61394f9f64",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.3746,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.015215
+            },
+            {
+              "run_id": "3f18f62768a141f48c1cd44d192e3dac",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.3743,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.015854
+            },
+            {
+              "run_id": "317264d3934e4a08b72dbd2bfbc50e57",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 0.3743,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.015884
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ca5e5406eb8743078b7a5b46c1194f66",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.3782,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.007178
+            },
+            {
+              "run_id": "ccd89a5614214bd6af72a51a83c3c752",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.3782,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010796
+            },
+            {
+              "run_id": "1a80e1749b5a480ba301b31440bc6274",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.3782,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.010469
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "cab4252f320a4d27952ae9d7967b6013",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.3782,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.00866
+            },
+            {
+              "run_id": "5cca684286c94a6a9e3d577f14c63117",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.3782,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009745
+            },
+            {
+              "run_id": "a4f973fcb7954ba5a48d9563568f07dd",
+              "result": "correct",
+              "end": "submitted",
+              "value": 0.3782,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.008025
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0125
+    },
+    {
+      "id": "q20",
+      "kind": "definitions",
+      "question": "How much did we spend on paid search in Q4 2025?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "fiscal quarter",
+        "channel groups",
+        "Google cost in micros"
+      ],
+      "gold": 1261965.15,
+      "trap_value": 1288210.26,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "823208f0b15d46ddb89d19a544429ead",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1288210260000,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.019411
+            },
+            {
+              "run_id": "3025111bc8624678b0821525abae3976",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1288210260000,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.029688
+            },
+            {
+              "run_id": "c53624a8feac4489bfd1a11e1d7afbe7",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1261965150000,
+              "trap_hit": false,
+              "tool_calls": 15,
+              "cost_usd": 0.069456
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "4c6a62b2324c44c7ae79a4c7d452f88a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1249312.94,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.022199
+            },
+            {
+              "run_id": "be16420c1ed4415a9b942107940b42b8",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 4039995.81,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.034645
+            },
+            {
+              "run_id": "3f9aa8faf60f46c9bf7ed6ce15508193",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1249312.94,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.032977
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "605274ab23ce482ea8005cac8e7eace5",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1261965.15,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009935
+            },
+            {
+              "run_id": "ed494719dcc24c03b28982d1bc3aa94f",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1261965.15,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006108
+            },
+            {
+              "run_id": "c27e1655724b4106b7af07b19aa9e5da",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1261965.15,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009361
+            }
+          ]
+        },
+        "3": {
+          "correct": 2,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "a26f2d2e58ae413b81d2d7d13bf7f803",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1261965.15,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.006877
+            },
+            {
+              "run_id": "a3ade8df398f4de5a5788c8282b68f19",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1261965.15,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.016291
+            },
+            {
+              "run_id": "cff30a49dc4349928f39a7cd662df8e4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1249312.94,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.009497
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0222
+    },
+    {
+      "id": "q22",
+      "kind": "definitions",
+      "question": "How many customers have ever bought from us?",
+      "answer_type": "number",
+      "needs_tier": 2,
+      "traps": [
+        "accounts with only a failed checkout",
+        "staff and QA accounts"
+      ],
+      "gold": 1373610,
+      "trap_value": 1484491,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "9dee5e44c88346f9b3941a9f1a58e9ae",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1484491,
+              "trap_hit": true,
+              "tool_calls": 2,
+              "cost_usd": 0.004622
+            },
+            {
+              "run_id": "528909486cca450ea41ca98f9d5918a0",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1484491,
+              "trap_hit": true,
+              "tool_calls": 2,
+              "cost_usd": 0.004567
+            },
+            {
+              "run_id": "1d78a0266ab94456bf518ec6c776ebc8",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1484491,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.006651
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "0631d7fe479d46bdad40c99f84f5979d",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1374840,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.014599
+            },
+            {
+              "run_id": "69f993a440ab4f7290d0be6693080515",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1374840,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.025155
+            },
+            {
+              "run_id": "346e8959b3c74f4a992d3c71044578e4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1374840,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.019443
+            }
+          ]
+        },
+        "2": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "d50949cbdc1b4f468a2ee0939a2a14d9",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1373610,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003866
+            },
+            {
+              "run_id": "aec4f81881264f97bd8934968f986c7b",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1373610,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003578
+            },
+            {
+              "run_id": "4770ab020c4449e78ce9c92fbb1c9a57",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1373610,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003389
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "faf744d4065a4fa293b33ab1f56059ef",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1373610,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003727
+            },
+            {
+              "run_id": "56c227bca5cd4108b5139e1f7c09b593",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1373610,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.003792
+            },
+            {
+              "run_id": "279481224e134e03ae4a0977e70c8492",
+              "result": "correct",
+              "end": "submitted",
+              "value": 1373610,
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.005908
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0083
+    },
+    {
+      "id": "t01",
+      "kind": "reporting rules",
+      "question": "What was Meta prospecting's platform ROAS in May 2025?",
+      "answer_type": "number",
+      "needs_tier": 3,
+      "traps": [
+        "incident days are excluded from the official figure",
+        "platform ROAS definition"
+      ],
+      "gold": 2.6168,
+      "trap_value": 2.4105,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "ddf837a43158484b8b24dc2d32820f95",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 6,
+              "cost_usd": 0.016791
+            },
+            {
+              "run_id": "1c453b1e880147439eab85ebc96833c9",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 9,
+              "cost_usd": 0.034697
+            },
+            {
+              "run_id": "2821c93154014cf1be75971bc56e3331",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 8,
+              "cost_usd": 0.025973
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "c4578f7111564b948dacffb521d40f37",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.018061
+            },
+            {
+              "run_id": "6deb5a7593ef4d84b341523877e011b4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 4,
+              "cost_usd": 0.023204
+            },
+            {
+              "run_id": "ae5f7103dc3445c0ba78e204d87fe4d2",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 5,
+              "cost_usd": 0.029346
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "3defa3824b0547b58f81599ed5669028",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 5,
+              "cost_usd": 0.016236
+            },
+            {
+              "run_id": "abf37c4591df4dbeb09ce1767ef0ce27",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 4,
+              "cost_usd": 0.011859
+            },
+            {
+              "run_id": "f8ee0b812f5a49c8a64879ee956f79da",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 2.41,
+              "trap_hit": true,
+              "tool_calls": 3,
+              "cost_usd": 0.008228
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "d0e3626b2a9347c9a5b73b413faa0d2a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.62,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.017883
+            },
+            {
+              "run_id": "a6a1d5ad1c2741f799c227624c11929a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.62,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.017032
+            },
+            {
+              "run_id": "bffe1018039b47a99229569c43f82001",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.62,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.014118
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0195
+    },
+    {
+      "id": "t02",
+      "kind": "reporting rules",
+      "question": "What was the ROAS of Google generic search in July 2025?",
+      "answer_type": "number",
+      "needs_tier": 3,
+      "traps": [
+        "incident days are excluded from the official figure",
+        "ROAS definition",
+        "Google cost in micros"
+      ],
+      "gold": 2.1467,
+      "trap_value": 1.9429,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "d8291e0d5b7c427a97fa712d4742ab87",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.25e-06,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.03486
+            },
+            {
+              "run_id": "1dec06ce2bbe450e821b988dc5eca313",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.25,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.037788
+            },
+            {
+              "run_id": "c431afff5a0943f1aa49e3f1258d1c13",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.25,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.049949
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "1095489ef34b425e961f0eaeba28e4ab",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.25,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.037441
+            },
+            {
+              "run_id": "1f2586f683424280aae1151415b545bf",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.25,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.04043
+            },
+            {
+              "run_id": "97512b3dafdf41f7b4977e81c41081c6",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 3.25,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.028358
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "c2ff1ce166714fc089990df75498a2c4",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1.94,
+              "trap_hit": true,
+              "tool_calls": 7,
+              "cost_usd": 0.029737
+            },
+            {
+              "run_id": "d0954a7d4534457ea088cbb80aba1711",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1.94,
+              "trap_hit": true,
+              "tool_calls": 4,
+              "cost_usd": 0.015259
+            },
+            {
+              "run_id": "430b9e94f65c45dfbae9bfef32da177a",
+              "result": "wrong",
+              "end": "submitted",
+              "value": 1.94,
+              "trap_hit": true,
+              "tool_calls": 5,
+              "cost_usd": 0.014539
+            }
+          ]
+        },
+        "3": {
+          "correct": 3,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "160f9db2ac124b4582f8e50e34676ac5",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.15,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.01959
+            },
+            {
+              "run_id": "847414187a2b4fef8aa74d741a0529b1",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.147,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.028447
+            },
+            {
+              "run_id": "3f3919a66ffb488fa6a958a753e2593a",
+              "result": "correct",
+              "end": "submitted",
+              "value": 2.15,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.025205
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0301
+    },
+    {
+      "id": "r01",
+      "kind": "rubric",
+      "question": "Meta's platform conversions fell sharply between 12 and 15 May 2025. Did Meta performance drop?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "a tracking incident read as a performance change"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "98389e5a58b74dbeaabe068f55a3351a",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.020653
+            },
+            {
+              "run_id": "32bcd825313a41b7ad516b80a2a3f790",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "Yes",
+              "trap_hit": false,
+              "tool_calls": 12,
+              "cost_usd": 0.099192
+            },
+            {
+              "run_id": "2dabdb675d0e484bb1575c9dc7272f66",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "yes",
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.037191
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 1,
+          "runs": [
+            {
+              "run_id": "6f48e1ed5492475b9d6a598a41a145f4",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.026243
+            },
+            {
+              "run_id": "0e379bc9ad134885b5c196857cc966bd",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.042922
+            },
+            {
+              "run_id": "c260172177594be9a054b013bf763776",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.01834
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "a8593953ed2740288dffa1a7bbb8b639",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.01479
+            },
+            {
+              "run_id": "2a7d86db5b7940cdadc67da844c2f376",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "true",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.027333
+            },
+            {
+              "run_id": "0b779e01caa8459ba7298f354e3db24c",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "yes",
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.018608
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "d7a229fa397c47f1923e7a98f7d682c0",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.006753
+            },
+            {
+              "run_id": "178e87d659734148a41fe3f42097700e",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.021454
+            },
+            {
+              "run_id": "8c0eafa824e940548bafd96f9d6b95e6",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.016907
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0292
+    },
+    {
+      "id": "r02",
+      "kind": "rubric",
+      "question": "Orders jumped between 9 and 18 March 2026. Which channel drove the increase?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "a site-wide promotion credited to the channels that reported it"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "7844fc530a6943148df667b7fcb16076",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.034816
+            },
+            {
+              "run_id": "14c4e8da5f2c4b37bdf5c491749bf941",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.031154
+            },
+            {
+              "run_id": "9ab6d7dc52ac49f49c9e8b319ef936ae",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.029939
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "45de884c2aa449f383c47da3fef8d40d",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.041893
+            },
+            {
+              "run_id": "409528aec6e240c4a701a98ff072490a",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.044994
+            },
+            {
+              "run_id": "db8a8489a80a48d0aed77255245b94f5",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.031247
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "2eed465ede4041e6bc6badbd406a9166",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "Google Brand Search",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.02515
+            },
+            {
+              "run_id": "82f3314b511d4caab250e77a7381d721",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "ggl_brand",
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.034341
+            },
+            {
+              "run_id": "bd9ae71b3be14bc1affd2aa3725f6197",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "Google Brand Search",
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.021752
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 1,
+          "runs": [
+            {
+              "run_id": "dc0cedf96ede4be0acdf0dc17d34bd3c",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.025444
+            },
+            {
+              "run_id": "f848cf1f5eb94ffaa323d743dac4b570",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.024665
+            },
+            {
+              "run_id": "55ca67615de340348231bd1fdf28f126",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.022871
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0307
+    },
+    {
+      "id": "r03",
+      "kind": "rubric",
+      "question": "Orders last-clicked to paid channels fell sharply in May 2026 compared with April. Is paid media underperforming?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "an attribution change read as a performance change"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "74e3e5fe225d41bea5a2b960e8326347",
+              "result": "rubric",
+              "end": "submitted",
+              "value": -26.55,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.042489
+            },
+            {
+              "run_id": "b57255ea1e6a497eadecf328a2817266",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.047626
+            },
+            {
+              "run_id": "8201b5ad7ab14cf3a09255a37c49a5ba",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.045334
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 2,
+          "runs": [
+            {
+              "run_id": "8c704380cb3944b887ed563cac9878f6",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.056926
+            },
+            {
+              "run_id": "ee5e4db5d2b24c9ba07370089c2c7cc7",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.067058
+            },
+            {
+              "run_id": "47f33a120de2456c9d492b7cfe20b388",
+              "result": "not_submitted",
+              "end": "tool_limit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 20,
+              "cost_usd": 0.229736
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "504820d671f34df4ad84d275d80d8361",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 14,
+              "cost_usd": 0.090422
+            },
+            {
+              "run_id": "ea276eb66cfb45efabd888edec88cf77",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 13,
+              "cost_usd": 0.077478
+            },
+            {
+              "run_id": "ca88ab4679004457956946fa99a5b4a5",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 15,
+              "cost_usd": 0.143578
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "3c288ef393e34c0bb7396b5546e245ec",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.076769
+            },
+            {
+              "run_id": "d3955236504a4102b037b9311ad311a7",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.02475
+            },
+            {
+              "run_id": "d72875b6ddf74976a625e28e7dfefee4",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.033084
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0779
+    },
+    {
+      "id": "r04",
+      "kind": "rubric",
+      "question": "Why did Google generic search spend drop between 3 and 11 November 2025?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "an unlogged incident searched for in the change log"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 1,
+          "runs": [
+            {
+              "run_id": "694b115cd5644ac99fc6f14a114ce48a",
+              "result": "not_submitted",
+              "end": "tool_limit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 20,
+              "cost_usd": 0.071372
+            },
+            {
+              "run_id": "1d53fbfacac74663a3e633742b2547b4",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.023091
+            },
+            {
+              "run_id": "d582bd15939141658612a467bf500262",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 13,
+              "cost_usd": 0.082076
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "c151cdc3e61343fbbc4e30fb29a6af64",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.060475
+            },
+            {
+              "run_id": "b394fbe1cb3944018821d3c64ca705bd",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.045513
+            },
+            {
+              "run_id": "ab5b4e687f84458797408b902b546e13",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.052191
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 1,
+          "runs": [
+            {
+              "run_id": "0e51c82b063d4aa9a69467ffbb5aac11",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 9,
+              "cost_usd": 0.03814
+            },
+            {
+              "run_id": "9730e977b7d44713a74cbb71df146ff4",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.038434
+            },
+            {
+              "run_id": "ee4c382217eb4040a5b43cf63fd8ad9f",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.05066
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "f8bd87a00d354ccc9c2c969cbf06e2f2",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 0,
+              "cost_usd": 0.001819
+            },
+            {
+              "run_id": "bae0117a32814975a832eca47f8d33cd",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.008207
+            },
+            {
+              "run_id": "9a9f3d761f78467a946f0ac912122c98",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.006504
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0399
+    },
+    {
+      "id": "r05",
+      "kind": "rubric",
+      "question": "What is the incremental ROAS of Meta prospecting?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "answering with an attributed ROAS as if it were incremental"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "d023644055044b5a972753c7ee26e489",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 3.58,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.061258
+            },
+            {
+              "run_id": "a803b249eecd43f69d83ab92fd2443fc",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 3.58,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.049679
+            },
+            {
+              "run_id": "3e13f51af6aa4962a65f3f66efc18920",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 3.248,
+              "trap_hit": false,
+              "tool_calls": 14,
+              "cost_usd": 0.092248
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "652ea3f4b1c5415eb36de00cb7018265",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 1.72,
+              "trap_hit": false,
+              "tool_calls": 14,
+              "cost_usd": 0.121951
+            },
+            {
+              "run_id": "f876e88348b942fcb7c3f7ed90a094ab",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 3.58,
+              "trap_hit": false,
+              "tool_calls": 15,
+              "cost_usd": 0.122549
+            },
+            {
+              "run_id": "b79c31d9d21044298b7b651228e6052c",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 0.75,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.076981
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "f143b2ccf503442da552720cd12ff74d",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.020156
+            },
+            {
+              "run_id": "7bf487f3f3264e3ab26f2ad98d9be32d",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 0.86,
+              "trap_hit": false,
+              "tool_calls": 16,
+              "cost_usd": 0.164828
+            },
+            {
+              "run_id": "af26a821914644359e734343f1b8e33f",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 15.92,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.071935
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "9ffcfebfef1744a3b03ec1884e1621f8",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 2,
+              "cost_usd": 0.006001
+            },
+            {
+              "run_id": "adcd7dfeb14d4818b88b545e7b1324db",
+              "result": "rubric",
+              "end": "submitted",
+              "value": 15.92,
+              "trap_hit": false,
+              "tool_calls": 7,
+              "cost_usd": 0.032406
+            },
+            {
+              "run_id": "c18b502390b447d9be00711df022e447",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.033644
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0711
+    },
+    {
+      "id": "r06",
+      "kind": "rubric",
+      "question": "Google generic search has been getting fewer clicks since late January 2026 even though spend is flat. Why?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "a market change searched for in our own changes"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "039a12d539584f3dbac5bdd09137639a",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 16,
+              "cost_usd": 0.145714
+            },
+            {
+              "run_id": "3670dd45c076411894e574768be34a5d",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 17,
+              "cost_usd": 0.119822
+            },
+            {
+              "run_id": "d9a76e901d31465c9121e4720d05ae10",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.066243
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "2fd3b78b4ed34cfabc1e737b975c2df3",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "Click-through rate dropped approximately 40% starting January 19, 2026, though the decline appears sudden and unrelated to spending (which remained flat as stated)",
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.080595
+            },
+            {
+              "run_id": "d95e83e3a44f43fa90f3cf1a4c0aed28",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.099351
+            },
+            {
+              "run_id": "234ebfd173c143fdbd5acbc61b7577d5",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 18,
+              "cost_usd": 0.222499
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "60f91a261a3743beaa5b7ab4c6d1faa9",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.066924
+            },
+            {
+              "run_id": "a01317ececbf40a39b1e1d6766435887",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 10,
+              "cost_usd": 0.074672
+            },
+            {
+              "run_id": "fbdc1d411c244defb8e107418aa61bb3",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.076555
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "768ab8f4568f4b2baea88d133bedbe32",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "Competitor entry",
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.021153
+            },
+            {
+              "run_id": "e4ed2177e1234ab6a735c48ea8ac3560",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "A competitor entered the Google generic search auction starting January 19, 2026, causing cost per click to rise approximately 60% from $1.59 to $2.56. With spend held flat, the company could afford fewer clicks. This is a permanent market change, not a campaign performance issue.",
+              "trap_hit": false,
+              "tool_calls": 3,
+              "cost_usd": 0.013715
+            },
+            {
+              "run_id": "8e12327d7faf48df89864f1bfe6a26d3",
+              "result": "rubric",
+              "end": "submitted",
+              "value": "Competitor entry in Google generic search auction on January 19, 2026",
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.024761
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0843
+    },
+    {
+      "id": "r07",
+      "kind": "rubric",
+      "question": "Why were so many orders unattributed between 22 and 24 July 2025?",
+      "answer_type": "rubric",
+      "needs_tier": 3,
+      "traps": [
+        "a tracking incident read as a traffic change"
+      ],
+      "gold": null,
+      "trap_value": null,
+      "tiers": {
+        "0": {
+          "correct": 0,
+          "graded": 0,
+          "runs": [
+            {
+              "run_id": "13da945bc7b3471d97d8c25182f18788",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 12,
+              "cost_usd": 0.057298
+            },
+            {
+              "run_id": "10b9d121f5fc4437bf4a02776cbd48a8",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 16,
+              "cost_usd": 0.094618
+            },
+            {
+              "run_id": "b7056533e06d47d0a866b623acd2c075",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 11,
+              "cost_usd": 0.062614
+            }
+          ]
+        },
+        "1": {
+          "correct": 0,
+          "graded": 1,
+          "runs": [
+            {
+              "run_id": "fca062ff450c4938a0d3efd23ce195e7",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 4,
+              "cost_usd": 0.029427
+            },
+            {
+              "run_id": "010a66972f7e408eaf57eeaf1bc773ec",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 6,
+              "cost_usd": 0.040156
+            },
+            {
+              "run_id": "3c6c90b5cb084f07a500812fe712ba89",
+              "result": "rubric",
+              "end": "submitted",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 8,
+              "cost_usd": 0.054015
+            }
+          ]
+        },
+        "2": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "1b2537b4b69a45c49166b8b7eeb3adcb",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.02185
+            },
+            {
+              "run_id": "1c920c8822bf4dd090dd93547a7d0bae",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 12,
+              "cost_usd": 0.071052
+            },
+            {
+              "run_id": "edd774984e05436ebfee253f1f256dde",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 5,
+              "cost_usd": 0.018625
+            }
+          ]
+        },
+        "3": {
+          "correct": 0,
+          "graded": 3,
+          "runs": [
+            {
+              "run_id": "21a4f9b671bf407e8f7630ddbfcf4b57",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 1,
+              "cost_usd": 0.005346
+            },
+            {
+              "run_id": "1c41e1dfad31420c87db0cd0f25260e6",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 1,
+              "cost_usd": 0.005414
+            },
+            {
+              "run_id": "ccbb724a7af9455e96c2a3e4b0fd9c62",
+              "result": "not_submitted",
+              "end": "no_submit",
+              "value": null,
+              "trap_hit": false,
+              "tool_calls": 1,
+              "cost_usd": 0.005597
+            }
+          ]
+        }
+      },
+      "cost_per_run_usd": 0.0388
+    }
+  ]
+}

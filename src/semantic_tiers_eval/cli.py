@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-from semantic_tiers_eval import build_warehouse_analyst, data, questions, runlog, summary
+from semantic_tiers_eval import build_warehouse_analyst, data, export, questions, runlog, summary
 from semantic_tiers_eval.data import warehouse_sha256
 from semantic_tiers_eval.prompts import system_prompt
 from semantic_tiers_eval.trace import TraceBus, paint, section
@@ -26,6 +26,7 @@ EXAMPLES = """examples:
   uv run ste questions q05 q22
   uv run ste summary -f
   uv run ste fetch-data                            download the warehouse (once)
+  uv run ste export                                the graded results to results/results.json
 
 run `uv run ste <command> --help` for the options of a command."""
 
@@ -290,6 +291,13 @@ def build_parser() -> argparse.ArgumentParser:
                         epilog="examples:\n  uv run ste summary\n  uv run ste summary -f --question q05")
     summary.add_arguments(sp)
     sp.set_defaults(func=summary.run)
+
+    ep = sub.add_parser("export", formatter_class=fmt, help="write the graded results to results/results.json",
+                        description="Grade every logged run like the summary does, with the hand grades of the rubric runs, and "
+                                    "write the results, with bootstrap confidence intervals, to one JSON file for the report. "
+                                    "Makes no model calls.")
+    export.add_arguments(ep)
+    ep.set_defaults(func=export.run)
 
     fp = sub.add_parser("fetch-data", formatter_class=fmt, help="download the warehouse",
                         description="Download the warehouse, which is too big for git, and check its sha256 against "

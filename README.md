@@ -45,6 +45,7 @@ uv run ste questions                     # the questions, one `id: question` per
 uv run ste ask q05 --tier 1              # one question at one tier, with the full trace
 uv run ste batch --tiers 0-3 --repeats 3 --max-cost 15   # every question at every tier, 3 times: 432 runs
 uv run ste summary -f                    # the graded results
+uv run ste export                        # the results, for the report, to results/results.json
 ```
 
 `ask` and `batch` call the Anthropic API and cost money. Both ask before starting. `batch` first prints the plan and a cost estimate from earlier runs of the same model, `--max-cost` stops it once that much is spent, and it stops after 3 failed runs in a row. It refuses to start while the repo has uncommitted changes, so every run maps to a commit (`--allow-dirty` overrides this).
@@ -72,9 +73,13 @@ Runs are graded when the summary is printed, so a change to the grading re-grade
 - Null on a number, date or label question: declined, counted as wrong but not as confidently wrong.
 - A run that did not end in `submitted`: wrong.
 - A run that failed with an error, such as an API error or an interrupt: not graded, since it says nothing about the agent. The summary counts them per tier.
-- Rubric questions: not graded automatically. `summary -f` prints each rubric run's explanation next to what it must and must not say, to grade by reading.
+- Rubric questions: graded by hand in `results/rubric_grades.yaml`, one line per run: `correct`, `partial` or `wrong`, or `null` while not graded yet. Partial counts as not correct. `summary -f` prints each rubric run's explanation next to what it must and must not say, with its grade. A rubric run that ended without submitting is wrong, like any other.
 
 The summary prints the overall accuracy, then per tier the correct count, confidently wrong answers, trap hits, declined and unsubmitted runs, and the mean tool calls and tokens per run. Then accuracy grids by question kind, by trap and by question, and the cost: in total, per tier, per run and per correct answer.
+
+## Results
+
+`uv run ste export` grades every run like the summary, with the hand grades, and writes `results/results.json`: the setup, accuracy per tier with 95% bootstrap intervals that resample questions, the gain of each tier over the one below, confidently wrong answers, trap hits, tool calls, tokens and cost, and grids by kind, trap and question. The automatically graded questions and the rubric questions are kept apart, since the rubric is complete only once every run is graded by hand. The report, `results/report.md`, takes its numbers from that file.
 
 ## Run logs
 

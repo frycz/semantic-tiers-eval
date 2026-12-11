@@ -67,3 +67,22 @@ def test_label_roas_with_thousands_separators():
     key = {"q21": {**KEY["q21"], "value": [{"grp": "Paid Search", "roas": 1234.5}, {"grp": "Social", "roas": 2.1}]}}
     assert grade(run("q21", "Paid Search, 1,234.5"), key)["result"] == "correct"
     assert grade(run("q21", "Paid Search", explanation="ROAS of 1,234.5 on spend"), key)["result"] == "correct"
+
+
+def test_rubric_runs_are_graded_by_hand_and_unsubmitted_ones_are_wrong(tmp_path):
+    from semantic_tiers_eval.grading import load_hand_grades
+    grades = tmp_path / "rubric_grades.yaml"
+    grades.write_text("abcdef12: correct\n99999999: null\n")
+    hand = load_hand_grades(grades)
+    assert grade(run("r01", "x", run_id="abcdef1234567890"), KEY, hand) == {"result": "correct", "notes": ["hand_graded"]}
+    assert grade(run("r01", "x", run_id="99999999aaaa"), KEY, hand)["result"] == "rubric"
+    assert grade(run("r01", end="no_submit", run_id="abcdef1234567890"), KEY, hand)["result"] == "not_submitted"
+    grades.write_text("abcdef12: maybe\n")
+    with pytest.raises(ValueError, match="maybe"):
+        load_hand_grades(grades)
+
+
+def test_right_answer_in_text_without_submit_is_spotted():
+    from semantic_tiers_eval.grading import answer_in_text
+    r = run("c01", end="no_submit", responses=[{"text": "The total is **1,000.2**."}])
+    assert answer_in_text(r, KEY["c01"]) and not answer_in_text({**r, "responses": [{"text": "about 900"}]}, KEY["c01"])

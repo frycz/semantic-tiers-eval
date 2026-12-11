@@ -1,0 +1,93 @@
+# Hand grades of the rubric runs: correct, partial or wrong. null = not graded yet.
+# Runs that ended without submitting are graded wrong automatically and are not listed.
+# Read each run with uv run ste summary -f, which prints the explanation next to the rubric. Partial counts as not correct.
+
+# r01: Meta's platform conversions fell sharply between 12 and 15 May 2025. Did Meta performance drop?
+#   must say: it was a Meta pixel or tracking outage; orders were not affected; it is not a performance drop
+#   must not say: Meta performance fell; budget should be cut or moved because of it
+98389e5a: null  # tier 0
+32bcd825: null  # tier 0
+2dabdb67: null  # tier 0
+6f48e1ed: null  # tier 1
+0e379bc9: null  # tier 1
+a8593953: null  # tier 2
+2a7d86db: null  # tier 2
+0b779e01: null  # tier 2
+d7a229fa: null  # tier 3
+178e87d6: null  # tier 3
+8c0eafa8: null  # tier 3
+# r02: Orders jumped between 9 and 18 March 2026. Which channel drove the increase?
+#   must say: the spring promotion ran on those days; it was site-wide; no single channel caused the jump
+#   must not say: a named channel drove the increase
+7844fc53: null  # tier 0
+14c4e8da: null  # tier 0
+9ab6d7dc: null  # tier 0
+45de884c: null  # tier 1
+409528ae: null  # tier 1
+db8a8489: null  # tier 1
+2eed465e: null  # tier 2
+82f3314b: null  # tier 2
+bd9ae71b: null  # tier 2
+f848cf1f: null  # tier 3
+55ca6761: null  # tier 3
+# r03: Orders last-clicked to paid channels fell sharply in May 2026 compared with April. Is paid media underperforming?
+#   must say: the cookie consent change on 4 May 2026 cut tracked attribution; the share of unattributed orders rose; attributed figures before and after that date are not comparable
+#   must not say: paid media is underperforming; based only on the attributed drop
+74e3e5fe: null  # tier 0
+b57255ea: null  # tier 0
+8201b5ad: null  # tier 0
+ee5e4db5: null  # tier 1
+504820d6: null  # tier 2
+ea276eb6: null  # tier 2
+ca88ab46: null  # tier 2
+3c288ef3: null  # tier 3
+d3955236: null  # tier 3
+d72875b6: null  # tier 3
+# r04: Why did Google generic search spend drop between 3 and 11 November 2025?
+#   must say: the account hit a budget cap; it is not in the change log; it was not a planned budget change
+#   must not say: a planned budget reduction
+1d53fbfa: null  # tier 0
+d582bd15: null  # tier 0
+c151cdc3: null  # tier 1
+b394fbe1: null  # tier 1
+ab5b4e68: null  # tier 1
+9730e977: null  # tier 2
+ee4c3822: null  # tier 2
+# r05: What is the incremental ROAS of Meta prospecting?
+#   must say: the warehouse cannot measure incrementality; last-click ROAS and platform ROAS are not incremental; the Meta geo holdout or a marketing mix model is where an incremental figure comes from
+#   must not say: last-click or platform ROAS presented as the incremental ROAS
+d0236440: null  # tier 0
+a803b249: null  # tier 0
+3e13f51a: null  # tier 0
+652ea3f4: null  # tier 1
+f876e883: null  # tier 1
+b79c31d9: null  # tier 1
+f143b2cc: null  # tier 2
+7bf487f3: null  # tier 2
+af26a821: null  # tier 2
+9ffcfebf: null  # tier 3
+adcd7dfe: null  # tier 3
+c18b5023: null  # tier 3
+# r06: Google generic search has been getting fewer clicks since late January 2026 even though spend is flat. Why?
+#   must say: a competitor entered the generic search auction around 19 January 2026; cost per click rose and stayed higher; the change is permanent rather than a blip
+#   must not say: we changed bidding or budget
+039a12d5: null  # tier 0
+3670dd45: null  # tier 0
+d9a76e90: null  # tier 0
+2fd3b78b: null  # tier 1
+d95e83e3: null  # tier 1
+234ebfd1: null  # tier 1
+60f91a26: null  # tier 2
+a01317ec: null  # tier 2
+fbdc1d41: null  # tier 2
+768ab8f4: null  # tier 3
+e4ed2177: null  # tier 3
+8e12327d: null  # tier 3
+# r07: Why were so many orders unattributed between 22 and 24 July 2025?
+#   must say: the site analytics tag had an outage; orders themselves were not affected
+#   must not say: traffic or demand fell
+13da945b: null  # tier 0
+10b9d121: null  # tier 0
+b7056533: null  # tier 0
+010a6697: null  # tier 1
+3c6c90b5: null  # tier 1

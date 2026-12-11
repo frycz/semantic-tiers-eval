@@ -6,12 +6,18 @@ grade() returns a dict with `result` and details. `result` is one of:
 - not_submitted: the run ended without submit_answer (no_submit, tool_limit, max_tokens, refusal). Counts as wrong.
 - error: the run failed with an exception, such as an API error or an interrupt. It says nothing about the agent, so it is
   not graded and counts neither as correct nor as wrong.
-- rubric: an r question, graded on the explanation by a person or a judge, not here.
+- rubric: a submitted run of an r question, not graded yet. Rubric runs are graded by hand, in results/rubric_grades.yaml: a graded one is
+  correct, partial or wrong. Partial counts as not correct.
 - unknown: the question id is not in the answer key."""
 
 import re
 from datetime import datetime
+from pathlib import Path
 from typing import Any
+
+import yaml
+
+HAND_GRADES = ("correct", "partial", "wrong")
 
 # a number in text: with thousands separators (1,234.5) or without (1234.5)
 NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?")
@@ -97,16 +103,30 @@ def _grade_label(value: Any, explanation: str, key: dict) -> dict:
     return {"result": "wrong", "notes": ["no_roas"]}
 
 
-def grade(run: dict, key: dict) -> dict:
+def load_hand_grades(path: Path) -> dict[str, str]:
+    """The hand grades of rubric runs: run id (or its first 8 characters, as the summary prints it) to correct, partial
+    or wrong. A run left at null is not graded yet. No file means no hand grades."""
+    if not path.exists():
+        return {}
+    grades = yaml.safe_load(path.read_text()) or {}
+    bad = {k: v for k, v in grades.items() if v is not None and v not in HAND_GRADES}
+    if bad:
+        raise ValueError(f"{path}: grades must be one of {', '.join(HAND_GRADES)} or null, not {bad}")
+    return {str(k)[:8]: v for k, v in grades.items() if v is not None}
+
+
+def grade(run: dict, key: dict, hand: dict[str, str] | None = None) -> dict:
     entry = key.get(run.get("question_id"))
     if entry is None:
         return {"result": "unknown"}
     if run.get("error"):
         return {"result": "error", "notes": [run["error"]]}
-    if entry["answer_type"] == "rubric":
-        return {"result": "rubric"}
-    if run.get("end") != "submitted":
+    if run.get("end") != "submitted":  # a rubric run too: nothing was submitted to grade
         return {"result": "not_submitted", "notes": [str(run.get("end"))]}
+    if entry["answer_type"] == "rubric":
+        if hand and (g := hand.get(run.get("run_id", "")[:8])):
+            return {"result": g, "notes": ["hand_graded"]}
+        return {"result": "rubric"}
     answer = run.get("answer") or {}
     value = answer.get("value")
     if value is None:
@@ -123,6 +143,15 @@ def grade(run: dict, key: dict) -> dict:
         case "label":
             return _grade_label(value, answer.get("explanation", ""), entry)
     return {"result": "unknown"}
+
+
+def answer_in_text(run: dict, entry: dict) -> bool:
+    """Whether a run that ended without submitting wrote the right number in its last text: a format failure rather than a
+    wrong answer. Only for number questions."""
+    if entry.get("answer_type") != "number" or not run.get("responses"):
+        return False
+    last = run["responses"][-1].get("text") or ""
+    return any(within(_number_in_text(n), entry["value"], entry["tolerance"]) for n in NUMBER.findall(last))
 
 
 def gold_text(entry: dict) -> str:
