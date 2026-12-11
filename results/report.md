@@ -25,6 +25,8 @@ The only thing that changes between conditions is the documentation in its syste
 - Tier 2: plus business definitions: period conventions, default filters, channel groups and each metric with its canonical SQL (7.1 KB).
 - Tier 3: plus team knowledge: incidents, reporting rules, promotions, history and what the warehouse cannot answer (4.3 KB).
 
+Here a semantic layer means the knowledge, not a tool: what the data means, how the business counts it, and what the team knows about it. It is given to the agent as documentation in its prompt, the simplest way to deliver it. Semantic layer tools such as dbt's metrics or Cube hold roughly what tier 2 holds, and nothing of tier 3. Whether a semantic layer tool that the agent queries works better than the same knowledge in the prompt is not measured here.
+
 The warehouse holds the traps a real one has and that the schema does not reveal: codes instead of names, cancelled and fraud-blocked orders, staff and QA accounts, VAT and shipping inside the amount, refunds in their own table, a deprecated revenue column, Google cost in micros, reloaded days kept twice, a territory reorganisation and a fiscal calendar.
 
 There are 36 questions: 6 controls answerable from the schema, 21 definition questions, 2 reporting-rule questions and 7 rubric questions graded on the explanation. Each ran 3 times at each tier: 432 runs, on `claude-haiku-4-5` with the default temperature, between 10 and 11 December 2026. The whole experiment cost $10.04.
