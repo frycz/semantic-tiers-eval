@@ -14,6 +14,9 @@ dependencies = [
 ste = "semantic_tiers_eval.cli:main"
 
 [dependency-groups]
+charts = [
+    "matplotlib>=3.11.2",
+]
 dev = [
     "pytest>=8.3",
 ]

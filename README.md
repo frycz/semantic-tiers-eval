@@ -79,7 +79,18 @@ The summary prints the overall accuracy, then per tier the correct count, confid
 
 ## Results
 
+With the schema alone the agent answers 23% of the questions with a number answer correctly, and with all four tiers 87%, at $0.083 and $0.012 per correct answer. Business definitions (tier 2) make the largest step, and only the team's knowledge (tier 3) gets reporting rules and incidents right. The full write-up is in [results/report.md](results/report.md).
+
+![Accuracy and cost per correct answer by tier](results/charts/accuracy_cost.svg)
+
 `uv run ste export` grades every run like the summary, with the hand grades, and writes `results/results.json`: the setup, accuracy per tier with 95% bootstrap intervals that resample questions, the gain of each tier over the one below, confidently wrong answers, trap hits, tool calls, tokens and cost, and grids by kind, trap and question. The automatically graded questions and the rubric questions are kept apart, since the rubric is complete only once every run is graded by hand. The report, `results/report.md`, takes its numbers from that file.
+
+The charts and the cards are drawn from that file too, the charts into `results/charts/` and the cards, 1080x1350 PNGs for posting, into `results/cards/`:
+
+```sh
+uv run --group charts python scripts/charts.py
+NODE_PATH=$(npm root -g) node scripts/cards.js     # needs Playwright installed globally with npm
+```
 
 ## Run logs
 

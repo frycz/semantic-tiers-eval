@@ -35,6 +35,8 @@ Numbers are graded against an answer key computed from reference SQL, within a r
 
 ## Accuracy by tier
 
+![Accuracy and cost per correct answer by tier](charts/accuracy_cost.svg)
+
 On the 29 automatically graded questions, 87 runs per tier:
 
 - Tier 0: 20 of 87 correct, 23% (9% to 39%).
@@ -57,6 +59,8 @@ By kind of question:
 ## Where each tier helps
 
 The trap grid shows which kind of knowledge each tier carries.
+
+![Correct runs by trap and tier](charts/traps.svg)
 
 What tier 1 fixes is what a column holds. Google cost is stored in micros: at tier 0 the agent never converts it, and reports October's Google generic search spend (`q05`) as 306,311,820,000 instead of 306,311.82 in two of three runs. From tier 1 on it divides by a million, in every run. Source codes go from 6 of 9 to 9 of 9.
 
