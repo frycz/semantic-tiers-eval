@@ -1,6 +1,6 @@
 # What a semantic layer gives a SQL agent
 
-Draft. The numbers below come from `results/results.json` (`uv run ste export`). The rubric questions are not graded yet, so their section is a placeholder.
+Draft. The numbers below come from `results/results.json` (`uv run ste export`).
 
 ## Summary
 
@@ -11,7 +11,8 @@ An agent answering business questions with raw SQL gets most of them wrong from 
 - Business definitions (tier 2) add 48 points, the largest step by far.
 - Team knowledge (tier 3) adds 14 more, and is the only tier that answers the questions governed by a reporting rule (0 of 6 correct below tier 3, 6 of 6 at tier 3).
 - Wrong answers are confident: the agent never declined a question it could not answer correctly. Confidently wrong answers fall from 66 of 87 runs at tier 0 to 10 at tier 3.
-- More documentation makes the agent cheaper, not dearer: a correct answer costs $0.083 at tier 0 and $0.012 at tier 3, because the agent explores less and the documentation sits in the cached part of the prompt.
+- On the questions whose right answer is an explanation, such as recognising a tracking outage, tier 2 is the worst tier: 1 correct run of 21, against 3 at tiers 0 and 1 and 13 at tier 3. Business definitions without the team's knowledge make the agent confident in the wrong story.
+- More documentation makes a correct answer cheaper: $0.083 at tier 0 and $0.012 at tier 3. Most of that comes from accuracy and fewer queries. Part of it comes from prompt caching: the prompts of tiers 0 and 1 are below the model's minimum cacheable length, so they pay the full input price on every call.
 
 ## Setup
 
@@ -70,7 +71,11 @@ Per run and per correct answer, on the automatically graded questions:
 - Tier 2: 3.4 tool calls, $0.009 per run, $0.012 per correct answer.
 - Tier 3: 3.5 tool calls, $0.010 per run, $0.012 per correct answer.
 
-The prompt grows with each tier (15,000 tokens per run at tier 0, 28,000 at tier 3, counting cache reads), but the documentation is the cached part of the prompt, read at a tenth of the input price, and the agent needs fewer queries. Tier 1 is the most expensive per correct answer: a longer prompt and almost no gain.
+The system prompt is marked for caching at every tier, but Haiku 4.5 caches only prompts of at least about 4,096 tokens. The prompt of tier 0 is about 1,600 tokens and that of tier 1 about 4,050, so in none of their 217 runs was anything cached, and every call paid the full input price for the documentation. The prompts of tiers 2 and 3 (5,858 and 6,913 tokens of cached prefix) were cached in every run, and 75% and 85% of their input tokens were read from the cache, at a tenth of the input price.
+
+This is why tier 1 costs more per run than tier 0 despite fewer tool calls, and more per run than tier 2: its prompt is four times longer than tier 0's and just too short to be cached. Priced as if their prompts had been cached on every call, tiers 0 and 1 would cost about $0.011 and $0.009 per run, and $0.050 and $0.037 per correct answer. The full documentation stays the cheapest per correct answer, because the agent answers correctly almost four times as often and needs fewer queries, but per run the tiers would cost about the same.
+
+The practical point: a short prompt can cost more than a longer one that clears the caching threshold.
 
 ## Failures worth knowing
 
@@ -86,7 +91,20 @@ Close misses. Some wrong answers at tiers 2 and 3 differ from the answer key by 
 
 ## Rubric questions
 
-Not graded yet. Seven questions, `r01` to `r07`, where the right answer is an explanation or a refusal, such as recognising a tracking outage, or declining to give an incremental ROAS from attributed data. 84 runs: 16 ended without submitting and count as wrong, and 68 are being graded by hand against what each answer must and must not say.
+Seven questions, `r01` to `r07`, where the right answer is an explanation or a refusal: a Meta pixel outage, a site-wide promotion, a cookie consent change, a Google budget cap, an incremental ROAS the warehouse cannot measure, a competitor entering the search auction, and a site analytics outage. Each run is graded correct when its explanation names the cause and reaches the right conclusion without saying anything the question's rubric rules out, partial when it points the right way but the cause is missing, wrong or one guess among several, and wrong otherwise. Partial counts as not correct, and a run that ended without submitting is wrong.
+
+Correct runs, of 21 per tier:
+
+- Tier 0: 3 (14%, 0% to 33%), with 8 partial.
+- Tier 1: 3 (14%, 0% to 33%), with 6 partial.
+- Tier 2: 1 (5%, 0% to 14%), with 4 partial.
+- Tier 3: 13 (62%, 29% to 90%), with none partial.
+
+Tier 2 is the worst tier on these questions. Without definitions the agent often suspects a tracking problem: at tiers 0 and 1 it calls the analytics outage (`r07`) a tracking failure in 4 of 5 submitted runs, and the Meta pixel outage (`r01`) in 2 of 5. With definitions it trusts the metrics: all 3 tier 2 runs on `r01` read the fall in platform conversions as a real performance drop or deny it, and 2 of 3 on the consent change (`r03`) say paid media is underperforming. Confidently wrong rubric runs go from 9 and 8 at tiers 0 and 1 to 12 at tier 2, and 1 at tier 3.
+
+At tier 3 the knowledge is there and the problem is submitting it: 13 of the 14 submitted runs are correct, and the other 7 runs ended without calling `submit_answer`, often after quoting the documented incident in a reply. The analytics outage (`r07`) is never submitted at tiers 2 and 3, and the budget cap (`r04`) is never submitted at tier 3 and never found below it, so no run answers it.
+
+The incremental ROAS (`r05`) shows what the agent does with an experiment table and no warning: 9 of the 12 runs compute an "incremental ROAS" from the Meta geo holdout with improvised methods, and get values from 0.75 to 15.92. One of them is at tier 3, whose documentation says the warehouse cannot answer the question.
 
 ## Limitations
 
@@ -95,7 +113,7 @@ Not graded yet. Seven questions, `r01` to `r07`, where the right answer is an ex
 - 29 automatically graded questions with 3 runs each. The intervals are wide, and per-question results at one tier rest on 3 runs.
 - The tiers are cumulative, so tier 3 is measured on top of tier 2, never alone. The order of tiers is fixed.
 - The prompt grows with each tier, so length and content change together.
-- The rubric questions are graded by one person.
+- The rubric questions are graded by Claude, by one rule written at the top of `results/rubric_grades.yaml`, with a reason next to every grade. They have not been regraded by a person.
 
 ## Reproduce
 

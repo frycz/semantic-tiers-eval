@@ -1,11 +1,9 @@
 # Next steps
 
-What remains after the batch runs and `results/report.md`, in the order worth doing.
+What remains after the batch runs and `results/report.md`, in the order worth doing. The rubric questions are graded and the report's cost section explains the caching threshold.
 
 ## 1. Finish before anything else
 
-- Grade the rubric questions. `results/rubric_grades.yaml` still has 69 `null` grades and the report's rubric section is a placeholder. These questions test explanations and refusals, which is the most interesting part of what tier 3 adds. Until they are graded, the headline covers only the questions with a number answer.
-- Check the cost explanation. The report says the documentation "sits in the cached part of the prompt". But tier 1 costs more per run than tier 0 ($0.026 against $0.019) while using fewer tool calls (4.6 against 6.2). That fits a prompt too short to be cached: Haiku 4.5 probably caches only prompts of at least about 4,096 tokens, and tiers 0 and 1 (1.7 KB and 9.6 KB) may fall under that. The cache-read tokens per tier in `logs/experiments.jsonl` settle it without API calls. If tiers 0 and 1 were never cached, the cost section needs rewording, and the finding becomes a practical point of its own.
 - Reconsider the title. The report measures documentation in the prompt, not a semantic layer in the dbt or Cube sense, where the agent queries defined metrics. Data readers are likely to raise this. Either rename the report, for example "What documentation gives a SQL agent", or address the distinction in the intro.
 
 ## 2. Visuals
@@ -34,4 +32,4 @@ What remains after the batch runs and `results/report.md`, in the order worth do
 
 ## Order
 
-Rubric grading, then the cache check, then the heatmap and hero chart, then the stronger-model run.
+The title, then the heatmap and hero chart, then the stronger-model run.
