@@ -6,6 +6,18 @@ This document describes the experiment from start to end: the question it answer
 
 **How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
 
+```mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart TB
+    T3["<b>Team knowledge</b><br/>reporting rules, incidents, promotions, experiments, history"]
+    T2["<b>Business definitions</b><br/>periods, default filters, channel groups, metrics with SQL"]
+    T1["<b>Data dictionary</b><br/>tables, columns, units, codes, joins"]
+    T0["<b>Database schema</b><br/>CREATE TABLE statements"]
+    T3 --> T2 --> T1 --> T0
+```
+
+<small style="color: gray">*Graph 1: The four cumulative tiers of the semantic layer. An agent at tier N gets the files of tiers 0 to N.*</small>
+
 In this experiment a semantic layer means the knowledge, not a tool: what the data means, how the business counts it, and what the team knows about it. The knowledge is delivered to the agent as documentation in its system prompt, which is the simplest delivery. Whether a semantic layer tool that the agent queries (dbt metrics, Cube, boring-semantic-layer) works better than the same knowledge in the prompt is out of scope.
 
 ## 2. Data
@@ -169,7 +181,7 @@ The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](charts/accuracy_cost.png)
 
-<small style="color: gray">*Graph 1: Accuracy and cost per correct answer by tier.*</small>
+<small style="color: gray">*Graph 2: Accuracy and cost per correct answer by tier.*</small>
 
 Correct runs by kind of question:
 
@@ -189,7 +201,7 @@ Correct runs by kind of question:
 
 ![Correct runs by trap and tier](charts/traps.png)
 
-<small style="color: gray">*Graph 2: Correct runs by trap and tier.*</small>
+<small style="color: gray">*Graph 3: Correct runs by trap and tier.*</small>
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
 
