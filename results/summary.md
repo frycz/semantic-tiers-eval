@@ -167,7 +167,7 @@ On the 29 automatically graded questions:
 
 The gain from tier 0 to 1 is not distinguishable from zero.
 
-![Accuracy and cost per correct answer by tier](results/charts/accuracy_cost.png)
+![Accuracy and cost per correct answer by tier](charts/accuracy_cost.png)
 
 Correct runs by kind of question:
 
@@ -185,7 +185,7 @@ Correct runs by kind of question:
 
 ### 7.2 Accuracy by trap
 
-![Correct runs by trap and tier](results/charts/traps.png)
+![Correct runs by trap and tier](charts/traps.png)
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
 
