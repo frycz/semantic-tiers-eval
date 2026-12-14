@@ -145,7 +145,7 @@ tl.to(ok?'#pgood':'#pbad',{opacity:1,duration:.3});
 }
 
 const scenes=[
-tl=>{tl.to(['#qcard','#agent'],{opacity:1,duration:.25,stagger:.1},.8).to(['#wh'],{opacity:1,duration:.25}).to(chips.map(c=>c.g),{opacity:1,duration:.3,stagger:.1}).to(['#ans','#grader'],{opacity:1,duration:.25,stagger:.1})},
+tl=>{tl.to(['#qcard','#agent'],{opacity:1,duration:.25,stagger:.1}).to(['#wh'],{opacity:1,duration:.25}).to(chips.map(c=>c.g),{opacity:1,duration:.3,stagger:.1}).to(['#ans','#grader'],{opacity:1,duration:.25,stagger:.1})},
 tl=>{tl.to(slabs[0],{opacity:1,x:0,duration:.6,ease:'power2.out'});run(tl,1,'#a1',false,0)},
 tl=>{clearAns(tl);tl.to(slabs[1],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,1);run(tl,1,'#a1',false,1)},
 tl=>{clearAns(tl);tl.to(slabs[2],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,2);run(tl,1,'#a2',true,2)},
