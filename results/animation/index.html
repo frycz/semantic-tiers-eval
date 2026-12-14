@@ -99,7 +99,7 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 {
 const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e};
-const C={bad:'#ff7a66',good:'#4fe0a0',line:'#2a3550',muted:'#6f7b93',chip:'#1b2540',hot:'#5a2320'};
+const C={warn:'#ffa24c',warnText:'#ffcf9e',good:'#4fe0a0',line:'#2a3550',muted:'#6f7b93',chip:'#1b2540',hot:'#5c3a12'};
 
 const tiers=[
 {n:'Database schema',s:'CREATE TABLE statements',c:'#34425f',y:304},
@@ -112,8 +112,8 @@ const traps=[
 {n:'Source codes',t:1},{n:'Cost in micros',t:1},{n:'Staff and QA orders',t:2,q:1},{n:'Cancelled and fraud',t:2,q:1},
 {n:'VAT, shipping, refunds',t:2},{n:'Reloaded spend days',t:2},{n:'Fiscal quarters',t:2},{n:'Incident days',t:3,q:2}];
 const chips=traps.map((t,i)=>{const left=i<4,x=left?246:598,y=402+(i%4)*30,g=el('g',{});
-const r=el('rect',{x,y,width:160,height:24,rx:12,fill:C.chip,stroke:C.bad}),tx=el('text',{x:x+24,y:y+16,'font-size':12,fill:'#ffb3a7'},t.n),
-dt=el('circle',{cx:x+13,cy:y+12,r:4,fill:C.bad}),ck=el('text',{x:x+8,y:y+16,'font-size':12,fill:C.good,opacity:0},'✓');
+const r=el('rect',{x,y,width:160,height:24,rx:12,fill:C.chip,stroke:C.warn}),tx=el('text',{x:x+24,y:y+16,'font-size':12,fill:C.warnText},t.n),
+dt=el('circle',{cx:x+13,cy:y+12,r:4,fill:C.warn}),ck=el('text',{x:x+8,y:y+16,'font-size':12,fill:C.good,opacity:0},'✓');
 g.append(r,tx,dt,ck);$('#traps').append(g);$('#ph').append(el('rect',{x,y,width:160,height:24,rx:12}));return{g,r,tx,dt,ck,...t}});
 $('#traps').prepend(el('text',{x:246,y:392,'font-size':12,fill:'#8f9bb3'},'Traps'));
 
@@ -123,7 +123,7 @@ const dot=$('#dot'),stageParts=['#qcard','#agent','#wh','#ans','#grader'];
 function reset(){
 gsap.killTweensOf('*');$('#trail').replaceChildren();
 gsap.set(stageParts,{opacity:0});gsap.set(slabs,{opacity:0,x:-40});gsap.set(chips.map(c=>c.g),{opacity:0});
-for(const c of chips){gsap.set(c.r,{attr:{stroke:C.bad,fill:C.chip}});gsap.set(c.tx,{attr:{fill:'#ffb3a7'}});gsap.set(c.dt,{opacity:1});gsap.set(c.ck,{opacity:0})}
+for(const c of chips){gsap.set(c.r,{attr:{stroke:C.warn,fill:C.chip}});gsap.set(c.tx,{attr:{fill:C.warnText}});gsap.set(c.dt,{opacity:1});gsap.set(c.ck,{opacity:0})}
 gsap.set(['#qa'],{opacity:1});gsap.set(['#qb','#a1','#a2','#a3','#pbad','#pgood',dot],{opacity:0});
 gsap.set('#agentbox',{attr:{'stroke-width':1.5}});gsap.set('#svg',{opacity:1});
 }
