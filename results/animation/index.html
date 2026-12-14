@@ -142,7 +142,7 @@ let cur=0,tl=null;
 function go(i){
 if(tl)tl.kill();
 if(i===0)reset();
-cur=i;tl=gsap.timeline({onComplete:()=>gsap.delayedCall(reduce?4:3,next)});scenes[i](tl);
+cur=i;tl=gsap.timeline({onComplete:()=>gsap.delayedCall(reduce?4:cur<scenes.length-1?.5:1.5,next)});scenes[i](tl);
 if(reduce)tl.progress(1);
 }
 function next(){if(cur<scenes.length-1)go(cur+1);else gsap.to('#svg',{opacity:0,duration:.6,onComplete:()=>go(0)})}
