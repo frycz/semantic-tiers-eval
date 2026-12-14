@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic tiers experiment</title>
+<meta name="claude:search" content="An animated diagram of an experiment in which an AI agent answers business questions by writing SQL against a data warehouse full of traps. Four tiers of documentation are added one by one, and the same question is shown passing or failing at each tier, followed by bars of accuracy and cost. Dark explainer with play, pause and scene controls, like an animated flowchart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1320;--panel:#151d2e;--line:#2a3550;--ink:#e8edf6;--muted:#8f9bb3;--accent:#5cc8ff;--bad:#ff7a66;--good:#4fe0a0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;margin:0 0 12px;max-width:22ch}
+.dek{color:var(--muted);margin:0;max-width:66ch}
+.wrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,system-ui,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+button{font:600 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#play{background:var(--accent);color:#06121f;border-color:var(--accent);min-width:96px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.chips button{font-weight:400;font-size:14px;padding:0 12px;color:var(--muted)}
+.chips button[aria-current=step]{color:var(--ink);border-color:var(--accent)}
+#cap{min-height:5.2em;margin:18px 0 0;font-size:17px;max-width:70ch}
+#cap b{color:var(--accent)}
+.board{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em 4em 5em;gap:12px;align-items:center;padding:6px 0}
+.row.head{font-size:13px;color:var(--muted);padding-bottom:2px}.row.head .swap{grid-column:1/4}.row.head .c,.row.head .d{white-space:nowrap}
+.row .t{font-size:14px;color:var(--muted)}.row .t b{color:var(--ink);font-weight:600}
+.track{height:14px;background:#1d2740;border-radius:7px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:7px}
+.v{font-weight:600;text-align:right}.d,.c{font-size:14px;text-align:right;color:var(--muted)}
+.d{color:var(--good)}
+.swap{position:relative}.swap span+span{position:absolute;left:0;top:0;opacity:0}
+.note{color:var(--muted);font-size:14px;margin-top:24px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em 4.4em}.d{display:none}.chips{margin-left:0}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>A semantic layer took a SQL agent from 23% to 87% correct</h1>
+<p class="dek">Haiku 4.5 answered business questions by writing SQL against a warehouse full of traps, with four cumulative tiers of documentation in its prompt. Follow one question through each tier.</p>
+
+<div class="wrap">
+<svg id="svg" viewBox="0 0 1000 510" role="img" aria-label="Animated diagram: a question goes to the agent, which reads the semantic layer, queries the warehouse past its traps, and has its answer graded">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5d6a86"/></marker>
+</defs>
+<g id="edges" stroke="#5d6a86" stroke-width="1.5" fill="none">
+<line x1="500" y1="96" x2="500" y2="198" marker-end="url(#ah)"/>
+<line x1="292" y1="224" x2="428" y2="238" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+<line x1="500" y1="282" x2="500" y2="368" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="570" y1="240" x2="638" y2="240" marker-end="url(#ah)"/>
+<line x1="780" y1="240" x2="808" y2="240" marker-end="url(#ah)"/>
+</g>
+<g id="elabels" font-size="12" fill="#8f9bb3">
+<text x="360" y="221" text-anchor="middle" transform="rotate(6 360 221)">system prompt</text>
+<text x="512" y="330">sql</text>
+</g>
+
+<text x="40" y="92" font-size="13" font-weight="600" fill="#8f9bb3">Semantic layer</text>
+<g id="slabs"></g>
+
+<g id="qcard">
+<rect x="310" y="28" width="380" height="68" rx="12" fill="#1b2540" stroke="#2a3550"/>
+<text x="500" y="50" text-anchor="middle" font-size="12" fill="#8f9bb3">Question</text>
+<text id="qa" x="500" y="76" text-anchor="middle" font-size="16" font-weight="600" fill="#e8edf6">How many orders came in June 2026?</text>
+<text id="qb" x="500" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf6" opacity="0">Meta prospecting platform ROAS, May 2025?</text>
+</g>
+
+<g id="agent">
+<rect id="agentbox" x="430" y="200" width="140" height="80" rx="14" fill="#13314a" stroke="#5cc8ff" stroke-width="1.5"/>
+<text x="500" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#e8edf6">Agent</text>
+<text x="500" y="258" text-anchor="middle" font-size="13" fill="#8f9bb3">Haiku 4.5</text>
+</g>
+
+<g id="wh">
+<path d="M420,370v90a80,14 0 0 0 160,0v-90" fill="#1b2540" stroke="#2a3550"/>
+<ellipse cx="500" cy="370" rx="80" ry="14" fill="#233054" stroke="#2a3550"/>
+<text x="500" y="414" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf6">Warehouse</text>
+<text x="500" y="434" text-anchor="middle" font-size="12" fill="#8f9bb3">15 tables, raw SQL</text>
+</g>
+<g id="traps"></g>
+
+<g id="ans">
+<rect x="640" y="212" width="140" height="56" rx="10" fill="#1b2540" stroke="#2a3550"/>
+<text x="710" y="231" text-anchor="middle" font-size="12" fill="#8f9bb3">Answer</text>
+<text id="a1" x="710" y="256" text-anchor="middle" font-size="19" font-weight="700" fill="#ff7a66" opacity="0">146,404</text>
+<text id="a2" x="710" y="256" text-anchor="middle" font-size="19" font-weight="700" fill="#4fe0a0" opacity="0">136,993</text>
+<text id="a3" x="710" y="256" text-anchor="middle" font-size="19" font-weight="700" fill="#4fe0a0" opacity="0">2.62</text>
+</g>
+
+<g id="grader">
+<path d="M870,182L928,240L870,298L812,240z" fill="#1b2540" stroke="#2a3550"/>
+<text x="870" y="237" text-anchor="middle" font-size="14" font-weight="600" fill="#e8edf6">Grader</text>
+<text x="870" y="255" text-anchor="middle" font-size="11" fill="#8f9bb3">vs answer key</text>
+<g id="pbad" opacity="0"><rect x="815" y="316" width="110" height="30" rx="15" fill="#3a1d1d" stroke="#ff7a66"/><text x="870" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#ff7a66">✗ wrong</text></g>
+<g id="pgood" opacity="0"><rect x="815" y="316" width="110" height="30" rx="15" fill="#123528" stroke="#4fe0a0"/><text x="870" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#4fe0a0">✓ correct</text></g>
+</g>
+
+<circle id="dot" r="7" fill="#5cc8ff" opacity="0"/>
+</svg>
+</div>
+
+<div class="bar">
+<button id="prev" aria-label="Previous scene">←</button>
+<button id="play">Play</button>
+<button id="next" aria-label="Next scene">→</button>
+<div class="chips" id="chips"></div>
+</div>
+
+<p id="cap" aria-live="polite"></p>
+
+<div class="board" id="board">
+<div class="row head"><div class="swap"><span id="h1">Correct answers, 29 auto-graded questions</span><span id="h2">Correct explanations, 7 rubric questions</span></div><div class="d" id="hd" style="color:inherit">gain</div><div class="c" id="hc">per correct</div></div>
+<div class="row"><div class="t"><b>Tier 0</b> schema</div><div class="track"><div class="fill"></div></div><div class="v"></div><div class="d"></div><div class="c">$0.083</div></div>
+<div class="row"><div class="t"><b>Tier 1</b> dictionary</div><div class="track"><div class="fill"></div></div><div class="v"></div><div class="d">+2 pts</div><div class="c">$0.102</div></div>
+<div class="row"><div class="t"><b>Tier 2</b> definitions</div><div class="track"><div class="fill"></div></div><div class="v"></div><div class="d">+48 pts</div><div class="c">$0.012</div></div>
+<div class="row"><div class="t"><b>Tier 3</b> knowledge</div><div class="track"><div class="fill"></div></div><div class="v"></div><div class="d">+14 pts</div><div class="c">$0.012</div></div>
+</div>
+
+<p class="note">From the experiment's results: 36 questions, 4 tiers, 3 runs each, 432 runs and $10.04 of API usage. Accuracy covers the 29 automatically graded questions; the last scene shows the 7 questions graded on their explanation.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e};
+const C={bad:'#ff7a66',good:'#4fe0a0',line:'#2a3550',muted:'#6f7b93',chip:'#1b2540',hot:'#5a2320'};
+
+const tiers=[
+{n:'Database schema',s:'CREATE TABLE statements',c:'#34425f',y:288},
+{n:'Data dictionary',s:'columns, units, codes, joins',c:'#2d5d93',y:228},
+{n:'Business definitions',s:'filters, metrics, fiscal periods',c:'#2a7fae',y:168},
+{n:'Team knowledge',s:'incidents, rules, history',c:'#2e9a8f',y:108}];
+const slabs=tiers.map((t,i)=>{const g=el('g',{id:'s'+i});g.append(el('rect',{x:40,y:t.y,width:250,height:52,rx:8,fill:t.c}),el('text',{x:56,y:t.y+22,'font-size':14,'font-weight':600,fill:'#e8edf6'},t.n),el('text',{x:56,y:t.y+40,'font-size':12,fill:'#c5d0e4'},t.s),el('text',{x:276,y:t.y+22,'font-size':12,'text-anchor':'end',fill:'#c5d0e4'},'tier '+i));$('#slabs').append(g);return g});
+
+const traps=[
+{n:'Source codes',t:1},{n:'Cost in micros',t:1},{n:'Staff and QA orders',t:2,q:1},{n:'Cancelled and fraud',t:2,q:1},
+{n:'VAT, shipping, refunds',t:2},{n:'Reloaded spend days',t:2},{n:'Fiscal quarters',t:2},{n:'Incident days',t:3,q:2}];
+const chips=traps.map((t,i)=>{const left=i<4,x=left?246:598,y=372+(i%4)*30,g=el('g',{});
+const r=el('rect',{x,y,width:160,height:24,rx:12,fill:C.chip,stroke:C.bad}),tx=el('text',{x:x+24,y:y+16,'font-size':12,fill:'#ffb3a7'},t.n),
+dt=el('circle',{cx:x+13,cy:y+12,r:4,fill:C.bad}),ck=el('text',{x:x+8,y:y+16,'font-size':12,fill:C.good,opacity:0},'✓');
+g.append(r,tx,dt,ck);$('#traps').append(g);return{g,r,tx,dt,ck,...t}});
+$('#traps').prepend(el('text',{x:246,y:362,'font-size':12,fill:'#8f9bb3'},'Traps'));
+
+const fills=$$('.fill'),vals=$$('.v'),deltas=$$('.d').slice(1),costs=$$('.c').slice(1),rows=$$('.row').slice(1);
+const caps=[
+['Setup','The same agent, tools, limits and questions at every tier. Only the documentation in the prompt changes. The warehouse is full of traps that the schema alone does not reveal.'],
+['Schema','<b>Tier 0, schema only.</b> The agent counts every checkout attempt, staff, QA, cancelled and fraud orders included: 146,404. Wrong. Across all questions it is right 23% of the time, and nearly every miss is a confident number.'],
+['Dictionary','<b>Tier 1 adds the data dictionary.</b> Units and codes stop fooling it, such as cost stored in micros. But the dictionary says what columns hold, not how the business counts: still 146,404. 25%, within noise of tier 0.'],
+['Definitions','<b>Tier 2 adds business definitions.</b> Default filters and canonical metric SQL turn column descriptions into rules. The order count drops to 136,993, the right answer. 74%, the largest gain: +48 points.'],
+['Knowledge','<b>Tier 3 adds team knowledge.</b> No table records a Meta pixel outage, so tiers 0 to 2 report a platform ROAS of 2.41. The official figure leaves those days out: 2.62. 87% correct.'],
+['Results','<b>More documentation also made answers cheaper:</b> from $0.083 to $0.012 per correct answer, through higher accuracy, fewer queries and prompt caching.'],
+['Twist','<b>Definitions without team knowledge made explanations worse.</b> On questions whose answer is an explanation, tier 2 is the worst tier: the agent trusts its metrics and reads a tracking outage as a real change in performance.']];
+$('#chips').innerHTML=caps.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dot=$('#dot'),stageParts=['#qcard','#agent','#wh','#edges','#elabels','#ans','#grader'];
+
+function reset(){
+gsap.killTweensOf('*');
+gsap.set(stageParts,{opacity:0});gsap.set(slabs,{opacity:0,x:-40});gsap.set(chips.map(c=>c.g),{opacity:0});
+for(const c of chips){gsap.set(c.r,{attr:{stroke:C.bad,fill:C.chip}});gsap.set(c.tx,{attr:{fill:'#ffb3a7'}});gsap.set(c.dt,{opacity:1});gsap.set(c.ck,{opacity:0})}
+gsap.set(['#qa'],{opacity:1});gsap.set(['#qb','#a1','#a2','#a3','#pbad','#pgood',dot],{opacity:0});
+gsap.set('#agentbox',{attr:{'stroke-width':1.5}});gsap.set('#svg',{opacity:1});
+gsap.set(fills,{width:'0%',backgroundColor:'#5cc8ff'});gsap.set([...deltas,...costs,'#hd','#hc'],{opacity:0});gsap.set(rows,{backgroundColor:'rgba(0,0,0,0)'});
+gsap.set('#h1',{opacity:1});gsap.set('#h2',{opacity:0});
+}
+
+const move=(tl,a,b,d=.6)=>tl.set(dot,{attr:{cx:a[0],cy:a[1]},opacity:1}).to(dot,{attr:{cx:b[0],cy:b[1]},duration:d,ease:'power1.inOut'}).set(dot,{opacity:0});
+const defuse=(tl,t)=>{const cs=chips.filter(c=>c.t===t);tl.to(cs.map(c=>c.r),{attr:{stroke:C.line},duration:.4,stagger:.12},'<').to(cs.map(c=>c.tx),{attr:{fill:C.muted},duration:.4,stagger:.12},'<').to(cs.map(c=>c.dt),{opacity:0,duration:.3,stagger:.12},'<').to(cs.map(c=>c.ck),{opacity:1,duration:.3,stagger:.12},'<')};
+const clearAns=tl=>tl.to(['#a1','#a2','#a3','#pbad','#pgood'],{opacity:0,duration:.3});
+function run(tl,q,ans,ok,tier,pct){
+const hot=chips.filter(c=>c.q===q&&c.t>tier);
+move(tl,[292,224],[428,238]);move(tl,[500,96],[500,198],.5);
+tl.to('#agentbox',{attr:{'stroke-width':4},duration:.25,yoyo:true,repeat:1});
+for(let k=0;k<2;k++){move(tl,[500,282],[500,368],.45);
+if(hot.length)tl.to(hot.map(c=>c.r),{attr:{fill:C.hot},duration:.15,yoyo:true,repeat:1});
+move(tl,[500,368],[500,282],.45)}
+move(tl,[570,240],[638,240],.4);tl.to(ans,{opacity:1,duration:.3});move(tl,[780,240],[808,240],.3);
+tl.to(ok?'#pgood':'#pbad',{opacity:1,duration:.3});
+tl.to(fills[tier],{width:pct+'%',duration:1,ease:'power2.out'},'<');
+if(tier)tl.to([deltas[tier],'#hd'],{opacity:1,duration:.4},'<.6');
+}
+
+const scenes=[
+tl=>{tl.to(['#qcard','#agent','#edges','#elabels'],{opacity:1,duration:.6,stagger:.2}).to(['#wh'],{opacity:1,duration:.5}).to(chips.map(c=>c.g),{opacity:1,duration:.3,stagger:.1}).to(['#ans','#grader'],{opacity:1,duration:.5})},
+tl=>{tl.to(slabs[0],{opacity:1,x:0,duration:.6,ease:'power2.out'});run(tl,1,'#a1',false,0,23)},
+tl=>{clearAns(tl);tl.to(slabs[1],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,1);run(tl,1,'#a1',false,1,25)},
+tl=>{clearAns(tl);tl.to(slabs[2],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,2);run(tl,1,'#a2',true,2,74)},
+tl=>{clearAns(tl);tl.to('#qa',{opacity:0,duration:.3}).to('#qb',{opacity:1,duration:.3});tl.to(slabs[3],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,3);run(tl,2,'#a3',true,3,87)},
+tl=>{tl.to('#svg',{opacity:.35,duration:.6}).to(['#hc',...costs],{opacity:1,duration:.4,stagger:.25})},
+tl=>{tl.to([...deltas,...costs,'#hd','#hc'],{opacity:0,duration:.3}).to('#h1',{opacity:0,duration:.3},'<').to('#h2',{opacity:1,duration:.3},'<')
+.to(fills,{width:i=>[14,14,5,62][i]+'%',backgroundColor:i=>i==2?'#ff7a66':'#e8edf6',duration:1,stagger:.15,ease:'power2.out'})
+.to(rows[2],{backgroundColor:'rgba(255,122,102,.08)',duration:.4})}];
+
+let cur=-1,tl=null,playing=false,wait=null;
+function sync(){fills.forEach((f,i)=>{const w=parseFloat(f.style.width)||0;vals[i].textContent=w>.5?Math.round(w)+'%':''})}
+gsap.ticker.add(sync);
+
+function go(i,animate){
+i=Math.max(0,Math.min(scenes.length-1,i));
+if(wait)wait.kill();if(tl)tl.kill();
+reset();
+for(let j=0;j<i;j++){const t=gsap.timeline({paused:true});scenes[j](t);t.progress(1).kill()}
+cur=i;tl=gsap.timeline({paused:true,onComplete:done});scenes[i](tl);
+$('#cap').innerHTML=caps[i][1];
+$$('#chips button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'step':'false'));
+if(animate&&!reduce)tl.play();else{tl.progress(1);if(!animate)return}
+}
+function done(){if(!playing)return;if(cur<scenes.length-1)wait=gsap.delayedCall(reduce?6:4.5,()=>go(cur+1,true));else setPlay(false)}
+function setPlay(p){playing=p;$('#play').textContent=p?'Pause':(cur===scenes.length-1&&tl&&tl.progress()===1?'Replay':'Play');
+if(p){if(cur===scenes.length-1&&tl.progress()===1)go(0,true);else if(tl.progress()<1)tl.play();else done()}else{if(tl)tl.pause();if(wait)wait.kill()}}
+
+$('#play').onclick=()=>setPlay(!playing);
+$('#prev').onclick=()=>{setPlay(false);go(cur-1,true)};
+$('#next').onclick=()=>{setPlay(false);go(cur+1,true)};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){setPlay(false);go(+b.dataset.i,true)}};
+addEventListener('keydown',e=>{if(e.target.closest('button')&&e.key===' ')return;
+if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft')$('#prev').click();else if(e.key===' '){e.preventDefault();$('#play').click()}});
+
+go(0,true);if(!reduce)setPlay(true);
+}
+</script>
+</body>
+</html>
