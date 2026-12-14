@@ -124,9 +124,9 @@ function run(tl,q,ans,ok,tier){
 const hot=chips.filter(c=>c.q===q&&c.t>tier);
 move(tl,[292,224],[428,238]);move(tl,[500,96],[500,198],.5);
 tl.to('#agentbox',{attr:{'stroke-width':4},duration:.25,yoyo:true,repeat:1});
-for(let k=0;k<2;k++){move(tl,[500,282],[500,368],.45);
+move(tl,[500,282],[500,368],.45);
 if(hot.length)tl.to(hot.map(c=>c.r),{attr:{fill:C.hot},duration:.15,yoyo:true,repeat:1});
-move(tl,[500,368],[500,282],.45)}
+move(tl,[500,368],[500,282],.45);
 move(tl,[570,240],[638,240],.4);tl.to(ans,{opacity:1,duration:.3});move(tl,[780,240],[808,240],.3);
 tl.to(ok?'#pgood':'#pbad',{opacity:1,duration:.3});
 }
