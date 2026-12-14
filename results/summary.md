@@ -57,12 +57,16 @@ Traps about what no table records (documented only in tier 3):
 
 The layer is split into four cumulative tiers, one file each in `data/layer/`. An agent at tier N gets the files of tiers 0 to N.
 
+<br>
+
 | Tier | File | Size | Content |
 |:---:|:---:|:---:|:---:|
 | 0 | `t0_schema.sql` | 1.7 KB | The `CREATE TABLE` statements as `duckdb_tables()` reports them, and nothing else. |
 | 1 | `t1_dictionary.yaml` | 7.9 KB | The data dictionary. What each table and column holds, grain, keys, units, code values and joins. It describes the data, not how the business uses it. |
 | 2 | `t2_metrics.yaml` | 7.1 KB | Business definitions. Period conventions, default filters (valid order, latest spend load), entities, channel groups, synonyms and each metric with its canonical SQL. |
 | 3 | `t3_knowledge.md` | 4.3 KB | Team knowledge. Reporting rules, incidents, promotions, experiments, history and what the warehouse cannot answer. |
+
+<br>
 
 Tier 2 holds roughly what semantic layer tools hold. Tier 3 holds what such tools usually do not hold at all.
 
@@ -72,12 +76,16 @@ There are 36 questions in `data/questions.yaml`, phrased the way a colleague ask
 
 The questions come in four kinds:
 
+<br>
+
 | Kind | Ids | Count | Tier | Description |
 |:---:|:---:|:---:|:---:|:---:|
 | Controls | `c01` to `c06` | 6 | 0 | Answerable from the schema alone, such as the total population across regions or the number of email campaigns sent in 2025. They check that more documentation does not hurt. |
 | Definitions | `q01` to `q22` without `q21` | 21 | 1 or 2 | One number each, such as orders in June 2026, net sales in Q3 2026, blended CAC in 2025 or MER for the first half of 2026. Most hit several traps at once; `q02` (net sales in June 2026) hits six. |
 | Reporting rules | `t01`, `t02` | 2 | 3 | One number each, a ROAS whose official figure leaves out incident days, a rule that only tier 3 holds. |
 | Rubric | `r01` to `r07` | 7 | 3 | The right answer is an explanation or a refusal, such as recognising a tracking outage, a site-wide promotion, a consent change, an unlogged budget cap, an unmeasurable incremental ROAS, a competitor entering the auction or an analytics outage. Each has a list of points a correct answer must say and must not say. |
+
+<br>
 
 `q21` was dropped after a pilot: it asked for two answers (a channel group and its ROAS) where the agent submits one value, and automatic grading marked right answers wrong. The other ids keep their numbers.
 
@@ -140,6 +148,8 @@ The automatically graded questions (controls, definitions and reporting rules: 2
 
 On the 29 automatically graded questions:
 
+<br>
+
 | Tier | Correct | Accuracy | 95% interval | Gain over tier below (pp) | 95% interval of gain |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 0 | 20 of 87 | 23% | 9% to 39% | | |
@@ -147,11 +157,15 @@ On the 29 automatically graded questions:
 | 2 | 64 of 87 | 74% | 60% to 86% | +48 | +29 to +66 |
 | 3 | 76 of 87 | 87% | 77% to 95% | +14 | +1 to +26 |
 
+<br>
+
 The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](results/charts/accuracy_cost.png)
 
 Correct runs by kind of question:
+
+<br>
 
 | Kind | Runs per tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -159,11 +173,15 @@ Correct runs by kind of question:
 | Definitions | 63 | 3 | 5 | 50 | 54 |
 | Reporting rules | 6 | 0 | 0 | 0 | 6 |
 
+<br>
+
 ### 7.2 Accuracy by trap
 
 ![Correct runs by trap and tier](results/charts/traps.png)
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
+
+<br>
 
 | Trap | Runs per tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -176,6 +194,8 @@ Correct runs by trap, for the traps that separate the tiers most clearly:
 | Fiscal quarter | 15 | 0 | 0 | 8 | 8 |
 | Incident days excluded from the official figure | 6 | 0 | 0 | 0 | 6 |
 
+<br>
+
 Three examples show what each tier adds:
 
 - Tier 1 fixes what a column holds. Asked for October 2025 Google generic search spend (`q05`), the agent at tier 0 reports the raw sum of micros, 306,311,820,000 instead of 306,311.82, in two of three runs. From tier 1 on it divides by a million in every run.
@@ -186,6 +206,8 @@ Three examples show what each tier adds:
 
 Runs of 87 per tier, on the automatically graded questions:
 
+<br>
+
 | Behaviour | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
 |:---:|:---:|:---:|:---:|:---:|
 | Confidently wrong answers | 66 | 65 | 21 | 10 |
@@ -193,11 +215,15 @@ Runs of 87 per tier, on the automatically graded questions:
 | Declined answers | 0 | 0 | 0 | 0 |
 | Runs ending without `submit_answer` | 1 | 0 | 2 | 1 |
 
+<br>
+
 The agent never submitted null, although its prompt asks it to when the data cannot support an answer. In 3 of the 4 runs that ended without `submit_answer` the answer written as chat was right; both runs behind the controls' dip at tier 2 are of this kind.
 
 ### 7.4 Rubric questions
 
 Runs of 21 per tier:
+
+<br>
 
 | Tier | Correct | Partial | Confidently wrong |
 |:---:|:---:|:---:|:---:|
@@ -205,6 +231,8 @@ Runs of 21 per tier:
 | 1 | 3 (14%) | 6 | 8 |
 | 2 | 1 (5%) | 4 | 12 |
 | 3 | 13 (62%) | 0 | 1 |
+
+<br>
 
 Tier 2 is the worst tier on these questions. Without definitions the agent often suspects a tracking problem; with definitions it trusts the metrics and reads a tracking outage or a consent change as a real performance change.
 
@@ -214,11 +242,15 @@ At tier 3, 13 of the 14 submitted runs are correct. The other 7 runs ended witho
 
 On the automatically graded questions:
 
+<br>
+
 | Measure | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
 |:---:|:---:|:---:|:---:|:---:|
 | Mean tool calls per run | 6.2 | 4.6 | 3.4 | 3.5 |
 | Cost per run | $0.019 | $0.026 | $0.009 | $0.010 |
 | Cost per correct answer | $0.083 | $0.102 | $0.012 | $0.012 |
+
+<br>
 
 Haiku 4.5 caches only prompts of at least about 4,096 tokens. The prompts of tier 0 (about 1,600 tokens) and tier 1 (about 4,050 tokens) are below that threshold, so none of their runs was cached and every call paid the full input price. The prompts of tiers 2 and 3 were cached in every run, and 75% and 85% of their input tokens were read from the cache. This is why tier 1 costs more per run than tiers 0 and 2. Priced as if they had been cached, tiers 0 and 1 cost about $0.050 and $0.037 per correct answer, still three to four times the cost at tiers 2 and 3.
 
@@ -231,6 +263,8 @@ Haiku 4.5 caches only prompts of at least about 4,096 tokens. The prompts of tie
 ### 7.7 Per-question results
 
 Correct runs of 3 per tier, with the tier each question needs:
+
+<br>
 
 | Question | Needs tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -270,6 +304,8 @@ Correct runs of 3 per tier, with the tier each question needs:
 | r05 | 3 | 0 | 0 | 1 | 2 |
 | r06 | 3 | 0 | 0 | 0 | 3 |
 | r07 | 3 | 2 | 2 | 0 | 0 |
+
+<br>
 
 `q06` is labelled tier 1 but is answered only from tier 2. The dictionary states that reloaded days have one row per load and that the latest one is current, yet the agent applies the deduplication only once tier 2 states it as a default filter on every spend metric.
 
