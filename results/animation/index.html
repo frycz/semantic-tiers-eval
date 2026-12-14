@@ -78,7 +78,7 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 <g id="pgood" opacity="0"><rect x="815" y="316" width="110" height="30" rx="15" fill="#123528" stroke="#4fe0a0"/><text x="870" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#4fe0a0">✓ correct</text></g>
 </g>
 
-<circle id="dot" r="7" fill="#5cc8ff" opacity="0"/>
+<g id="dot" opacity="0"><path id="tri" d="M9,0L-7,-8L-7,8z" fill="#5cc8ff"/></g>
 </svg>
 </div>
 
@@ -118,7 +118,7 @@ gsap.set(['#qa'],{opacity:1});gsap.set(['#qb','#a1','#a2','#a3','#pbad','#pgood'
 gsap.set('#agentbox',{attr:{'stroke-width':1.5}});gsap.set('#svg',{opacity:1});
 }
 
-const move=(tl,a,b,d=.6)=>tl.set(dot,{attr:{cx:a[0],cy:a[1]},opacity:1}).to(dot,{attr:{cx:b[0],cy:b[1]},duration:d,ease:'power1.inOut'}).set(dot,{opacity:0});
+const move=(tl,a,b,d=.6)=>tl.set(dot,{x:a[0],y:a[1],opacity:1}).set('#tri',{attr:{transform:`rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI})`}},'<').to(dot,{x:b[0],y:b[1],duration:d,ease:'power1.inOut'}).set(dot,{opacity:0});
 const defuse=(tl,t)=>{const cs=chips.filter(c=>c.t===t);tl.to(cs.map(c=>c.r),{attr:{stroke:C.line},duration:.4,stagger:.12},'<').to(cs.map(c=>c.tx),{attr:{fill:C.muted},duration:.4,stagger:.12},'<').to(cs.map(c=>c.dt),{opacity:0,duration:.3,stagger:.12},'<').to(cs.map(c=>c.ck),{opacity:1,duration:.3,stagger:.12},'<')};
 const clearAns=tl=>tl.to(['#a1','#a2','#a3','#pbad','#pgood'],{opacity:0,duration:.3});
 function run(tl,q,ans,ok,tier){
