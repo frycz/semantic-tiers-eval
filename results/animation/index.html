@@ -32,6 +32,7 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 <line x1="570" y1="240" x2="638" y2="240" marker-end="url(#ah)"/>
 <line x1="780" y1="240" x2="808" y2="240" marker-end="url(#ah)"/>
 </g>
+<g id="trail"></g>
 <g id="elabels" font-size="12" fill="#8f9bb3">
 <text x="365" y="232" text-anchor="middle">system prompt</text>
 <text x="512" y="345">sql</text>
@@ -119,14 +120,16 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dot=$('#dot'),stageParts=['#qcard','#agent','#wh','#ans','#grader'];
 
 function reset(){
-gsap.killTweensOf('*');
+gsap.killTweensOf('*');$('#trail').replaceChildren();
 gsap.set(stageParts,{opacity:0});gsap.set(slabs,{opacity:0,x:-40});gsap.set(chips.map(c=>c.g),{opacity:0});
 for(const c of chips){gsap.set(c.r,{attr:{stroke:C.bad,fill:C.chip}});gsap.set(c.tx,{attr:{fill:'#ffb3a7'}});gsap.set(c.dt,{opacity:1});gsap.set(c.ck,{opacity:0})}
 gsap.set(['#qa'],{opacity:1});gsap.set(['#qb','#a1','#a2','#a3','#pbad','#pgood',dot],{opacity:0});
 gsap.set('#agentbox',{attr:{'stroke-width':1.5}});gsap.set('#svg',{opacity:1});
 }
 
-const move=(tl,a,b,d=.6)=>tl.set(dot,{x:a[0],y:a[1],opacity:1}).set('#tri',{attr:{transform:`rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI})`}},'<').to(dot,{x:b[0],y:b[1],duration:d,ease:'power1.inOut'}).set(dot,{opacity:0});
+const move=(tl,a,b,d=.6)=>{const ln=el('line',{x1:a[0],y1:a[1],x2:a[0],y2:a[1],stroke:'#5cc8ff','stroke-width':2,opacity:0});$('#trail').append(ln);
+tl.set(dot,{x:a[0],y:a[1],opacity:1}).set(ln,{opacity:1},'<').set('#tri',{attr:{transform:`rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI})`}},'<')
+.to(dot,{x:b[0],y:b[1],duration:d,ease:'power1.inOut'}).to(ln,{attr:{x2:b[0],y2:b[1]},duration:d,ease:'power1.inOut'},'<').set(dot,{opacity:0});return tl};
 const defuse=(tl,t)=>{const cs=chips.filter(c=>c.t===t);tl.to(cs.map(c=>c.r),{attr:{stroke:C.line},duration:.4,stagger:.12},'<').to(cs.map(c=>c.tx),{attr:{fill:C.muted},duration:.4,stagger:.12},'<').to(cs.map(c=>c.dt),{opacity:0,duration:.3,stagger:.12},'<').to(cs.map(c=>c.ck),{opacity:1,duration:.3,stagger:.12},'<')};
 const clearAns=tl=>tl.to(['#a1','#a2','#a3','#pbad','#pgood'],{opacity:0,duration:.3});
 function run(tl,q,ans,ok,tier){
@@ -151,7 +154,10 @@ let cur=0,tl=null;
 function go(i){
 if(tl)tl.kill();
 if(i===0)reset();
-cur=i;tl=gsap.timeline({onComplete:()=>gsap.delayedCall(reduce?4:cur<scenes.length-1?.5:1.5,next)});scenes[i](tl);
+const old=[...$('#trail').children];
+cur=i;tl=gsap.timeline({onComplete:()=>gsap.delayedCall(reduce?4:cur<scenes.length-1?.5:1.5,next)});
+if(old.length)tl.to(old,{opacity:0,duration:.3,onComplete:()=>old.forEach(e=>e.remove())},0);
+scenes[i](tl);
 if(reduce)tl.progress(1);
 }
 function next(){if(cur<scenes.length-1)go(cur+1);else gsap.to('#svg',{opacity:0,duration:.6,onComplete:()=>go(0)})}
