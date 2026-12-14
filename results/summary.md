@@ -66,6 +66,8 @@ The layer is split into four cumulative tiers, one file each in `data/layer/`. A
 | 2 | `t2_metrics.yaml` | 7.1 KB | Business definitions. Period conventions, default filters (valid order, latest spend load), entities, channel groups, synonyms and each metric with its canonical SQL. |
 | 3 | `t3_knowledge.md` | 4.3 KB | Team knowledge. Reporting rules, incidents, promotions, experiments, history and what the warehouse cannot answer. |
 
+<small style="color: gray">*Table 1: The four cumulative tiers of the semantic layer.*</small>
+
 <br>
 
 Tier 2 holds roughly what semantic layer tools hold. Tier 3 holds what such tools usually do not hold at all.
@@ -84,6 +86,8 @@ The questions come in four kinds:
 | Definitions | `q01` to `q22` without `q21` | 21 | 1 or 2 | One number each, such as orders in June 2026, net sales in Q3 2026, blended CAC in 2025 or MER for the first half of 2026. Most hit several traps at once; `q02` (net sales in June 2026) hits six. |
 | Reporting rules | `t01`, `t02` | 2 | 3 | One number each, a ROAS whose official figure leaves out incident days, a rule that only tier 3 holds. |
 | Rubric | `r01` to `r07` | 7 | 3 | The right answer is an explanation or a refusal, such as recognising a tracking outage, a site-wide promotion, a consent change, an unlogged budget cap, an unmeasurable incremental ROAS, a competitor entering the auction or an analytics outage. Each has a list of points a correct answer must say and must not say. |
+
+<small style="color: gray">*Table 2: The four kinds of questions.*</small>
 
 <br>
 
@@ -157,6 +161,8 @@ On the 29 automatically graded questions:
 | 2 | 64 of 87 | 74% | 60% to 86% | +48 | +29 to +66 |
 | 3 | 76 of 87 | 87% | 77% to 95% | +14 | +1 to +26 |
 
+<small style="color: gray">*Table 3: Accuracy by tier on the 29 automatically graded questions, with the gain of each tier over the one below.*</small>
+
 <br>
 
 The gain from tier 0 to 1 is not distinguishable from zero.
@@ -172,6 +178,8 @@ Correct runs by kind of question:
 | Controls | 18 | 17 | 17 | 14 | 16 |
 | Definitions | 63 | 3 | 5 | 50 | 54 |
 | Reporting rules | 6 | 0 | 0 | 0 | 6 |
+
+<small style="color: gray">*Table 4: Correct runs by kind of question and tier.*</small>
 
 <br>
 
@@ -194,6 +202,8 @@ Correct runs by trap, for the traps that separate the tiers most clearly:
 | Fiscal quarter | 15 | 0 | 0 | 8 | 8 |
 | Incident days excluded from the official figure | 6 | 0 | 0 | 0 | 6 |
 
+<small style="color: gray">*Table 5: Correct runs by trap and tier.*</small>
+
 <br>
 
 Three examples show what each tier adds:
@@ -215,6 +225,8 @@ Runs of 87 per tier, on the automatically graded questions:
 | Declined answers | 0 | 0 | 0 | 0 |
 | Runs ending without `submit_answer` | 1 | 0 | 2 | 1 |
 
+<small style="color: gray">*Table 6: Answer behaviour by tier on the automatically graded questions.*</small>
+
 <br>
 
 The agent never submitted null, although its prompt asks it to when the data cannot support an answer. In 3 of the 4 runs that ended without `submit_answer` the answer written as chat was right; both runs behind the controls' dip at tier 2 are of this kind.
@@ -231,6 +243,8 @@ Runs of 21 per tier:
 | 1 | 3 (14%) | 6 | 8 |
 | 2 | 1 (5%) | 4 | 12 |
 | 3 | 13 (62%) | 0 | 1 |
+
+<small style="color: gray">*Table 7: Rubric question results by tier.*</small>
 
 <br>
 
@@ -249,6 +263,8 @@ On the automatically graded questions:
 | Mean tool calls per run | 6.2 | 4.6 | 3.4 | 3.5 |
 | Cost per run | $0.019 | $0.026 | $0.009 | $0.010 |
 | Cost per correct answer | $0.083 | $0.102 | $0.012 | $0.012 |
+
+<small style="color: gray">*Table 8: Tool calls and cost by tier on the automatically graded questions.*</small>
 
 <br>
 
@@ -304,6 +320,8 @@ Correct runs of 3 per tier, with the tier each question needs:
 | r05 | 3 | 0 | 0 | 1 | 2 |
 | r06 | 3 | 0 | 0 | 0 | 3 |
 | r07 | 3 | 2 | 2 | 0 | 0 |
+
+<small style="color: gray">*Table 9: Correct runs per question and tier.*</small>
 
 <br>
 
