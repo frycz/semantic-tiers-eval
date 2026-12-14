@@ -24,6 +24,7 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 <svg id="svg" viewBox="0 0 1000 545" role="img" aria-label="Animated diagram: a question goes to the agent, which reads the semantic layer, queries the warehouse past its traps, and has its answer graded">
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5d6a86"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5cc8ff"/></marker>
 </defs>
 <g id="edges" stroke="#5d6a86" stroke-width="1.5" fill="none">
 <line x1="500" y1="96" x2="500" y2="198" marker-end="url(#ah)"/>
@@ -129,7 +130,7 @@ gsap.set('#agentbox',{attr:{'stroke-width':1.5}});gsap.set('#svg',{opacity:1});
 
 const move=(tl,a,b,d=.6)=>{const ln=el('line',{x1:a[0],y1:a[1],x2:a[0],y2:a[1],stroke:'#5cc8ff','stroke-width':2,opacity:0});$('#trail').append(ln);
 tl.set(dot,{x:a[0],y:a[1],opacity:1}).set(ln,{opacity:1},'<').set('#tri',{attr:{transform:`rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI})`}},'<')
-.to(dot,{x:b[0],y:b[1],duration:d,ease:'power1.inOut'}).to(ln,{attr:{x2:b[0],y2:b[1]},duration:d,ease:'power1.inOut'},'<').set(dot,{opacity:0});return tl};
+.to(dot,{x:b[0],y:b[1],duration:d,ease:'power1.inOut'}).to(ln,{attr:{x2:b[0],y2:b[1]},duration:d,ease:'power1.inOut'},'<').set(ln,{attr:{'marker-end':'url(#ahb)'}}).set(dot,{opacity:0},'<');return tl};
 const defuse=(tl,t)=>{const cs=chips.filter(c=>c.t===t);tl.to(cs.map(c=>c.r),{attr:{stroke:C.line},duration:.4,stagger:.12},'<').to(cs.map(c=>c.tx),{attr:{fill:C.muted},duration:.4,stagger:.12},'<').to(cs.map(c=>c.dt),{opacity:0,duration:.3,stagger:.12},'<').to(cs.map(c=>c.ck),{opacity:1,duration:.3,stagger:.12},'<')};
 const clearAns=tl=>tl.to(['#a1','#a2','#a3','#pbad','#pgood'],{opacity:0,duration:.3});
 function run(tl,q,ans,ok,tier){
