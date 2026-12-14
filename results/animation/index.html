@@ -37,6 +37,14 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 <text x="512" y="345">sql</text>
 </g>
 
+<g id="ph" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5">
+<rect x="310" y="28" width="380" height="68" rx="12"/>
+<rect x="430" y="200" width="140" height="80" rx="14"/>
+<rect x="640" y="212" width="140" height="56" rx="10"/>
+<path d="M870,182L928,240L870,298L812,240z"/>
+<path d="M420,400v90a80,14 0 0 0 160,0v-90"/>
+<ellipse cx="500" cy="400" rx="80" ry="14"/>
+</g>
 <text x="40" y="108" font-size="13" font-weight="600" fill="#8f9bb3">Semantic layer</text>
 <rect x="30" y="116" width="270" height="248" rx="12" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5"/>
 <g id="slabs"></g>
@@ -104,11 +112,11 @@ const traps=[
 const chips=traps.map((t,i)=>{const left=i<4,x=left?246:598,y=402+(i%4)*30,g=el('g',{});
 const r=el('rect',{x,y,width:160,height:24,rx:12,fill:C.chip,stroke:C.bad}),tx=el('text',{x:x+24,y:y+16,'font-size':12,fill:'#ffb3a7'},t.n),
 dt=el('circle',{cx:x+13,cy:y+12,r:4,fill:C.bad}),ck=el('text',{x:x+8,y:y+16,'font-size':12,fill:C.good,opacity:0},'✓');
-g.append(r,tx,dt,ck);$('#traps').append(g);return{g,r,tx,dt,ck,...t}});
+g.append(r,tx,dt,ck);$('#traps').append(g);$('#ph').append(el('rect',{x,y,width:160,height:24,rx:12}));return{g,r,tx,dt,ck,...t}});
 $('#traps').prepend(el('text',{x:246,y:392,'font-size':12,fill:'#8f9bb3'},'Traps'));
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dot=$('#dot'),stageParts=['#qcard','#agent','#wh','#edges','#elabels','#ans','#grader'];
+const dot=$('#dot'),stageParts=['#qcard','#agent','#wh','#ans','#grader'];
 
 function reset(){
 gsap.killTweensOf('*');
@@ -133,7 +141,7 @@ tl.to(ok?'#pgood':'#pbad',{opacity:1,duration:.3});
 }
 
 const scenes=[
-tl=>{tl.to(['#qcard','#agent','#edges','#elabels'],{opacity:1,duration:.6,stagger:.2}).to(['#wh'],{opacity:1,duration:.5}).to(chips.map(c=>c.g),{opacity:1,duration:.3,stagger:.1}).to(['#ans','#grader'],{opacity:1,duration:.5})},
+tl=>{tl.to(['#qcard','#agent'],{opacity:1,duration:.6,stagger:.2},.8).to(['#wh'],{opacity:1,duration:.5}).to(chips.map(c=>c.g),{opacity:1,duration:.3,stagger:.1}).to(['#ans','#grader'],{opacity:1,duration:.5})},
 tl=>{tl.to(slabs[0],{opacity:1,x:0,duration:.6,ease:'power2.out'});run(tl,1,'#a1',false,0)},
 tl=>{clearAns(tl);tl.to(slabs[1],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,1);run(tl,1,'#a1',false,1)},
 tl=>{clearAns(tl);tl.to(slabs[2],{opacity:1,x:0,duration:.6,ease:'power2.out'});defuse(tl,2);run(tl,1,'#a2',true,2)},
