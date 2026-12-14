@@ -21,24 +21,24 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 <body>
 <main class="band">
 <div class="wrap">
-<svg id="svg" viewBox="0 0 1000 510" role="img" aria-label="Animated diagram: a question goes to the agent, which reads the semantic layer, queries the warehouse past its traps, and has its answer graded">
+<svg id="svg" viewBox="0 0 1000 545" role="img" aria-label="Animated diagram: a question goes to the agent, which reads the semantic layer, queries the warehouse past its traps, and has its answer graded">
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5d6a86"/></marker>
 </defs>
 <g id="edges" stroke="#5d6a86" stroke-width="1.5" fill="none">
 <line x1="500" y1="96" x2="500" y2="198" marker-end="url(#ah)"/>
-<line x1="302" y1="224" x2="428" y2="238" stroke-dasharray="4 4" marker-end="url(#ah)"/>
-<line x1="500" y1="282" x2="500" y2="368" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="302" y1="240" x2="428" y2="240" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+<line x1="500" y1="282" x2="500" y2="398" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <line x1="570" y1="240" x2="638" y2="240" marker-end="url(#ah)"/>
 <line x1="780" y1="240" x2="808" y2="240" marker-end="url(#ah)"/>
 </g>
 <g id="elabels" font-size="12" fill="#8f9bb3">
-<text x="360" y="221" text-anchor="middle" transform="rotate(6 360 221)">system prompt</text>
-<text x="512" y="330">sql</text>
+<text x="365" y="232" text-anchor="middle">system prompt</text>
+<text x="512" y="345">sql</text>
 </g>
 
-<text x="40" y="92" font-size="13" font-weight="600" fill="#8f9bb3">Semantic layer</text>
-<rect x="30" y="100" width="270" height="248" rx="12" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="40" y="108" font-size="13" font-weight="600" fill="#8f9bb3">Semantic layer</text>
+<rect x="30" y="116" width="270" height="248" rx="12" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5"/>
 <g id="slabs"></g>
 
 <g id="qcard">
@@ -55,10 +55,10 @@ svg{display:block;width:100%;min-width:680px;height:auto;font-family:Inter,syste
 </g>
 
 <g id="wh">
-<path d="M420,370v90a80,14 0 0 0 160,0v-90" fill="#1b2540" stroke="#2a3550"/>
-<ellipse cx="500" cy="370" rx="80" ry="14" fill="#233054" stroke="#2a3550"/>
-<text x="500" y="414" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf6">Warehouse</text>
-<text x="500" y="434" text-anchor="middle" font-size="12" fill="#8f9bb3">15 tables, raw SQL</text>
+<path d="M420,400v90a80,14 0 0 0 160,0v-90" fill="#1b2540" stroke="#2a3550"/>
+<ellipse cx="500" cy="400" rx="80" ry="14" fill="#233054" stroke="#2a3550"/>
+<text x="500" y="444" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf6">Warehouse</text>
+<text x="500" y="464" text-anchor="middle" font-size="12" fill="#8f9bb3">15 tables, raw SQL</text>
 </g>
 <g id="traps"></g>
 
@@ -92,20 +92,20 @@ const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k
 const C={bad:'#ff7a66',good:'#4fe0a0',line:'#2a3550',muted:'#6f7b93',chip:'#1b2540',hot:'#5a2320'};
 
 const tiers=[
-{n:'Database schema',s:'CREATE TABLE statements',c:'#34425f',y:288},
-{n:'Data dictionary',s:'columns, units, codes, joins',c:'#2d5d93',y:228},
-{n:'Business definitions',s:'filters, metrics, fiscal periods',c:'#2a7fae',y:168},
-{n:'Team knowledge',s:'incidents, rules, history',c:'#2e9a8f',y:108}];
+{n:'Database schema',s:'CREATE TABLE statements',c:'#34425f',y:304},
+{n:'Data dictionary',s:'columns, units, codes, joins',c:'#2d5d93',y:244},
+{n:'Business definitions',s:'filters, metrics, fiscal periods',c:'#2a7fae',y:184},
+{n:'Team knowledge',s:'incidents, rules, history',c:'#2e9a8f',y:124}];
 const slabs=tiers.map((t,i)=>{const g=el('g',{id:'s'+i});g.append(el('rect',{x:40,y:t.y,width:250,height:52,rx:8,fill:t.c}),el('text',{x:56,y:t.y+22,'font-size':14,'font-weight':600,fill:'#e8edf6'},t.n),el('text',{x:56,y:t.y+40,'font-size':12,fill:'#c5d0e4'},t.s),el('text',{x:276,y:t.y+22,'font-size':12,'text-anchor':'end',fill:'#c5d0e4'},'tier '+i));$('#slabs').append(g);return g});
 
 const traps=[
 {n:'Source codes',t:1},{n:'Cost in micros',t:1},{n:'Staff and QA orders',t:2,q:1},{n:'Cancelled and fraud',t:2,q:1},
 {n:'VAT, shipping, refunds',t:2},{n:'Reloaded spend days',t:2},{n:'Fiscal quarters',t:2},{n:'Incident days',t:3,q:2}];
-const chips=traps.map((t,i)=>{const left=i<4,x=left?246:598,y=372+(i%4)*30,g=el('g',{});
+const chips=traps.map((t,i)=>{const left=i<4,x=left?246:598,y=402+(i%4)*30,g=el('g',{});
 const r=el('rect',{x,y,width:160,height:24,rx:12,fill:C.chip,stroke:C.bad}),tx=el('text',{x:x+24,y:y+16,'font-size':12,fill:'#ffb3a7'},t.n),
 dt=el('circle',{cx:x+13,cy:y+12,r:4,fill:C.bad}),ck=el('text',{x:x+8,y:y+16,'font-size':12,fill:C.good,opacity:0},'✓');
 g.append(r,tx,dt,ck);$('#traps').append(g);return{g,r,tx,dt,ck,...t}});
-$('#traps').prepend(el('text',{x:246,y:362,'font-size':12,fill:'#8f9bb3'},'Traps'));
+$('#traps').prepend(el('text',{x:246,y:392,'font-size':12,fill:'#8f9bb3'},'Traps'));
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dot=$('#dot'),stageParts=['#qcard','#agent','#wh','#edges','#elabels','#ans','#grader'];
@@ -123,11 +123,11 @@ const defuse=(tl,t)=>{const cs=chips.filter(c=>c.t===t);tl.to(cs.map(c=>c.r),{at
 const clearAns=tl=>tl.to(['#a1','#a2','#a3','#pbad','#pgood'],{opacity:0,duration:.3});
 function run(tl,q,ans,ok,tier){
 const hot=chips.filter(c=>c.q===q&&c.t>tier);
-move(tl,[302,224],[428,238]);move(tl,[500,96],[500,198],.5);
+move(tl,[302,240],[428,240]);move(tl,[500,96],[500,198],.5);
 tl.to('#agentbox',{attr:{'stroke-width':4},duration:.25,yoyo:true,repeat:1});
-move(tl,[500,282],[500,368],.45);
+move(tl,[500,282],[500,398],.45);
 if(hot.length)tl.to(hot.map(c=>c.r),{attr:{fill:C.hot},duration:.15,yoyo:true,repeat:1});
-move(tl,[500,368],[500,282],.45);
+move(tl,[500,398],[500,282],.45);
 move(tl,[570,240],[638,240],.4);tl.to(ans,{opacity:1,duration:.3});move(tl,[780,240],[808,240],.3);
 tl.to(ok?'#pgood':'#pbad',{opacity:1,duration:.3});
 }
