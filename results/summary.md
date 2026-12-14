@@ -97,14 +97,14 @@ The agent never sees `questions.yaml` or `answer_key.json`; it receives only the
 
 ## 4. The agent
 
-The agent is built with modular-agents (`src/semantic_tiers_eval/composition.py`, spec in `docs/agent-with-semantic.md`). The tier is its only knob.
+The agent is built with [modular-agents](https://github.com/frycz/modular-agents) (`src/semantic_tiers_eval/composition.py`, spec in `docs/agent-with-semantic.md`). The tier is its only knob.
 
-- Model: `claude-haiku-4-5` at the default temperature.
-- System prompt: a fixed instruction text for a data analyst (explore before answering, answer with one value, give ratios as decimals and dates as ISO, submit null when the data cannot support an answer, explain tables, filters and definitions used), followed by the tier files inside a `<documentation>` block, each under a heading with its file name. The prompt is marked for prompt caching.
-- User message: the question text only, with no id, tier, trap or hint about the answer type.
-- Tool `sql`: runs one read-only statement on the warehouse and returns up to 50 rows, tab-separated, with the total row count. The database is opened read-only with external access, extension loading and config changes disabled, so the agent cannot reach any other file.
-- Tool `submit_answer`: takes a `value` (number, string or null to decline) and an `explanation`, and ends the run.
-- Limit: at most 20 tool calls per run.
+- **Model**: `claude-haiku-4-5` at the default temperature.
+- **System prompt**: a fixed instruction text for a data analyst (explore before answering, answer with one value, give ratios as decimals and dates as ISO, submit null when the data cannot support an answer, explain tables, filters and definitions used), followed by the tier files inside a `<documentation>` block, each under a heading with its file name. The prompt is marked for prompt caching.
+- **User message**: the question text only, with no id, tier, trap or hint about the answer type.
+- **Tool `sql`**: runs one read-only statement on the warehouse and returns up to 50 rows, tab-separated, with the total row count. The database is opened read-only with external access, extension loading and config changes disabled, so the agent cannot reach any other file.
+- **Tool `submit_answer`**: takes a `value` (number, string or null to decline) and an `explanation`, and ends the run.
+- **Limit**: at most 20 tool calls per run.
 
 A run ends as `submitted`, `no_submit` (the model ended its turn without submitting), `tool_limit`, `max_tokens`, `refusal` or `error`.
 
@@ -169,6 +169,8 @@ The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](charts/accuracy_cost.png)
 
+<small style="color: gray">*Graph 1: Accuracy and cost per correct answer by tier.*</small>
+
 Correct runs by kind of question:
 
 <br>
@@ -186,6 +188,8 @@ Correct runs by kind of question:
 ### 7.2 Accuracy by trap
 
 ![Correct runs by trap and tier](charts/traps.png)
+
+<small style="color: gray">*Graph 2: Correct runs by trap and tier.*</small>
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
 
