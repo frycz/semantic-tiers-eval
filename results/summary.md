@@ -18,10 +18,10 @@ The warehouse was generated in a separate project from a clean simulated world, 
 
 The schema has 15 tables with terse, warehouse-style names:
 
-- Dimensions: `dim_cust` (accounts), `dim_geo` (regions), `dim_src` (traffic sources), `dim_terr` (sales territories), `cal_fsc` (fiscal calendar).
-- Facts: `ord_hdr` (every checkout attempt), `ord_rfnd` (refunds), `fct_mkt_dly` (daily marketing delivery and cost per source and region), `fct_web_sess` (daily sessions per source and region).
-- Email: `eml_cmp` (campaigns), `eml_sub` (subscriptions).
-- Marketing operations: `map_geo_terr` (region to territory mapping with validity dates), `mkt_chg_log` (logged budget, bid and price changes), `mkt_exp` (experiments such as geo holdouts).
+- Dimensions: **dim_cust** (accounts), **dim_geo** (regions), **dim_src** (traffic sources), **dim_terr** (sales territories), **cal_fsc** (fiscal calendar).
+- Facts: **ord_hdr** (every checkout attempt), **ord_rfnd** (refunds), **fct_mkt_dly** (daily marketing delivery and cost per source and region), **fct_web_sess** (daily sessions per source and region).
+- Email: **eml_cmp** (campaigns), **eml_sub** (subscriptions).
+- Marketing operations: **map_geo_terr** (region to territory mapping with validity dates), **mkt_chg_log** (logged budget, bid and price changes), **mkt_exp** (experiments such as geo holdouts).
 
 Reference answers assume data up to 31 December 2026. Fiscal 2025 runs from 2025-02-03 to 2026-02-01, and fiscal 2026 from 2026-02-02 to 2027-01-31.
 
@@ -31,27 +31,27 @@ The clean world is stored with the traps a real warehouse has, chosen so that th
 
 Traps about what a column holds (documented from tier 1):
 
-- Source codes: traffic sources are numeric codes (`src_cd`), not names.
-- Google cost in micros: `fct_mkt_dly.cost` holds Google Ads cost in micros and every other platform's cost in currency units.
-- Legacy revenue column: `ord_hdr.rev_amt` is deprecated since the 2026 replatforming and includes shipping.
-- First-order flag: `frst_ord_flg` is true on an account's earliest row, which can be a cancelled or fraud-blocked checkout.
-- Unattributed orders: `src_cd = 0` means analytics recorded no source, not a null.
-- Reloaded days kept twice: some days of spend were loaded twice, and both loads are in `fct_mkt_dly`.
+- **Source codes**: traffic sources are numeric codes (`src_cd`), not names.
+- **Google cost in micros**: `fct_mkt_dly.cost` holds Google Ads cost in micros and every other platform's cost in currency units.
+- **Legacy revenue column**: `ord_hdr.rev_amt` is deprecated since the 2026 replatforming and includes shipping.
+- **First-order flag**: `frst_ord_flg` is true on an account's earliest row, which can be a cancelled or fraud-blocked checkout.
+- **Unattributed orders**: `src_cd = 0` means analytics recorded no source, not a null.
+- **Reloaded days kept twice**: some days of spend were loaded twice, and both loads are in `fct_mkt_dly`.
 
 Traps about how the business counts (documented from tier 2):
 
-- Cancelled and fraud-blocked orders sit in `ord_hdr` next to shipped ones.
-- Staff (EMP) and QA accounts place real-looking orders, and QA load tests run against production.
-- Amounts include VAT and shipping, and refunds live in their own table.
-- Business years and quarters are fiscal by default, weeks are fiscal weeks.
-- Territories were reorganised on 2 February 2026, so an order belongs to the territory its region had on the order date.
-- Channel groups (paid search, paid social and so on) and metric definitions: net sales, AOV, last-click ROAS, platform ROAS, MER, blended CAC (without brand search), channel CAC, new, returning and active customers.
+- **Cancelled and fraud orders**: cancelled and fraud-blocked orders sit in `ord_hdr` next to shipped ones.
+- **Staff and QA accounts**: staff (EMP) and QA accounts place real-looking orders, and QA load tests run against production.
+- **VAT, shipping and refunds**: amounts include VAT and shipping, and refunds live in their own table.
+- **Fiscal periods**: business years and quarters are fiscal by default, weeks are fiscal weeks.
+- **Territory reorganisation**: territories were reorganised on 2 February 2026, so an order belongs to the territory its region had on the order date.
+- **Channel groups (paid search, paid social and so on) and metric definitions**: net sales, AOV, last-click ROAS, platform ROAS, MER, blended CAC (without brand search), channel CAC, new, returning and active customers.
 
 Traps about what no table records (documented only in tier 3):
 
-- Incidents: a Meta pixel outage (12 to 15 May 2025), a site analytics tag outage (22 to 24 July 2025), a Google generic search budget cap missing from the change log (3 to 11 November 2025), a competitor entering the Google generic search auction (from 19 January 2026), a cookie consent change (from 4 May 2026) and the spend reload (30 March to 12 April 2026).
-- Reporting rules: incident days are left out of official channel figures, attributed figures are not compared across the consent change, and ROAS is never an incremental return.
-- Promotions, experiments and history: a site-wide spring promotion (9 to 18 March 2026), the Meta prospecting geo holdout, a non-randomised brand search pause, the replatforming and the territory reorganisation.
+- **Incidents**: a Meta pixel outage (12 to 15 May 2025), a site analytics tag outage (22 to 24 July 2025), a Google generic search budget cap missing from the change log (3 to 11 November 2025), a competitor entering the Google generic search auction (from 19 January 2026), a cookie consent change (from 4 May 2026) and the spend reload (30 March to 12 April 2026).
+- **Reporting rules**: incident days are left out of official channel figures, attributed figures are not compared across the consent change, and ROAS is never an incremental return.
+- **Promotions, experiments and history**: a site-wide spring promotion (9 to 18 March 2026), the Meta prospecting geo holdout, a non-randomised brand search pause, the replatforming and the territory reorganisation.
 
 ### 2.3 The semantic layer in four tiers
 
