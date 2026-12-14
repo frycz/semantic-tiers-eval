@@ -1,5 +1,7 @@
 # semantic-tiers-eval
 
+![The experiment, tier by tier](results/charts/tiers-animation.webp)
+
 How much does a semantic layer help an AI agent that answers business questions with raw SQL?
 
 One agent answers questions about a retail data warehouse by writing SQL against it. The only thing that changes between conditions is how much documentation about the warehouse is in its system prompt, in four cumulative tiers:

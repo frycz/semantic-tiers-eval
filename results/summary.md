@@ -4,21 +4,7 @@ This document describes the experiment from start to end: the question it answer
 
 ![The experiment, tier by tier](charts/tiers-animation.webp)
 
-<small style="color: gray">*Graph 1: The experiment, tier by tier. Each tier adds documentation to the agent's prompt, more of the warehouse's traps stop catching the agent, and the answer goes from wrong to correct.*</small>
-
-```mermaid
-%%{init: {"theme": "dark", "flowchart": {"curve": "linear", "rankSpacing": 30}}}%%
-flowchart LR
-    Q["Question<br/>'How many orders in June 2026?'"] --> A["Agent<br/>Haiku 4.5"]
-    subgraph Docs["Semantic layer"]
-        direction TB
-        T3["Team knowledge"] --> T2["Business definitions"] --> T1["Data dictionary"] --> T0["Database schema"]
-    end
-    Docs -.->|system prompt| A
-    A <-->|sql| W[("Warehouse<br/>with traps")]
-    A --> Ans["Answer"] --> G{"Grader<br/>vs answer key"}
-    G --> R["Accuracy and cost<br/>by tier"]
-```
+<small style="color: gray">*Graph 1: Each tier defuses more traps until the answer is correct.*</small>
 
 ## 1. Research question
 
