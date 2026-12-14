@@ -135,12 +135,12 @@ The whole experiment cost $10.04 in API usage.
 
 ### 6.1 Grading rules
 
-- Numbers: correct when the relative error against the answer key is within the question's tolerance: 0.1% by default, 0.2% or 0.5% for ratios and CACs, absolute when the answer is 0. String values are parsed after dropping currency signs and spaces, with rules for thousands separators and decimal commas, and a trailing `%` is divided by 100.
-- Dates: the day must match exactly; a time part is ignored.
-- Null on a number or date question: declined, counted as wrong but not as confidently wrong.
-- A run that did not end in `submitted`: wrong.
-- A run that failed with an error: not graded, since it says nothing about the agent.
-- Rubric: correct when the explanation names the cause and reaches the right conclusion without saying anything on the must-not list; partial when it points the right way but the cause is missing, wrong or one guess among several; wrong otherwise. Partial counts as not correct.
+- **Numbers**: correct when the relative error against the answer key is within the question's tolerance: 0.1% by default, 0.2% or 0.5% for ratios and CACs, absolute when the answer is 0. String values are parsed after dropping currency signs and spaces, with rules for thousands separators and decimal commas, and a trailing `%` is divided by 100.
+- **Dates**: the day must match exactly; a time part is ignored.
+- **Null on a number or date question**: declined, counted as wrong but not as confidently wrong.
+- **A run that did not end in `submitted`**: wrong.
+- **A run that failed with an error**: not graded, since it says nothing about the agent.
+- **Rubric**: correct when the explanation names the cause and reaches the right conclusion without saying anything on the must-not list; partial when it points the right way but the cause is missing, wrong or one guess among several; wrong otherwise. Partial counts as not correct.
 
 The tolerance is strict on purpose, because the traps themselves move answers by a few percent.
 
@@ -212,9 +212,9 @@ Correct runs by trap, for the traps that separate the tiers most clearly:
 
 Three examples show what each tier adds:
 
-- Tier 1 fixes what a column holds. Asked for October 2025 Google generic search spend (`q05`), the agent at tier 0 reports the raw sum of micros, 306,311,820,000 instead of 306,311.82, in two of three runs. From tier 1 on it divides by a million in every run.
-- Tier 2 fixes how the business counts. Asked how many orders came in June 2026 (`q01`), the agent at tiers 0 and 1 answers 146,404 in every run, a count that includes staff, QA, cancelled and fraud orders. At tier 2 it answers 136,993 in every run. The dictionary describes the status and account type columns, but only the definitions say to filter on them.
-- Tier 3 fixes what no table records. Meta prospecting's platform ROAS for May 2025 (`t01`) is 2.41 at tiers 0 to 2 and 2.62 at tier 3, because the official figure leaves out the days of the Meta pixel outage.
+- **Tier 1 fixes what a column holds.** Asked for October 2025 Google generic search spend (`q05`), the agent at tier 0 reports the raw sum of micros, 306,311,820,000 instead of 306,311.82, in two of three runs. From tier 1 on it divides by a million in every run.
+- **Tier 2 fixes how the business counts.** Asked how many orders came in June 2026 (`q01`), the agent at tiers 0 and 1 answers 146,404 in every run, a count that includes staff, QA, cancelled and fraud orders. At tier 2 it answers 136,993 in every run. The dictionary describes the status and account type columns, but only the definitions say to filter on them.
+- **Tier 3 fixes what no table records.** Meta prospecting's platform ROAS for May 2025 (`t01`) is 2.41 at tiers 0 to 2 and 2.62 at tier 3, because the official figure leaves out the days of the Meta pixel outage.
 
 ### 7.3 Answer behaviour
 
