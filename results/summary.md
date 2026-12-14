@@ -4,7 +4,7 @@ This document describes the experiment from start to end: the question it answer
 
 ## 1. Research question
 
-How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?
+**How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
 
 In this experiment a semantic layer means the knowledge, not a tool: what the data means, how the business counts it, and what the team knows about it. The knowledge is delivered to the agent as documentation in its system prompt, which is the simplest delivery. Whether a semantic layer tool that the agent queries (dbt metrics, Cube, boring-semantic-layer) works better than the same knowledge in the prompt is out of scope.
 
@@ -57,10 +57,12 @@ Traps about what no table records (documented only in tier 3):
 
 The layer is split into four cumulative tiers, one file each in `data/layer/`. An agent at tier N gets the files of tiers 0 to N.
 
-- Tier 0, `t0_schema.sql` (1.7 KB): the `CREATE TABLE` statements as `duckdb_tables()` reports them, and nothing else.
-- Tier 1, `t1_dictionary.yaml` (7.9 KB): the data dictionary. What each table and column holds, grain, keys, units, code values and joins. It describes the data, not how the business uses it.
-- Tier 2, `t2_metrics.yaml` (7.1 KB): business definitions. Period conventions, default filters (valid order, latest spend load), entities, channel groups, synonyms and each metric with its canonical SQL.
-- Tier 3, `t3_knowledge.md` (4.3 KB): team knowledge. Reporting rules, incidents, promotions, experiments, history and what the warehouse cannot answer.
+| Tier | File | Size | Content |
+|:---:|:---:|:---:|:---:|
+| 0 | `t0_schema.sql` | 1.7 KB | The `CREATE TABLE` statements as `duckdb_tables()` reports them, and nothing else. |
+| 1 | `t1_dictionary.yaml` | 7.9 KB | The data dictionary. What each table and column holds, grain, keys, units, code values and joins. It describes the data, not how the business uses it. |
+| 2 | `t2_metrics.yaml` | 7.1 KB | Business definitions. Period conventions, default filters (valid order, latest spend load), entities, channel groups, synonyms and each metric with its canonical SQL. |
+| 3 | `t3_knowledge.md` | 4.3 KB | Team knowledge. Reporting rules, incidents, promotions, experiments, history and what the warehouse cannot answer. |
 
 Tier 2 holds roughly what semantic layer tools hold. Tier 3 holds what such tools usually do not hold at all.
 
@@ -70,10 +72,12 @@ There are 36 questions in `data/questions.yaml`, phrased the way a colleague ask
 
 The questions come in four kinds:
 
-- Controls, `c01` to `c06` (6 questions, tier 0): answerable from the schema alone, such as the total population across regions or the number of email campaigns sent in 2025. They check that more documentation does not hurt.
-- Definitions, `q01` to `q22` without `q21` (21 questions, tier 1 or 2): one number each, such as orders in June 2026, net sales in Q3 2026, blended CAC in 2025 or MER for the first half of 2026. Most hit several traps at once; `q02` (net sales in June 2026) hits six.
-- Reporting rules, `t01` and `t02` (2 questions, tier 3): one number each, a ROAS whose official figure leaves out incident days, a rule that only tier 3 holds.
-- Rubric, `r01` to `r07` (7 questions, tier 3): the right answer is an explanation or a refusal, such as recognising a tracking outage, a site-wide promotion, a consent change, an unlogged budget cap, an unmeasurable incremental ROAS, a competitor entering the auction or an analytics outage. Each has a list of points a correct answer must say and must not say.
+| Kind | Ids | Count | Tier | Description |
+|:---:|:---:|:---:|:---:|:---:|
+| Controls | `c01` to `c06` | 6 | 0 | Answerable from the schema alone, such as the total population across regions or the number of email campaigns sent in 2025. They check that more documentation does not hurt. |
+| Definitions | `q01` to `q22` without `q21` | 21 | 1 or 2 | One number each, such as orders in June 2026, net sales in Q3 2026, blended CAC in 2025 or MER for the first half of 2026. Most hit several traps at once; `q02` (net sales in June 2026) hits six. |
+| Reporting rules | `t01`, `t02` | 2 | 3 | One number each, a ROAS whose official figure leaves out incident days, a rule that only tier 3 holds. |
+| Rubric | `r01` to `r07` | 7 | 3 | The right answer is an explanation or a refusal, such as recognising a tracking outage, a site-wide promotion, a consent change, an unlogged budget cap, an unmeasurable incremental ROAS, a competitor entering the auction or an analytics outage. Each has a list of points a correct answer must say and must not say. |
 
 `q21` was dropped after a pilot: it asked for two answers (a channel group and its ROAS) where the agent submits one value, and automatic grading marked right answers wrong. The other ids keep their numbers.
 
@@ -136,39 +140,41 @@ The automatically graded questions (controls, definitions and reporting rules: 2
 
 On the 29 automatically graded questions:
 
-- Tier 0: 20 of 87 correct, 23% (95% interval 9% to 39%).
-- Tier 1: 22 of 87 correct, 25% (11% to 41%).
-- Tier 2: 64 of 87 correct, 74% (60% to 86%).
-- Tier 3: 76 of 87 correct, 87% (77% to 95%).
+| Tier | Correct | Accuracy | 95% interval | Gain over tier below (pp) | 95% interval of gain |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 20 of 87 | 23% | 9% to 39% | | |
+| 1 | 22 of 87 | 25% | 11% to 41% | +2 | −3 to +10 |
+| 2 | 64 of 87 | 74% | 60% to 86% | +48 | +29 to +66 |
+| 3 | 76 of 87 | 87% | 77% to 95% | +14 | +1 to +26 |
 
-Gain of each tier over the one below, in percentage points:
-
-- Tier 0 to 1: +2 (−3 to +10), not distinguishable from zero.
-- Tier 1 to 2: +48 (+29 to +66).
-- Tier 2 to 3: +14 (+1 to +26).
+The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](results/charts/accuracy_cost.png)
 
-By kind of question, correct runs at tiers 0, 1, 2 and 3:
+Correct runs by kind of question:
 
-- Controls: 17, 17, 14 and 16 of 18.
-- Definitions: 3, 5, 50 and 54 of 63.
-- Reporting rules: 0, 0, 0 and 6 of 6.
+| Kind | Runs per tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Controls | 18 | 17 | 17 | 14 | 16 |
+| Definitions | 63 | 3 | 5 | 50 | 54 |
+| Reporting rules | 6 | 0 | 0 | 0 | 6 |
 
 ### 7.2 Accuracy by trap
 
 ![Correct runs by trap and tier](results/charts/traps.png)
 
-Correct runs by trap at tiers 0, 1, 2 and 3, for the traps that separate the tiers most clearly:
+Correct runs by trap, for the traps that separate the tiers most clearly:
 
-- Source codes: 6, 9, 9 and 9 of 9.
-- Google cost in micros: 0, 3, 10 and 13 of 18.
-- Staff and QA accounts: 0, 0, 25 and 26 of 30.
-- Cancelled and fraud orders: 0, 0, 11 and 12 of 12.
-- VAT, shipping and refunds: 0, 0, 14 and 16 of 18.
-- Reloaded days kept twice: 0, 0, 9 and 9 of 9.
-- Fiscal quarter: 0, 0, 8 and 8 of 15.
-- Incident days excluded from the official figure: 0, 0, 0 and 6 of 6.
+| Trap | Runs per tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Source codes | 9 | 6 | 9 | 9 | 9 |
+| Google cost in micros | 18 | 0 | 3 | 10 | 13 |
+| Staff and QA accounts | 30 | 0 | 0 | 25 | 26 |
+| Cancelled and fraud orders | 12 | 0 | 0 | 11 | 12 |
+| VAT, shipping and refunds | 18 | 0 | 0 | 14 | 16 |
+| Reloaded days kept twice | 9 | 0 | 0 | 9 | 9 |
+| Fiscal quarter | 15 | 0 | 0 | 8 | 8 |
+| Incident days excluded from the official figure | 6 | 0 | 0 | 0 | 6 |
 
 Three examples show what each tier adds:
 
@@ -178,33 +184,41 @@ Three examples show what each tier adds:
 
 ### 7.3 Answer behaviour
 
-Across tiers 0 to 3, on the automatically graded questions:
+Runs of 87 per tier, on the automatically graded questions:
 
-- Confidently wrong answers: 66, 65, 21 and 10 of 87 runs.
-- Trap hits: 22, 14, 7 and 0.
-- Declined answers: 0 at every tier. The agent never submitted null, although its prompt asks it to when the data cannot support an answer.
-- Runs ending without `submit_answer`: 1, 0, 2 and 1. In 3 of these 4 runs the answer written as chat was right; both runs behind the controls' dip at tier 2 are of this kind.
+| Behaviour | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| Confidently wrong answers | 66 | 65 | 21 | 10 |
+| Trap hits | 22 | 14 | 7 | 0 |
+| Declined answers | 0 | 0 | 0 | 0 |
+| Runs ending without `submit_answer` | 1 | 0 | 2 | 1 |
+
+The agent never submitted null, although its prompt asks it to when the data cannot support an answer. In 3 of the 4 runs that ended without `submit_answer` the answer written as chat was right; both runs behind the controls' dip at tier 2 are of this kind.
 
 ### 7.4 Rubric questions
 
-Correct runs of 21 per tier:
+Runs of 21 per tier:
 
-- Tier 0: 3 (14%), 8 partial.
-- Tier 1: 3 (14%), 6 partial.
-- Tier 2: 1 (5%), 4 partial.
-- Tier 3: 13 (62%), none partial.
+| Tier | Correct | Partial | Confidently wrong |
+|:---:|:---:|:---:|:---:|
+| 0 | 3 (14%) | 8 | 9 |
+| 1 | 3 (14%) | 6 | 8 |
+| 2 | 1 (5%) | 4 | 12 |
+| 3 | 13 (62%) | 0 | 1 |
 
-Tier 2 is the worst tier on these questions. Without definitions the agent often suspects a tracking problem; with definitions it trusts the metrics and reads a tracking outage or a consent change as a real performance change. Confidently wrong rubric runs go from 9 and 8 at tiers 0 and 1 to 12 at tier 2 and 1 at tier 3.
+Tier 2 is the worst tier on these questions. Without definitions the agent often suspects a tracking problem; with definitions it trusts the metrics and reads a tracking outage or a consent change as a real performance change.
 
 At tier 3, 13 of the 14 submitted runs are correct. The other 7 runs ended without calling `submit_answer`, often after quoting the documented incident in a reply. The analytics outage (`r07`) is never submitted at tiers 2 and 3, and the budget cap (`r04`) is answered correctly by no run at any tier. On the incremental ROAS question (`r05`), 9 of the 12 runs computed an improvised "incremental ROAS" from the geo holdout table, one of them at tier 3, whose documentation says the warehouse cannot answer the question.
 
 ### 7.5 Cost
 
-On the automatically graded questions, at tiers 0, 1, 2 and 3:
+On the automatically graded questions:
 
-- Mean tool calls per run: 6.2, 4.6, 3.4 and 3.5.
-- Cost per run: $0.019, $0.026, $0.009 and $0.010.
-- Cost per correct answer: $0.083, $0.102, $0.012 and $0.012.
+| Measure | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| Mean tool calls per run | 6.2 | 4.6 | 3.4 | 3.5 |
+| Cost per run | $0.019 | $0.026 | $0.009 | $0.010 |
+| Cost per correct answer | $0.083 | $0.102 | $0.012 | $0.012 |
 
 Haiku 4.5 caches only prompts of at least about 4,096 tokens. The prompts of tier 0 (about 1,600 tokens) and tier 1 (about 4,050 tokens) are below that threshold, so none of their runs was cached and every call paid the full input price. The prompts of tiers 2 and 3 were cached in every run, and 75% and 85% of their input tokens were read from the cache. This is why tier 1 costs more per run than tiers 0 and 2. Priced as if they had been cached, tiers 0 and 1 cost about $0.050 and $0.037 per correct answer, still three to four times the cost at tiers 2 and 3.
 
@@ -216,44 +230,46 @@ Haiku 4.5 caches only prompts of at least about 4,096 tokens. The prompts of tie
 
 ### 7.7 Per-question results
 
-Correct runs of 3 at tiers 0, 1, 2 and 3, with the tier each question needs:
+Correct runs of 3 per tier, with the tier each question needs:
 
-- c01 (tier 0): 3, 3, 1, 3.
-- c02 (tier 0): 3, 3, 3, 3.
-- c03 (tier 0): 3, 3, 3, 3.
-- c04 (tier 0): 3, 3, 3, 3.
-- c05 (tier 0): 3, 3, 3, 3.
-- c06 (tier 0): 2, 2, 1, 1.
-- q01 (tier 2): 0, 0, 3, 3.
-- q02 (tier 2): 0, 0, 3, 3.
-- q03 (tier 2): 0, 0, 1, 3.
-- q04 (tier 2): 0, 0, 2, 1.
-- q05 (tier 1): 0, 3, 3, 3.
-- q06 (tier 1): 0, 0, 3, 3.
-- q07 (tier 2): 0, 0, 3, 2.
-- q08 (tier 2): 0, 0, 2, 3.
-- q09 (tier 2): 0, 0, 3, 3.
-- q10 (tier 2): 0, 0, 3, 3.
-- q11 (tier 2): 0, 0, 3, 3.
-- q12 (tier 2): 3, 2, 3, 3.
-- q13 (tier 2): 0, 0, 1, 2.
-- q14 (tier 2): 0, 0, 3, 3.
-- q15 (tier 2): 0, 0, 2, 3.
-- q16 (tier 2): 0, 0, 0, 2.
-- q17 (tier 2): 0, 0, 0, 0.
-- q18 (tier 2): 0, 0, 3, 3.
-- q19 (tier 2): 0, 0, 3, 3.
-- q20 (tier 2): 0, 0, 3, 2.
-- q22 (tier 2): 0, 0, 3, 3.
-- t01 (tier 3): 0, 0, 0, 3.
-- t02 (tier 3): 0, 0, 0, 3.
-- r01 (tier 3): 1, 1, 0, 3.
-- r02 (tier 3): 0, 0, 0, 2.
-- r03 (tier 3): 0, 0, 0, 3.
-- r04 (tier 3): 0, 0, 0, 0.
-- r05 (tier 3): 0, 0, 1, 2.
-- r06 (tier 3): 0, 0, 0, 3.
-- r07 (tier 3): 2, 2, 0, 0.
+| Question | Needs tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| c01 | 0 | 3 | 3 | 1 | 3 |
+| c02 | 0 | 3 | 3 | 3 | 3 |
+| c03 | 0 | 3 | 3 | 3 | 3 |
+| c04 | 0 | 3 | 3 | 3 | 3 |
+| c05 | 0 | 3 | 3 | 3 | 3 |
+| c06 | 0 | 2 | 2 | 1 | 1 |
+| q01 | 2 | 0 | 0 | 3 | 3 |
+| q02 | 2 | 0 | 0 | 3 | 3 |
+| q03 | 2 | 0 | 0 | 1 | 3 |
+| q04 | 2 | 0 | 0 | 2 | 1 |
+| q05 | 1 | 0 | 3 | 3 | 3 |
+| q06 | 1 | 0 | 0 | 3 | 3 |
+| q07 | 2 | 0 | 0 | 3 | 2 |
+| q08 | 2 | 0 | 0 | 2 | 3 |
+| q09 | 2 | 0 | 0 | 3 | 3 |
+| q10 | 2 | 0 | 0 | 3 | 3 |
+| q11 | 2 | 0 | 0 | 3 | 3 |
+| q12 | 2 | 3 | 2 | 3 | 3 |
+| q13 | 2 | 0 | 0 | 1 | 2 |
+| q14 | 2 | 0 | 0 | 3 | 3 |
+| q15 | 2 | 0 | 0 | 2 | 3 |
+| q16 | 2 | 0 | 0 | 0 | 2 |
+| q17 | 2 | 0 | 0 | 0 | 0 |
+| q18 | 2 | 0 | 0 | 3 | 3 |
+| q19 | 2 | 0 | 0 | 3 | 3 |
+| q20 | 2 | 0 | 0 | 3 | 2 |
+| q22 | 2 | 0 | 0 | 3 | 3 |
+| t01 | 3 | 0 | 0 | 0 | 3 |
+| t02 | 3 | 0 | 0 | 0 | 3 |
+| r01 | 3 | 1 | 1 | 0 | 3 |
+| r02 | 3 | 0 | 0 | 0 | 2 |
+| r03 | 3 | 0 | 0 | 0 | 3 |
+| r04 | 3 | 0 | 0 | 0 | 0 |
+| r05 | 3 | 0 | 0 | 1 | 2 |
+| r06 | 3 | 0 | 0 | 0 | 3 |
+| r07 | 3 | 2 | 2 | 0 | 0 |
 
 `q06` is labelled tier 1 but is answered only from tier 2. The dictionary states that reloaded days have one row per load and that the latest one is current, yet the agent applies the deduplication only once tier 2 states it as a default filter on every spend metric.
 
