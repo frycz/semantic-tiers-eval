@@ -2,6 +2,20 @@
 
 This document describes the experiment from start to end: the question it answers, the data, the traps, the questions, the agent, the evaluation strategy, how the evaluation was run and graded, the results and the conclusions. The detailed write-up of the results is in `results/report.md`, the agent spec in `docs/agent-with-semantic.md` and the data description in `data/README.md`. All numbers below come from `results/results.json`, produced by `uv run ste export`.
 
+```mermaid
+%%{init: {"theme": "dark", "flowchart": {"curve": "linear", "rankSpacing": 30}}}%%
+flowchart LR
+    Q["Question<br/>'How many orders in June 2026?'"] --> A["Agent<br/>Haiku 4.5"]
+    subgraph Docs["Semantic layer"]
+        direction TB
+        T3["Team knowledge"] --> T2["Business definitions"] --> T1["Data dictionary"] --> T0["Database schema"]
+    end
+    Docs -.->|system prompt| A
+    A <-->|sql| W[("Warehouse<br/>with traps")]
+    A --> Ans["Answer"] --> G{"Grader<br/>vs answer key"}
+    G --> R["Accuracy and cost<br/>by tier"]
+```
+
 ## 1. Research question
 
 **How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
