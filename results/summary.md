@@ -2,6 +2,10 @@
 
 This document describes the experiment from start to end: the question it answers, the data, the traps, the questions, the agent, the evaluation strategy, how the evaluation was run and graded, the results and the conclusions. The detailed write-up of the results is in `results/report.md`, the agent spec in `docs/agent-with-semantic.md` and the data description in `data/README.md`. All numbers below come from `results/results.json`, produced by `uv run ste export`.
 
+![The experiment, tier by tier](charts/tiers-animation.webp)
+
+<small style="color: gray">*Graph 1: The experiment, tier by tier. Each tier adds documentation to the agent's prompt, more of the warehouse's traps stop catching the agent, and the answer goes from wrong to correct.*</small>
+
 ```mermaid
 %%{init: {"theme": "dark", "flowchart": {"curve": "linear", "rankSpacing": 30}}}%%
 flowchart LR
@@ -30,7 +34,7 @@ flowchart TB
     T3 --> T2 --> T1 --> T0
 ```
 
-<small style="color: gray">*Graph 1: The four cumulative tiers of the semantic layer. An agent at tier N gets the files of tiers 0 to N.*</small>
+<small style="color: gray">*Graph 2: The four cumulative tiers of the semantic layer. An agent at tier N gets the files of tiers 0 to N.*</small>
 
 In this experiment a semantic layer means the knowledge, not a tool: what the data means, how the business counts it, and what the team knows about it. The knowledge is delivered to the agent as documentation in its system prompt, which is the simplest delivery. Whether a semantic layer tool that the agent queries (dbt metrics, Cube, boring-semantic-layer) works better than the same knowledge in the prompt is out of scope.
 
@@ -195,7 +199,7 @@ The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](charts/accuracy_cost.png)
 
-<small style="color: gray">*Graph 2: Accuracy and cost per correct answer by tier.*</small>
+<small style="color: gray">*Graph 3: Accuracy and cost per correct answer by tier.*</small>
 
 Correct runs by kind of question:
 
@@ -215,7 +219,7 @@ Correct runs by kind of question:
 
 ![Correct runs by trap and tier](charts/traps.png)
 
-<small style="color: gray">*Graph 3: Correct runs by trap and tier.*</small>
+<small style="color: gray">*Graph 4: Correct runs by trap and tier.*</small>
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
 
