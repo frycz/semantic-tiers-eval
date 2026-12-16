@@ -879,15 +879,125 @@ A run ends as `submitted`, `no_submit` (the model ended its turn without submitt
 The design is a controlled comparison: the tools, the loop, the limits, the prompt wording and the model are identical at every tier, so a difference between tiers can only come from the documentation.
 
 - Every question runs at every tier, 3 times: 36 questions x 4 tiers x 3 repeats = 432 runs.
+
+  ```sh
+  uv run ste batch --tiers 0-3 --repeats 3
+  ```
+
+  The 12 runs of `q01` ("How many orders did we get in June 2026?") submitted these values:
+
+  ```text
+  tier 0:  146404  146404  146404   wrong
+  tier 1:  146404  146404  146404   wrong
+  tier 2:  136993  136993  136993   correct
+  tier 3:  136993  136993  136993   correct
+  ```
+
 - Each question is labelled with the tier that should unlock it, so accuracy by tier can be read against what each tier is expected to add.
+
+  In `data/questions.yaml`, `q01` is labelled tier 2, which is where its runs above turn correct:
+
+  ```yaml
+  - id: q01
+    question: How many orders did we get in June 2026?
+    answer_type: number
+    unit: orders
+    tier: 2
+    traps: [cancelled and fraud orders, staff and QA accounts]
+  ```
+
 - Controls guard against the documentation hurting answers the schema alone supports.
+
+  The reference query of `c01` ("What is the total population across all of our regions?") needs no documentation, so a wrong answer at a higher tier cannot come from missing knowledge:
+
+  ```sql
+  SELECT sum(pop_cnt) FROM dim_geo
+  ```
+
 - The trap labels on each question allow accuracy to be broken down by trap, which shows which kind of knowledge each tier carries.
+
+  Three traps, each carried by a different tier (correct runs out of all runs of the questions that hit the trap):
+
+  ```text
+                                            tier 0  tier 1  tier 2  tier 3
+  source codes                                 6/9     9/9     9/9     9/9   dictionary
+  cancelled and fraud orders                  0/12    0/12   11/12   12/12   business definitions
+  incident days left out of official figures   0/6     0/6     0/6     6/6   team knowledge
+  ```
+
 - A wrong answer that equals the question's trap value is recorded as a trap hit, which shows which trap the agent fell into.
+
+  The trap value comes from a plausible wrong query. For `q01` it counts every checkout attempt, while the reference query keeps only valid orders of real customers:
+
+  ```sql
+  -- trap_sql: 146404
+  SELECT count(*) FROM ord_hdr
+  WHERE ord_ts >= TIMESTAMP '2026-06-01' AND ord_ts < TIMESTAMP '2026-07-01'
+
+  -- gold_sql: 136993
+  SELECT count(*) FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+  WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' AND o.ord_ts >= TIMESTAMP '2026-06-01' AND o.ord_ts < TIMESTAMP '2026-07-01'
+  ```
+
+  All 6 runs of `q01` at tiers 0 and 1 submitted 146404, so they are graded wrong and recorded as trap hits.
+
 - Confidently wrong answers (a wrong non-null value) are counted apart from declined answers (null), since an agent that declines is safer than one that is confidently wrong.
+
+  Two ways to miss `q01`. The first is the value submitted at tiers 0 and 1, the second is an illustration, since no run declined a number or date question:
+
+  ```text
+  submit_answer(value=146404, explanation="...")                              -> wrong (confidently)
+  submit_answer(value=null, explanation="Order statuses are not documented")  -> declined
+  ```
+
 - Cost is measured per run and per correct answer from the token counts of every model response.
+
+  One run of `q01` at tier 3 (`c5590fc3`), at the Haiku 4.5 prices per million tokens:
+
+  ```text
+  input        870 tokens x $1.00 = $0.00087
+  output       382 tokens x $5.00 = $0.00191
+  cache read 13826 tokens x $0.10 = $0.00138
+  run cost                          $0.00416
+  ```
+
+  Cost per correct answer divides the cost of all runs by the number of correct ones, so wrong runs make it higher. At tier 0 that is $1.65 / 20 = $0.083, and at tier 3 $0.88 / 76 = $0.012.
+
 - Uncertainty is estimated with 95% bootstrap intervals (2,000 samples, seed 7) that resample questions with all their runs, because the repeats of one question are not independent. The gain of each tier over the one below gets its own interval.
 
+  The resampling, condensed from `src/semantic_tiers_eval/export.py`:
+
+  ```python
+  rng = random.Random(7)
+  values = []
+  for _ in range(2000):
+      picked = rng.choices(question_ids, k=len(question_ids))         # questions, with replacement
+      sample = [run for q in picked for run in runs_by_question[q]]   # all runs of each picked question
+      values.append(accuracy(sample))
+  values.sort()
+  interval = values[50], values[1949]                                 # the middle 95%
+  ```
+
+  At tier 3 this gives an accuracy of 87% with an interval of 77% to 95%.
+
 Reproducibility is enforced by the harness: `batch` refuses to run with uncommitted changes, and every run logs the commit, the sha256 of the answer key and of the warehouse, the model and temperature, every model response with its tokens and cost, and every tool call with its input and result. Only runs whose answer key hash matches the current key are graded.
+
+The start of a logged run in `logs/experiments.jsonl`, with the hashes shortened and some fields left out:
+
+```json
+{
+  "run_id": "c5590fc39f4044c283e2f3c33bb8bd9e",
+  "question_id": "q01",
+  "tier": 3,
+  "model": "claude-haiku-4-5",
+  "git": {"commit": "6495da4d…", "dirty": false},
+  "answer_key_sha256": "f8d09a8c…",
+  "warehouse_sha256": "18410f12…",
+  "end": "submitted",
+  "tool_calls": 2,
+  "answer": {"value": 136993, "explanation": "Counted valid orders from ord_hdr where…"}
+}
+```
 
 ## 6. How the evaluation was run
 
