@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--bg:#0d1320;--panel:#151d2e;--line:#2a3550}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
-.band{max-width:700px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,16px)}
+.band{max-width:1000px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,16px)}
 .wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
 </style>
@@ -19,7 +19,7 @@ svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
 <body>
 <main class="band">
 <div class="wrap">
-<svg id="svg" viewBox="10 80 310 304" role="img" aria-label="Animated diagram: the semantic layer builds up from four tiers, database schema, data dictionary, business definitions and team knowledge">
+<svg id="svg" viewBox="-280 80 890 304" role="img" aria-label="Animated diagram: the semantic layer builds up from four tiers, database schema, data dictionary, business definitions and team knowledge">
 <text x="40" y="108" font-size="13" font-weight="600" fill="#8f9bb3">Semantic layer</text>
 <rect x="30" y="116" width="270" height="248" rx="12" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5"/>
 <g id="slabs"></g>
@@ -43,8 +43,9 @@ const slabs=tiers.map((t,i)=>{const g=el('g',{id:'s'+i});g.append(el('rect',{x:4
 // With reduced motion, the finished stack stays on screen without animation.
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const HOLD=.35; // seconds between tiers
+gsap.set(slabs,{opacity:0,x:-40});
 const tl=gsap.timeline({repeat:-1});
-tl.set(slabs,{opacity:0,x:-40}).set('#svg',{opacity:1});
+tl.set('#svg',{opacity:1});
 slabs.forEach((s,i)=>tl.to(s,{opacity:1,x:0,duration:.4,ease:'power2.out'},i?`+=${HOLD}`:'+=.1'));
 tl.to('#svg',{opacity:0,duration:.3},'+=2');
 }

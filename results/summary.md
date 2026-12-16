@@ -10,7 +10,7 @@ This document describes the experiment from start to end: the question it answer
 
 **How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
 
-<img src="charts/semantic-layers.webp" alt="The four tiers of the semantic layer" width="319">
+![The four tiers of the semantic layer](charts/semantic-layers.webp)
 
 <small style="color: gray">*Graph 2: The four cumulative tiers of the semantic layer. An agent at tier N gets the files of tiers 0 to N.*</small>
 
