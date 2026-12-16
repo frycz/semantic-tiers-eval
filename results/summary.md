@@ -24,12 +24,252 @@ The warehouse is a synthetic DuckDB database of about 100 MB (`data/warehouse.du
 
 The warehouse was generated in a separate project from a clean simulated world, and this repo holds a frozen snapshot of one build. The generator is not part of the repo. Under the documented definitions the warehouse reconciles with the clean world to the cent: valid orders, first orders, spend and sessions.
 
-The schema has 15 tables with terse, warehouse-style names:
+The schema has 14 tables with terse, warehouse-style names:
 
 - Dimensions: **dim_cust** (accounts), **dim_geo** (regions), **dim_src** (traffic sources), **dim_terr** (sales territories), **cal_fsc** (fiscal calendar).
 - Facts: **ord_hdr** (every checkout attempt), **ord_rfnd** (refunds), **fct_mkt_dly** (daily marketing delivery and cost per source and region), **fct_web_sess** (daily sessions per source and region).
 - Email: **eml_cmp** (campaigns), **eml_sub** (subscriptions).
 - Marketing operations: **map_geo_terr** (region to territory mapping with validity dates), **mkt_chg_log** (logged budget, bid and price changes), **mkt_exp** (experiments such as geo holdouts).
+
+The first 10 rows of each table, in stored order. Click a table to open it. Long values are cut with "…".
+
+<details>
+<summary><b>dim_cust</b> (accounts): 5 columns, 1,484,491 rows</summary>
+
+| cust_id | cust_typ | reg_ts | home_geo_id | acq_src_cd |
+| --- | --- | --- | --- | --- |
+| c00368641 | B2C | 2025-07-20 01:02:45 | 8 | 4 |
+| c00368642 | B2C | 2025-07-22 13:13:17 | 3 | 2 |
+| c00368643 | B2C | 2025-07-17 08:02:49 | 29 | 4 |
+| c00368644 | B2C | 2025-07-26 06:40:16 | 8 | NULL |
+| c00368645 | B2C | 2025-07-21 06:00:33 | 11 | 7 |
+| c00368646 | B2C | 2025-07-09 15:39:20 | 9 | 9 |
+| c00368647 | B2C | 2025-07-26 19:45:32 | 4 | 8 |
+| c00368648 | B2C | 2025-07-25 11:09:10 | 28 | 8 |
+| c00368649 | B2C | 2025-07-14 21:04:05 | 14 | 8 |
+| c00368650 | B2C | 2025-08-07 18:07:55 | 36 | 9 |
+
+</details>
+
+<details>
+<summary><b>dim_geo</b> (regions): 4 columns, 40 rows</summary>
+
+| geo_id | geo_cd | pop_cnt | terr_cd |
+| --- | --- | --- | --- |
+| 1 | R01 | 4345345 | N |
+| 2 | R02 | 3531566 | E |
+| 3 | R03 | 3531004 | W |
+| 4 | R04 | 3365410 | S |
+| 5 | R05 | 3143065 | S |
+| 6 | R06 | 2121700 | N |
+| 7 | R07 | 1921141 | E |
+| 8 | R08 | 1846680 | W |
+| 9 | R09 | 1806895 | N |
+| 10 | R10 | 1793384 | S |
+
+</details>
+
+<details>
+<summary><b>dim_src</b> (traffic sources): 4 columns, 11 rows</summary>
+
+| src_cd | src_nm | src_typ | is_actv |
+| --- | --- | --- | --- |
+| 0 | unattributed | none | True |
+| 1 | ggl_brand | paid | True |
+| 2 | ggl_nonbrand | paid | True |
+| 3 | fb_acq | paid | True |
+| 4 | fb_rtg | paid | True |
+| 5 | tt_paid | paid | True |
+| 6 | yt_paid | paid | True |
+| 7 | seo | earned | True |
+| 8 | direct | earned | True |
+| 9 | crm_email | owned | True |
+
+</details>
+
+<details>
+<summary><b>dim_terr</b> (sales territories): 2 columns, 4 rows</summary>
+
+| terr_cd | terr_nm |
+| --- | --- |
+| N | North |
+| S | South |
+| E | East |
+| W | West |
+
+</details>
+
+<details>
+<summary><b>cal_fsc</b> (fiscal calendar): 7 columns, 1,099 rows</summary>
+
+| cal_dt | fsc_yr | fsc_qtr | fsc_prd | fsc_wk | wk_start_dt | dow |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2024-01-29 | 2024 | 1 | 1 | 1 | 2024-01-29 | 1 |
+| 2024-01-30 | 2024 | 1 | 1 | 1 | 2024-01-29 | 2 |
+| 2024-01-31 | 2024 | 1 | 1 | 1 | 2024-01-29 | 3 |
+| 2024-02-01 | 2024 | 1 | 1 | 1 | 2024-01-29 | 4 |
+| 2024-02-02 | 2024 | 1 | 1 | 1 | 2024-01-29 | 5 |
+| 2024-02-03 | 2024 | 1 | 1 | 1 | 2024-01-29 | 6 |
+| 2024-02-04 | 2024 | 1 | 1 | 1 | 2024-01-29 | 7 |
+| 2024-02-05 | 2024 | 1 | 1 | 2 | 2024-02-05 | 1 |
+| 2024-02-06 | 2024 | 1 | 1 | 2 | 2024-02-05 | 2 |
+| 2024-02-07 | 2024 | 1 | 1 | 2 | 2024-02-05 | 3 |
+
+</details>
+
+<details>
+<summary><b>ord_hdr</b> (every checkout attempt): 11 columns, 3,071,812 rows</summary>
+
+| ord_id | cust_id | ord_ts | geo_id | ord_stat | src_cd | gross_amt | tax_amt | ship_amt | rev_amt | frst_ord_flg |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| o30000001 | c00000016 | 2024-12-31 23:29:29 | 16 | C | 8 | 161.87 | 30.27 | 0.00 | 131.60 | True |
+| o00000001 | c00000001 | 2025-01-01 00:01:15 | 2 | S | 0 | 64.52 | 11.13 | 4.99 | 53.39 | True |
+| o00000002 | c00000002 | 2025-01-01 00:04:59 | 13 | S | 8 | 107.24 | 20.05 | 0.00 | 87.19 | True |
+| o00000003 | c00000003 | 2025-01-01 00:05:31 | 36 | S | 9 | 169.91 | 31.77 | 0.00 | 138.14 | True |
+| o00000004 | c00000004 | 2025-01-01 00:06:48 | 1 | S | 8 | 58.72 | 10.05 | 4.99 | 48.67 | True |
+| o00000005 | c00000005 | 2025-01-01 00:08:03 | 6 | S | 1 | 170.24 | 31.83 | 0.00 | 138.41 | True |
+| o00000006 | c00000006 | 2025-01-01 00:12:34 | 12 | S | 8 | 57.15 | 9.75 | 4.99 | 47.40 | True |
+| o00000007 | c00000007 | 2025-01-01 00:12:41 | 21 | S | 0 | 58.89 | 10.08 | 4.99 | 48.81 | True |
+| o00000008 | c00000008 | 2025-01-01 00:16:46 | 27 | S | 1 | 37.45 | 6.07 | 4.99 | 31.38 | True |
+| o00000009 | c00000009 | 2025-01-01 00:17:07 | 19 | S | 8 | 97.02 | 18.14 | 0.00 | 78.88 | True |
+
+</details>
+
+<details>
+<summary><b>ord_rfnd</b> (refunds): 5 columns, 165,330 rows</summary>
+
+| rfnd_id | ord_id | rfnd_dt | rfnd_amt | rsn_cd |
+| --- | --- | --- | --- | --- |
+| f00000066 | o00001183 | 2025-01-04 | 91.77 | OTH |
+| f00000079 | o00001377 | 2025-01-04 | 217.18 | SIZE |
+| f00000031 | o00000560 | 2025-01-05 | 110.20 | DMG |
+| f00000053 | o00000965 | 2025-01-05 | 53.03 | SIZE |
+| f00000068 | o00001188 | 2025-01-05 | 83.45 | DMG |
+| f00000096 | o00001675 | 2025-01-05 | 57.34 | OTH |
+| f00000120 | o00002127 | 2025-01-05 | 87.44 | DMG |
+| f00000141 | o00002399 | 2025-01-05 | 103.08 | DMG |
+| f00000043 | o00000730 | 2025-01-06 | 129.17 | DMG |
+| f00000050 | o00000865 | 2025-01-06 | 38.18 | DMG |
+
+</details>
+
+<details>
+<summary><b>fct_mkt_dly</b> (daily marketing delivery and cost): 9 columns, 178,560 rows</summary>
+
+| dt | src_cd | geo_id | cost | impr | clk | pltf_conv | pltf_conv_val | load_ts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2025-01-01 | 1 | 1 | 344260000.0 | 3550 | 426 | 11 | 904.43 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 2 | 266460000.0 | 2750 | 330 | 17 | 1290.74 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 3 | 286640000.0 | 2958 | 355 | 21 | 1683.58 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 4 | 248500000.0 | 2567 | 308 | 15 | 912.16 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 5 | 246820000.0 | 2550 | 306 | 10 | 1021.89 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 6 | 162040000.0 | 1675 | 201 | 9 | 698.46 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 7 | 163900000.0 | 1692 | 203 | 10 | 800.26 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 8 | 139330000.0 | 1442 | 173 | 13 | 1198.12 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 9 | 135370000.0 | 1400 | 168 | 9 | 592.36 | 2025-01-02 06:00:00 |
+| 2025-01-01 | 1 | 10 | 120880000.0 | 1250 | 150 | 10 | 699.95 | 2025-01-02 06:00:00 |
+
+</details>
+
+<details>
+<summary><b>fct_web_sess</b> (daily sessions): 4 columns, 292,000 rows</summary>
+
+| dt | geo_id | src_cd | sess_cnt |
+| --- | --- | --- | --- |
+| 2025-01-01 | 1 | 0 | 571 |
+| 2025-01-01 | 1 | 1 | 322 |
+| 2025-01-01 | 1 | 2 | 317 |
+| 2025-01-01 | 1 | 3 | 686 |
+| 2025-01-01 | 1 | 4 | 200 |
+| 2025-01-01 | 1 | 5 | 0 |
+| 2025-01-01 | 1 | 6 | 0 |
+| 2025-01-01 | 1 | 7 | 1048 |
+| 2025-01-01 | 1 | 8 | 749 |
+| 2025-01-01 | 1 | 9 | 0 |
+
+</details>
+
+<details>
+<summary><b>eml_cmp</b> (email campaigns): 5 columns, 209 rows</summary>
+
+| cmp_id | snd_dt | rcpt_cnt | open_cnt | clk_cnt |
+| --- | --- | --- | --- | --- |
+| e0001 | 2025-01-02 | 711 | 171 | 19 |
+| e0002 | 2025-01-07 | 4048 | 1010 | 151 |
+| e0003 | 2025-01-09 | 5531 | 1385 | 202 |
+| e0004 | 2025-01-14 | 8895 | 2198 | 327 |
+| e0005 | 2025-01-16 | 10235 | 2619 | 411 |
+| e0006 | 2025-01-21 | 13511 | 3305 | 494 |
+| e0007 | 2025-01-23 | 14868 | 3651 | 546 |
+| e0008 | 2025-01-28 | 18039 | 4400 | 693 |
+| e0009 | 2025-01-30 | 19402 | 4920 | 751 |
+| e0010 | 2025-02-04 | 22372 | 5582 | 857 |
+
+</details>
+
+<details>
+<summary><b>eml_sub</b> (email subscriptions): 3 columns, 567,855 rows</summary>
+
+| cust_id | sub_ts | unsub_ts |
+| --- | --- | --- |
+| c00000001 | 2025-01-01 00:01:15 | 2025-04-26 09:41:47 |
+| c00000006 | 2025-01-01 00:12:34 | 2025-01-15 08:17:58 |
+| c00000007 | 2025-01-01 00:12:41 | 2026-04-30 08:26:28 |
+| c00000009 | 2025-01-01 00:17:07 | 2025-12-23 20:37:18 |
+| c00000010 | 2025-01-01 00:27:07 | 2025-03-21 12:38:35 |
+| c00000012 | 2025-01-01 00:30:19 | NULL |
+| c00000015 | 2025-01-01 00:44:53 | NULL |
+| c00000016 | 2025-01-01 00:48:29 | 2025-12-06 14:33:26 |
+| c00000017 | 2025-01-01 00:50:53 | 2025-02-28 23:53:51 |
+| c00000019 | 2025-01-01 00:58:10 | 2025-06-23 07:27:52 |
+
+</details>
+
+<details>
+<summary><b>map_geo_terr</b> (region to territory mapping): 4 columns, 44 rows</summary>
+
+| geo_id | terr_cd | eff_from | eff_to |
+| --- | --- | --- | --- |
+| 1 | N | 2024-01-01 | 9999-12-31 |
+| 2 | E | 2024-01-01 | 9999-12-31 |
+| 3 | W | 2024-01-01 | 9999-12-31 |
+| 4 | S | 2024-01-01 | 9999-12-31 |
+| 5 | S | 2024-01-01 | 9999-12-31 |
+| 6 | E | 2024-01-01 | 2026-02-02 |
+| 6 | N | 2026-02-02 | 9999-12-31 |
+| 7 | E | 2024-01-01 | 9999-12-31 |
+| 8 | W | 2024-01-01 | 9999-12-31 |
+| 9 | N | 2024-01-01 | 9999-12-31 |
+
+</details>
+
+<details>
+<summary><b>mkt_chg_log</b> (logged budget, bid and price changes): 6 columns, 84 rows</summary>
+
+| chg_dt | src_cd | geo_scope | chg_typ | old_val | new_val |
+| --- | --- | --- | --- | --- | --- |
+| 2025-02-10 | 2 | ALL | BUDG | 8000.0 | 11000.0 |
+| 2025-02-17 | 3 | ALL | BUDG | 8000.0 | 12000.0 |
+| 2025-03-03 | 1 | ALL | BUDG | 3000.0 | 4500.0 |
+| 2025-03-10 | 5 | ALL | LNCH | 0.0 | 5000.0 |
+| 2025-03-17 | 4 | ALL | BUDG | 3000.0 | 4500.0 |
+| 2025-04-07 | 3 | ALL | BUDG | 12000.0 | 6000.0 |
+| 2025-04-14 | 2 | ALL | BUDG | 11000.0 | 6000.0 |
+| 2025-05-05 | 1 | ALL | BUDG | 4500.0 | 2500.0 |
+| 2025-05-19 | 4 | ALL | BUDG | 4500.0 | 2000.0 |
+| 2025-05-26 | 3 | ALL | BUDG | 6000.0 | 14000.0 |
+
+</details>
+
+<details>
+<summary><b>mkt_exp</b> (experiments): 7 columns, 2 rows</summary>
+
+| exp_id | exp_design | src_cd | trt_geos | ctl_geos | start_dt | end_dt |
+| --- | --- | --- | --- | --- | --- | --- |
+| meta_geo_holdout | geo holdout, stratified randomisation… | 3 | R01,R05,R10,R13,R18,R22,R26,R31,R36,R39 | R02,R03,R04,R06,R07,R08,R09,R11,R12,R… | 2026-06-29 | 2026-08-23 |
+| brand_search_pause | regional pause, territory volunteered… | 1 | R03,R08,R12,R14,R17,R21,R26,R32,R34,R39 | R01,R02,R04,R05,R06,R07,R09,R10,R11,R… | 2026-10-05 | 2026-11-29 |
+
+</details>
 
 Reference answers assume data up to 31 December 2026. Fiscal 2025 runs from 2025-02-03 to 2026-02-01, and fiscal 2026 from 2026-02-02 to 2027-01-31.
 
