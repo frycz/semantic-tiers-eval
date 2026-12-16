@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic layers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1320;--panel:#151d2e;--line:#2a3550}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+.band{max-width:700px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,16px)}
+.wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="wrap">
+<svg id="svg" viewBox="10 80 310 304" role="img" aria-label="Animated diagram: the semantic layer builds up from four tiers, database schema, data dictionary, business definitions and team knowledge">
+<text x="40" y="108" font-size="13" font-weight="600" fill="#8f9bb3">Semantic layer</text>
+<rect x="30" y="116" width="270" height="248" rx="12" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g id="slabs"></g>
+</svg>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e};
+
+const tiers=[
+{n:'Database schema',s:'CREATE TABLE statements',c:'#34425f',y:304},
+{n:'Data dictionary',s:'columns, units, codes, joins',c:'#2d5d93',y:244},
+{n:'Business definitions',s:'filters, metrics, fiscal periods',c:'#2a7fae',y:184},
+{n:'Team knowledge',s:'incidents, rules, history',c:'#2e9a8f',y:124}];
+const slabs=tiers.map((t,i)=>{const g=el('g',{id:'s'+i});g.append(el('rect',{x:40,y:t.y,width:250,height:52,rx:8,fill:t.c}),el('text',{x:56,y:t.y+22,'font-size':14,'font-weight':600,fill:'#e8edf6'},t.n),el('text',{x:56,y:t.y+40,'font-size':12,fill:'#c5d0e4'},t.s),el('text',{x:276,y:t.y+22,'font-size':12,'text-anchor':'end',fill:'#c5d0e4'},'tier '+i));$('#slabs').append(g);return g});
+
+// With reduced motion, the finished stack stays on screen without animation.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const HOLD=.35; // seconds between tiers
+const tl=gsap.timeline({repeat:-1});
+tl.set(slabs,{opacity:0,x:-40}).set('#svg',{opacity:1});
+slabs.forEach((s,i)=>tl.to(s,{opacity:1,x:0,duration:.4,ease:'power2.out'},i?`+=${HOLD}`:'+=.1'));
+tl.to('#svg',{opacity:0,duration:.3},'+=2');
+}
+}
+</script>
+</body>
+</html>

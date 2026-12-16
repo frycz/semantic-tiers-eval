@@ -10,15 +10,7 @@ This document describes the experiment from start to end: the question it answer
 
 **How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
 
-```mermaid
-%%{init: {"theme": "dark"}}%%
-flowchart TB
-    T3["<b>Team knowledge</b><br/>reporting rules, incidents, promotions, experiments, history"]
-    T2["<b>Business definitions</b><br/>periods, default filters, channel groups, metrics with SQL"]
-    T1["<b>Data dictionary</b><br/>tables, columns, units, codes, joins"]
-    T0["<b>Database schema</b><br/>CREATE TABLE statements"]
-    T3 --> T2 --> T1 --> T0
-```
+<img src="charts/semantic-layers.webp" alt="The four tiers of the semantic layer" width="319">
 
 <small style="color: gray">*Graph 2: The four cumulative tiers of the semantic layer. An agent at tier N gets the files of tiers 0 to N.*</small>
 
