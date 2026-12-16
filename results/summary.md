@@ -401,6 +401,10 @@ The agent receives only the question text; `questions.yaml` and `answer_key.json
 
 The agent is built with [modular-agents](https://github.com/frycz/modular-agents) (`src/semantic_tiers_eval/composition.py`, spec in `docs/agent-with-semantic.md`). The tier is its only knob.
 
+![The agent and its two tools](charts/agent.webp)
+
+<small style="color: gray">*Graph 4: One run of the agent: it queries the warehouse with `sql` and returns its answer with `submit_answer`.*</small>
+
 - **Model**: `claude-haiku-4-5` at the default temperature.
 - **System prompt**: a fixed instruction text for a data analyst (explore before answering, answer with one value, give ratios as decimals and dates as ISO, submit null when the data cannot support an answer, explain tables, filters and definitions used), followed by the tier files inside a `<documentation>` block, each under a heading with its file name. The prompt is marked for prompt caching.
 - **User message**: the question text only, with no id, tier, trap or hint about the answer type.
@@ -931,7 +935,7 @@ The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](charts/accuracy_cost.png)
 
-<small style="color: gray">*Graph 4: Accuracy and cost per correct answer by tier.*</small>
+<small style="color: gray">*Graph 5: Accuracy and cost per correct answer by tier.*</small>
 
 Correct runs by kind of question:
 
@@ -951,7 +955,7 @@ Correct runs by kind of question:
 
 ![Correct runs by trap and tier](charts/traps.png)
 
-<small style="color: gray">*Graph 5: Correct runs by trap and tier.*</small>
+<small style="color: gray">*Graph 6: Correct runs by trap and tier.*</small>
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
 
