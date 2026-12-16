@@ -277,6 +277,10 @@ Reference answers assume data up to 31 December 2026. Fiscal 2025 runs from 2025
 
 The clean world is stored with the traps a real warehouse has, chosen so that the schema alone does not reveal the right answer. Each trap moves the answer of at least one question beyond its grading tolerance, which the build verified by running a plausible wrong query (`trap_sql`) next to the reference query (`gold_sql`).
 
+![The warehouse and its traps](charts/warehouse-traps.webp)
+
+<small style="color: gray">*Graph 3: The warehouse and eight of its traps.*</small>
+
 Traps about what a column holds (documented from tier 1):
 
 - **Source codes**: traffic sources are numeric codes (`src_cd`), not names.
@@ -298,7 +302,7 @@ Traps about how the business counts (documented from tier 2):
 Traps about what no table records (documented only in tier 3):
 
 - **Incidents**: a Meta pixel outage (12 to 15 May 2025), a site analytics tag outage (22 to 24 July 2025), a Google generic search budget cap missing from the change log (3 to 11 November 2025), a competitor entering the Google generic search auction (from 19 January 2026), a cookie consent change (from 4 May 2026) and the spend reload (30 March to 12 April 2026).
-- **Reporting rules**: incident days are left out of official channel figures, attributed figures are not compared across the consent change, and ROAS is never an incremental return.
+- **Reporting rules**: incident days are left out of official channel figures, attributed figures are not compared across the consent change, and ROAS is an attributed figure: it counts the sales credited to a channel, while incremental return comes from experiments or the marketing mix model.
 - **Promotions, experiments and history**: a site-wide spring promotion (9 to 18 March 2026), the Meta prospecting geo holdout, a non-randomised brand search pause, the replatforming and the territory reorganisation.
 
 ### 2.3 The semantic layer in four tiers
@@ -339,9 +343,59 @@ The questions come in four kinds:
 
 <br>
 
+All questions, grouped by the tier they need. That is the lowest tier whose documentation holds everything needed for a correct answer. It is set by design; the tier at which the agent actually got each one right is in section 7.7.
+
+**Tier 0, database schema** (6 questions):
+
+- `c01`: What is the total population across all of our regions?
+- `c02`: How many email campaigns did we send between 1 January and 31 December 2025?
+- `c03`: How many web sessions came from organic search in March 2026?
+- `c04`: How many YouTube impressions did we buy between 1 July and 30 September 2025?
+- `c05`: On which date did the Meta prospecting geo holdout start?
+- `c06`: How many people were subscribed to our email list at the end of 31 December 2025?
+
+**Tier 1, data dictionary** (2 questions):
+
+- `q05`: How much did we spend on Google generic search in October 2025?
+- `q06`: What was our total Meta prospecting spend in April 2026?
+
+**Tier 2, business definitions** (19 questions):
+
+- `q01`: How many orders did we get in June 2026?
+- `q02`: What were net sales in June 2026?
+- `q03`: What was our revenue in 2025?
+- `q04`: What were net sales in Q3 2026?
+- `q07`: How many new customers did we acquire in October 2026?
+- `q08`: What were net sales in the North territory in October 2025?
+- `q09`: How much did we spend on paid social in Q1 2026?
+- `q10`: What was our average order value in November 2025?
+- `q11`: What was the ROAS of Meta prospecting in September 2026?
+- `q12`: What was TikTok's platform ROAS between 1 January and 31 December 2025?
+- `q13`: What was our blended CAC in 2025?
+- `q14`: What was our MER from 1 January to 30 June 2026?
+- `q15`: How many active customers did we have on 30 June 2026?
+- `q16`: What share of orders in Q2 2026 came from returning customers?
+- `q17`: What was the CAC of Google generic search in Q2 2026?
+- `q18`: What were net sales in week 10 of fiscal 2026?
+- `q19`: What share of our orders in May 2026 had no recorded traffic source?
+- `q20`: How much did we spend on paid search in Q4 2025?
+- `q22`: How many customers have ever bought from us?
+
+**Tier 3, team knowledge** (9 questions):
+
+- `t01`: What was Meta prospecting's platform ROAS in May 2025?
+- `t02`: What was the ROAS of Google generic search in July 2025?
+- `r01`: Meta's platform conversions fell sharply between 12 and 15 May 2025. Did Meta performance drop?
+- `r02`: Orders jumped between 9 and 18 March 2026. Which channel drove the increase?
+- `r03`: Orders last-clicked to paid channels fell sharply in May 2026 compared with April. Is paid media underperforming?
+- `r04`: Why did Google generic search spend drop between 3 and 11 November 2025?
+- `r05`: What is the incremental ROAS of Meta prospecting?
+- `r06`: Google generic search has been getting fewer clicks since late January 2026 even though spend is flat. Why?
+- `r07`: Why were so many orders unattributed between 22 and 24 July 2025?
+
 `q21` was dropped after a pilot: it asked for two answers (a channel group and its ROAS) where the agent submits one value, and automatic grading marked right answers wrong. The other ids keep their numbers.
 
-The agent never sees `questions.yaml` or `answer_key.json`; it receives only the question text.
+The agent receives only the question text; `questions.yaml` and `answer_key.json` stay hidden from it.
 
 ## 4. The agent
 
@@ -417,7 +471,7 @@ The gain from tier 0 to 1 is not distinguishable from zero.
 
 ![Accuracy and cost per correct answer by tier](charts/accuracy_cost.png)
 
-<small style="color: gray">*Graph 3: Accuracy and cost per correct answer by tier.*</small>
+<small style="color: gray">*Graph 4: Accuracy and cost per correct answer by tier.*</small>
 
 Correct runs by kind of question:
 
@@ -437,7 +491,7 @@ Correct runs by kind of question:
 
 ![Correct runs by trap and tier](charts/traps.png)
 
-<small style="color: gray">*Graph 4: Correct runs by trap and tier.*</small>
+<small style="color: gray">*Graph 5: Correct runs by trap and tier.*</small>
 
 Correct runs by trap, for the traps that separate the tiers most clearly:
 
@@ -587,14 +641,14 @@ Correct runs of 3 per tier, with the tier each question needs:
 4. Team knowledge adds another 14 points and is the only tier that answers questions governed by a reporting rule or an incident. No table records this knowledge, and semantic layer tools usually do not hold it.
 5. Definitions without team knowledge can make explanations worse: on the rubric questions tier 2 is the worst tier, because the agent trusts its metrics and explains a measurement problem as a performance change.
 6. More documentation makes a correct answer cheaper, from $0.083 at tier 0 to $0.012 at tier 3, through higher accuracy, fewer queries and prompt caching. A short prompt below the model's caching threshold can cost more than a longer one above it.
-7. Documentation does not fix the agent's behaviour: it never declines, it sometimes answers in chat instead of submitting, and it makes boundary mistakes that no tier addresses. These need fixes in the prompt or the loop, separate from the semantic layer.
+7. Documentation does not fix the agent's behaviour: it tends to answer even when the data cannot support an answer, it sometimes answers in chat instead of submitting, and it makes boundary mistakes that no tier addresses. These need fixes in the prompt or the loop, separate from the semantic layer.
 
 ## 9. Limitations
 
 - One model, Haiku 4.5, at the default temperature. A stronger model may need less documentation, or use it better.
 - One synthetic warehouse with traps chosen so that the schema does not reveal them. Real warehouses have other traps and documentation of uneven quality.
 - 29 automatically graded questions with 3 runs each give wide intervals, and a per-question result at one tier rests on 3 runs.
-- The tiers are cumulative and in a fixed order, so tier 3 is measured on top of tier 2, never alone.
+- The tiers are cumulative and in a fixed order, so tier 3 is always measured on top of tiers 0 to 2.
 - The prompt grows with each tier, so prompt length and content change together.
 - The rubric questions were graded by Claude with one written rule and a reason per grade, not by a person.
 
