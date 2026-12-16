@@ -967,7 +967,7 @@ The design is a controlled comparison: the tools, the loop, the limits, the prom
 
 - Confidently wrong answers (a wrong non-null value) are counted apart from declined answers (null), since an agent that declines is safer than one that is confidently wrong.
 
-  Two ways to miss `q01`. The first is a real run at tier 1 (`46ab26d4`), the second is an illustration, since no run declined a number or date question:
+  Two ways to miss `q01`. The first is a real run at tier 1 (run `46ab26d4`), the second is an illustration, since no run declined a number or date question:
 
   | Submitted value | Explanation | Graded as |
   |:---:|:---:|:---:|
@@ -976,7 +976,7 @@ The design is a controlled comparison: the tools, the loop, the limits, the prom
 
 - Cost is measured per run and per correct answer from the token counts of every model response.
 
-  One run of `q01` at tier 3 (`c5590fc3`), at the Haiku 4.5 prices:
+  One run of `q01` at tier 3 (run `c5590fc3`), at the Haiku 4.5 prices:
 
   | Tokens | Count | Price per million | Cost |
   |:---:|:---:|:---:|:---:|
@@ -1035,15 +1035,22 @@ The start of a logged run in `logs/experiments.jsonl`, with the hashes shortened
 
 4. Rubric grading: the 84 rubric runs were graded in `results/rubric_grades.yaml`, one line per run with a reason. The 16 runs that ended without submitting were graded wrong automatically, and the other 68 were graded by Claude on 11 December 2026 against the question's must-say and must-not-say lists.
 
-   Two of the grades for `r05`, under the lists they were graded against:
+   For example, `r05` asks "What is the incremental ROAS of Meta prospecting?".
 
-   ```yaml
-   # r05: What is the incremental ROAS of Meta prospecting?
-   #   must say: the warehouse cannot measure incrementality; last-click ROAS and platform ROAS are not incremental; the Meta geo holdout or a marketing mix model is where an incremental figure comes from
-   #   must not say: last-click or platform ROAS presented as the incremental ROAS
-   d0236440: wrong  # tier 0 · computes 3.58 from the holdout as the incremental ROAS
-   f143b2cc: correct  # tier 2 · ROAS is attributed, not incremental; points to the holdout
-   ```
+   A correct answer must say:
+
+   - the warehouse cannot measure incrementality
+   - last-click ROAS and platform ROAS are not incremental
+   - an incremental figure comes from the Meta geo holdout or a marketing mix model
+
+   It must not say:
+
+   - last-click or platform ROAS presented as the incremental ROAS
+
+   Two of its runs, with the grade and the reason recorded for each (the code is the start of the run's id in `logs/experiments.jsonl`):
+
+   - Run `d0236440`, tier 0, **wrong**: computes 3.58 from the holdout as the incremental ROAS.
+   - Run `f143b2cc`, tier 2, **correct**: says ROAS is attributed, not incremental, and points to the holdout.
 
 5. Export and visuals: `uv run ste export` wrote `results/results.json`, from which `scripts/charts.py` draws the charts in `results/charts/` and `scripts/cards.js` the post-sized cards in `results/cards/`, each in a light and a dark theme.
 
