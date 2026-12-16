@@ -886,12 +886,12 @@ The design is a controlled comparison: the tools, the loop, the limits, the prom
 
   The 12 runs of `q01` ("How many orders did we get in June 2026?") submitted these values:
 
-  ```text
-  tier 0:  146404  146404  146404   wrong
-  tier 1:  146404  146404  146404   wrong
-  tier 2:  136993  136993  136993   correct
-  tier 3:  136993  136993  136993   correct
-  ```
+  | Tier | Run 1 | Run 2 | Run 3 | Result |
+  |:---:|:---:|:---:|:---:|:---:|
+  | 0 | 146404 | 146404 | 146404 | Wrong |
+  | 1 | 146404 | 146404 | 146404 | Wrong |
+  | 2 | 136993 | 136993 | 136993 | Correct |
+  | 3 | 136993 | 136993 | 136993 | Correct |
 
 - Each question is labelled with the tier that should unlock it, so accuracy by tier can be read against what each tier is expected to add.
 
@@ -918,12 +918,11 @@ The design is a controlled comparison: the tools, the loop, the limits, the prom
 
   Three traps, each carried by a different tier (correct runs out of all runs of the questions that hit the trap):
 
-  ```text
-                                            tier 0  tier 1  tier 2  tier 3
-  source codes                                 6/9     9/9     9/9     9/9   dictionary
-  cancelled and fraud orders                  0/12    0/12   11/12   12/12   business definitions
-  incident days left out of official figures   0/6     0/6     0/6     6/6   team knowledge
-  ```
+  | Trap | Tier 0 | Tier 1 | Tier 2 | Tier 3 | Fixed by |
+  |:---:|:---:|:---:|:---:|:---:|:---:|
+  | Source codes | 6/9 | **9/9** | 9/9 | 9/9 | Data dictionary |
+  | Cancelled and fraud orders | 0/12 | 0/12 | **11/12** | 12/12 | Business definitions |
+  | Incident days left out of official figures | 0/6 | 0/6 | 0/6 | **6/6** | Team knowledge |
 
 - A wrong answer that equals the question's trap value is recorded as a trap hit, which shows which trap the agent fell into.
 
@@ -952,14 +951,14 @@ The design is a controlled comparison: the tools, the loop, the limits, the prom
 
 - Cost is measured per run and per correct answer from the token counts of every model response.
 
-  One run of `q01` at tier 3 (`c5590fc3`), at the Haiku 4.5 prices per million tokens:
+  One run of `q01` at tier 3 (`c5590fc3`), at the Haiku 4.5 prices:
 
-  ```text
-  input        870 tokens x $1.00 = $0.00087
-  output       382 tokens x $5.00 = $0.00191
-  cache read 13826 tokens x $0.10 = $0.00138
-  run cost                          $0.00416
-  ```
+  | Tokens | Count | Price per million | Cost |
+  |:---:|:---:|:---:|:---:|
+  | Input | 870 | $1.00 | $0.00087 |
+  | Output | 382 | $5.00 | $0.00191 |
+  | Cache read | 13,826 | $0.10 | $0.00138 |
+  | **Whole run** | | | **$0.00416** |
 
   Cost per correct answer divides the cost of all runs by the number of correct ones, so wrong runs make it higher. At tier 0 that is $1.65 / 20 = $0.083, and at tier 3 $0.88 / 76 = $0.012.
 
