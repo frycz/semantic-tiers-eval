@@ -6,9 +6,9 @@
 
 <small style="color: gray">*Graph 1: Each tier defuses more traps until the answer is correct.*</small>
 
-**How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
-
 ## The experiment
+
+**How much does a semantic layer help an AI agent that answers business questions by writing raw SQL against a data warehouse, and which kind of knowledge in that layer helps with which kind of question?**
 
 One agent (Claude Haiku 4.5) answers 36 business questions about a synthetic retail warehouse by writing SQL. The warehouse has the traps a real one has, such as staff and cancelled orders in the order table, or Google cost in micros.
 
