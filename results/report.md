@@ -31,7 +31,7 @@ The warehouse holds the traps a real one has and that the schema does not reveal
 
 There are 36 questions: 6 controls answerable from the schema, 21 definition questions, 2 reporting-rule questions and 7 rubric questions graded on the explanation. Each ran 3 times at each tier: 432 runs, on `claude-haiku-4-5` with the default temperature, between 10 and 11 December 2026. The whole experiment cost $10.04.
 
-Numbers are graded against an answer key computed from reference SQL, within a relative tolerance of 0.1% (0.5% for one question). A run that ends without calling `submit_answer` counts as wrong. The intervals are 95% bootstrap intervals that resample questions with all their runs, since the repeats of one question are not independent.
+Numbers are graded against an answer key computed from reference SQL, within a relative tolerance of 0.01% (0.2% for the two CAC questions, 0.5% for ratios). A run that ends without calling `submit_answer` counts as wrong. The intervals are 95% bootstrap intervals that resample questions with all their runs, since the repeats of one question are not independent.
 
 ## Accuracy by tier
 

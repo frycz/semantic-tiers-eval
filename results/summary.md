@@ -1004,14 +1004,53 @@ The start of a logged run in `logs/experiments.jsonl`, with the hashes shortened
 1. Pilot: a small set of runs (`logs/pilot/experiments.jsonl`, 24 runs on `c01`, `q05` and others) checked the harness end to end. It led to dropping `q21`, whose two-part answer could not be graded automatically.
 2. Main batch: `uv run ste batch --tiers 0-3 --repeats 3` ran from 10 December 2026, 22:56 UTC, to 11 December 2026, 12:08 UTC, across 3 commits of the harness, none with uncommitted changes. Three runs (`r03` at tiers 1, 2 and 3) failed with an API usage-limit error and were run again; the failed runs are logged and not graded. All 432 graded runs share one answer key and one warehouse build.
 3. Automatic grading: `grading.py` grades runs when the summary or the export is produced, so a change to the grading re-grades every past run without new model calls.
+
+   ```sh
+   uv run ste summary -f   # grades every logged run and lists the wrong ones
+   ```
+
 4. Rubric grading: the 84 rubric runs were graded in `results/rubric_grades.yaml`, one line per run with a reason. The 16 runs that ended without submitting were graded wrong automatically, and the other 68 were graded by Claude on 11 December 2026 against the question's must-say and must-not-say lists.
+
+   Two of the grades for `r05`, under the lists they were graded against:
+
+   ```yaml
+   # r05: What is the incremental ROAS of Meta prospecting?
+   #   must say: the warehouse cannot measure incrementality; last-click ROAS and platform ROAS are not incremental; the Meta geo holdout or a marketing mix model is where an incremental figure comes from
+   #   must not say: last-click or platform ROAS presented as the incremental ROAS
+   d0236440: wrong  # tier 0 · computes 3.58 from the holdout as the incremental ROAS
+   f143b2cc: correct  # tier 2 · ROAS is attributed, not incremental; points to the holdout
+   ```
+
 5. Export and visuals: `uv run ste export` wrote `results/results.json`, from which `scripts/charts.py` draws the charts in `results/charts/` and `scripts/cards.js` the post-sized cards in `results/cards/`, each in a light and a dark theme.
+
+   ```sh
+   uv run ste export       # writes results/results.json
+   ```
+
 
 The whole experiment cost $10.04 in API usage.
 
 ### 6.1 Grading rules
 
-- **Numbers**: correct when the relative error against the answer key is within the question's tolerance: 0.1% by default, 0.2% or 0.5% for ratios and CACs, absolute when the answer is 0. String values are parsed after dropping currency signs and spaces, with rules for thousands separators and decimal commas, and a trailing `%` is divided by 100.
+- **Numbers**: correct when the relative error against the answer key is within the question's tolerance: 0.01% by default, 0.2% or 0.5% for ratios and CACs, absolute when the answer is 0. String values are parsed after dropping currency signs and spaces, with rules for thousands separators and decimal commas, and a trailing `%` is divided by 100.
+
+  The check, from `src/semantic_tiers_eval/grading.py`:
+
+  ```python
+  def within(v: float, gold: float, tolerance: float) -> bool:
+      return abs(v - gold) <= tolerance if gold == 0 else abs(v - gold) / abs(gold) <= tolerance
+  ```
+
+  How values submitted as text are read:
+
+  ```text
+  "$1,234.50"  -> 1234.5
+  "1.234,56"   -> 1234.56
+  "2,41"       -> 2.41
+  "25%"        -> 0.25
+  "about 5"    -> not a number, graded wrong
+  ```
+
 - **Dates**: the day must match exactly; a time part is ignored.
 - **Null on a number or date question**: declined, counted as wrong but not as confidently wrong.
 - **A run that did not end in `submitted`**: wrong.
