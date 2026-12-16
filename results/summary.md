@@ -1086,44 +1086,15 @@ The gain from tier 0 to 1 is not distinguishable from zero.
 
 <small style="color: gray">*Graph 5: Accuracy and cost per correct answer by tier.*</small>
 
-Correct runs by kind of question:
+![Accuracy by kind of question and tier](charts/kinds.png)
 
-<br>
-
-| Kind | Runs per tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| Controls | 18 | 17 | 17 | 14 | 16 |
-| Definitions | 63 | 3 | 5 | 50 | 54 |
-| Reporting rules | 6 | 0 | 0 | 0 | 6 |
-
-<small style="color: gray">*Table 4: Correct runs by kind of question and tier.*</small>
-
-<br>
+<small style="color: gray">*Graph 6: Accuracy by kind of question and tier.*</small>
 
 ### 7.2 Accuracy by trap
 
 ![Correct runs by trap and tier](charts/traps.png)
 
-<small style="color: gray">*Graph 6: Correct runs by trap and tier.*</small>
-
-Correct runs by trap, for the traps that separate the tiers most clearly:
-
-<br>
-
-| Trap | Runs per tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| Source codes | 9 | 6 | 9 | 9 | 9 |
-| Google cost in micros | 18 | 0 | 3 | 10 | 13 |
-| Staff and QA accounts | 30 | 0 | 0 | 25 | 26 |
-| Cancelled and fraud orders | 12 | 0 | 0 | 11 | 12 |
-| VAT, shipping and refunds | 18 | 0 | 0 | 14 | 16 |
-| Reloaded days kept twice | 9 | 0 | 0 | 9 | 9 |
-| Fiscal quarter | 15 | 0 | 0 | 8 | 8 |
-| Incident days excluded from the official figure | 6 | 0 | 0 | 0 | 6 |
-
-<small style="color: gray">*Table 5: Correct runs by trap and tier.*</small>
-
-<br>
+<small style="color: gray">*Graph 7: Correct runs by trap and tier.*</small>
 
 Three examples show what each tier adds:
 
@@ -1133,39 +1104,19 @@ Three examples show what each tier adds:
 
 ### 7.3 Answer behaviour
 
-Runs of 87 per tier, on the automatically graded questions:
+On the automatically graded questions:
 
-<br>
+![Confidently wrong answers by tier](charts/behaviour.png)
 
-| Behaviour | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
-|:---:|:---:|:---:|:---:|:---:|
-| Confidently wrong answers | 66 | 65 | 21 | 10 |
-| Trap hits | 22 | 14 | 7 | 0 |
-| Declined answers | 0 | 0 | 0 | 0 |
-| Runs ending without `submit_answer` | 1 | 0 | 2 | 1 |
-
-<small style="color: gray">*Table 6: Answer behaviour by tier on the automatically graded questions.*</small>
-
-<br>
+<small style="color: gray">*Graph 8: Confidently wrong answers by tier, with the trap hits among them.*</small>
 
 The agent never submitted null, although its prompt asks it to when the data cannot support an answer. In 3 of the 4 runs that ended without `submit_answer` the answer written as chat was right; both runs behind the controls' dip at tier 2 are of this kind.
 
 ### 7.4 Rubric questions
 
-Runs of 21 per tier:
+![Grades of the rubric questions by tier](charts/rubric.png)
 
-<br>
-
-| Tier | Correct | Partial | Confidently wrong |
-|:---:|:---:|:---:|:---:|
-| 0 | 3 (14%) | 8 | 9 |
-| 1 | 3 (14%) | 6 | 8 |
-| 2 | 1 (5%) | 4 | 12 |
-| 3 | 13 (62%) | 0 | 1 |
-
-<small style="color: gray">*Table 7: Rubric question results by tier.*</small>
-
-<br>
+<small style="color: gray">*Graph 9: Rubric question results by tier.*</small>
 
 Tier 2 is the worst tier on these questions. Without definitions the agent often suspects a tracking problem; with definitions it trusts the metrics and reads a tracking outage or a consent change as a real performance change.
 
@@ -1183,7 +1134,7 @@ On the automatically graded questions:
 | Cost per run | $0.019 | $0.026 | $0.009 | $0.010 |
 | Cost per correct answer | $0.083 | $0.102 | $0.012 | $0.012 |
 
-<small style="color: gray">*Table 8: Tool calls and cost by tier on the automatically graded questions.*</small>
+<small style="color: gray">*Table 4: Tool calls and cost by tier on the automatically graded questions.*</small>
 
 <br>
 
@@ -1197,52 +1148,9 @@ Haiku 4.5 caches only prompts of at least about 4,096 tokens. The prompts of tie
 
 ### 7.7 Per-question results
 
-Correct runs of 3 per tier, with the tier each question needs:
+![Correct runs per question and tier](charts/questions.png)
 
-<br>
-
-| Question | Needs tier | Tier 0 | Tier 1 | Tier 2 | Tier 3 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| c01 | 0 | 3 | 3 | 1 | 3 |
-| c02 | 0 | 3 | 3 | 3 | 3 |
-| c03 | 0 | 3 | 3 | 3 | 3 |
-| c04 | 0 | 3 | 3 | 3 | 3 |
-| c05 | 0 | 3 | 3 | 3 | 3 |
-| c06 | 0 | 2 | 2 | 1 | 1 |
-| q01 | 2 | 0 | 0 | 3 | 3 |
-| q02 | 2 | 0 | 0 | 3 | 3 |
-| q03 | 2 | 0 | 0 | 1 | 3 |
-| q04 | 2 | 0 | 0 | 2 | 1 |
-| q05 | 1 | 0 | 3 | 3 | 3 |
-| q06 | 1 | 0 | 0 | 3 | 3 |
-| q07 | 2 | 0 | 0 | 3 | 2 |
-| q08 | 2 | 0 | 0 | 2 | 3 |
-| q09 | 2 | 0 | 0 | 3 | 3 |
-| q10 | 2 | 0 | 0 | 3 | 3 |
-| q11 | 2 | 0 | 0 | 3 | 3 |
-| q12 | 2 | 3 | 2 | 3 | 3 |
-| q13 | 2 | 0 | 0 | 1 | 2 |
-| q14 | 2 | 0 | 0 | 3 | 3 |
-| q15 | 2 | 0 | 0 | 2 | 3 |
-| q16 | 2 | 0 | 0 | 0 | 2 |
-| q17 | 2 | 0 | 0 | 0 | 0 |
-| q18 | 2 | 0 | 0 | 3 | 3 |
-| q19 | 2 | 0 | 0 | 3 | 3 |
-| q20 | 2 | 0 | 0 | 3 | 2 |
-| q22 | 2 | 0 | 0 | 3 | 3 |
-| t01 | 3 | 0 | 0 | 0 | 3 |
-| t02 | 3 | 0 | 0 | 0 | 3 |
-| r01 | 3 | 1 | 1 | 0 | 3 |
-| r02 | 3 | 0 | 0 | 0 | 2 |
-| r03 | 3 | 0 | 0 | 0 | 3 |
-| r04 | 3 | 0 | 0 | 0 | 0 |
-| r05 | 3 | 0 | 0 | 1 | 2 |
-| r06 | 3 | 0 | 0 | 0 | 3 |
-| r07 | 3 | 2 | 2 | 0 | 0 |
-
-<small style="color: gray">*Table 9: Correct runs per question and tier.*</small>
-
-<br>
+<small style="color: gray">*Graph 10: Correct runs per question and tier.*</small>
 
 `q06` is labelled tier 1 but is answered only from tier 2. The dictionary states that reloaded days have one row per load and that the latest one is current, yet the agent applies the deduplication only once tier 2 states it as a default filter on every spend metric.
 
