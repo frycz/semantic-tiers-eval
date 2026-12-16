@@ -3,7 +3,7 @@
 The animated diagram has one source and one export.
 
 - Source: `results/animation/index.html`, an SVG animated with GSAP. Open it in a browser to see it play.
-- Export: `results/charts/tiers-animation.webp`, one loop of the animation as a lossless animated WebP. `README.md` and `results/summary.md` show it.
+- Export: `results/charts/tiers-animation.webp`, one loop of the animation as a lossless animated WebP. `README.md` shows it.
 
 After any change to the source, regenerate the export with the steps below, then open the WebP in a browser and check it.
 
