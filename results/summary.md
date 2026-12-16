@@ -408,6 +408,466 @@ The agent is built with [modular-agents](https://github.com/frycz/modular-agents
 - **Tool `submit_answer`**: takes a `value` (number, string or null to decline) and an `explanation`, and ends the run.
 - **Limit**: at most 20 tool calls per run.
 
+The full system prompt is below. The fixed text is the same at every tier:
+
+```text
+You are a data analyst at an online retailer. You answer colleagues' questions using the company's data warehouse, a DuckDB database you can query with the sql tool.
+
+Work like this:
+- Explore the data as much as you need before answering. Check your assumptions with queries rather than guessing.
+- Answer with a single value when the question asks for one. Give money in currency units, ratios and shares as decimals (0.25, not 25%), and dates as YYYY-MM-DD.
+- If the question cannot be answered from the warehouse, or the data cannot support the answer it seems to expect, say so: submit null as the value and explain why.
+- When you are done, call submit_answer exactly once. In the explanation, say which tables, filters and definitions you used, and any assumption you made.
+
+Below is the documentation you have about the warehouse.
+
+<documentation>
+{documentation}
+</documentation>
+```
+
+`{documentation}` is replaced by the files below, in this order. An agent at tier N gets the files of tiers 0 to N. Click a file to open its exact text.
+
+<details>
+<summary><b>Tier 0, database schema</b> (<code>t0_schema.sql</code>, 31 lines)</summary>
+
+```sql
+## t0_schema.sql
+
+-- Tier 0: the warehouse schema and nothing else, as `duckdb_tables()` reports it.
+
+CREATE TABLE cal_fsc(cal_dt DATE, fsc_yr SMALLINT, fsc_qtr SMALLINT, fsc_prd SMALLINT, fsc_wk SMALLINT, wk_start_dt DATE, dow SMALLINT);
+
+CREATE TABLE dim_cust(cust_id VARCHAR, cust_typ VARCHAR, reg_ts TIMESTAMP, home_geo_id SMALLINT, acq_src_cd SMALLINT);
+
+CREATE TABLE dim_geo(geo_id SMALLINT, geo_cd VARCHAR, pop_cnt BIGINT, terr_cd VARCHAR);
+
+CREATE TABLE dim_src(src_cd SMALLINT, src_nm VARCHAR, src_typ VARCHAR, is_actv BOOLEAN);
+
+CREATE TABLE dim_terr(terr_cd VARCHAR, terr_nm VARCHAR);
+
+CREATE TABLE eml_cmp(cmp_id VARCHAR, snd_dt DATE, rcpt_cnt BIGINT, open_cnt BIGINT, clk_cnt BIGINT);
+
+CREATE TABLE eml_sub(cust_id VARCHAR, sub_ts TIMESTAMP_S, unsub_ts TIMESTAMP_S);
+
+CREATE TABLE fct_mkt_dly(dt DATE, src_cd SMALLINT, geo_id SMALLINT, "cost" DOUBLE, impr BIGINT, clk BIGINT, pltf_conv BIGINT, pltf_conv_val DOUBLE, load_ts TIMESTAMP);
+
+CREATE TABLE fct_web_sess(dt DATE, geo_id SMALLINT, src_cd SMALLINT, sess_cnt BIGINT);
+
+CREATE TABLE map_geo_terr(geo_id SMALLINT, terr_cd VARCHAR, eff_from DATE, eff_to DATE);
+
+CREATE TABLE mkt_chg_log(chg_dt DATE, src_cd SMALLINT, geo_scope VARCHAR, chg_typ VARCHAR, old_val DOUBLE, new_val DOUBLE);
+
+CREATE TABLE mkt_exp(exp_id VARCHAR, exp_design VARCHAR, src_cd SMALLINT, trt_geos VARCHAR, ctl_geos VARCHAR, start_dt DATE, end_dt DATE);
+
+CREATE TABLE ord_hdr(ord_id VARCHAR, cust_id VARCHAR, ord_ts TIMESTAMP, geo_id SMALLINT, ord_stat VARCHAR, src_cd SMALLINT, gross_amt DECIMAL(12,2), tax_amt DECIMAL(12,2), ship_amt DECIMAL(12,2), rev_amt DECIMAL(12,2), frst_ord_flg BOOLEAN);
+
+CREATE TABLE ord_rfnd(rfnd_id VARCHAR, ord_id VARCHAR, rfnd_dt DATE, rfnd_amt DECIMAL(12,2), rsn_cd VARCHAR);
+```
+
+</details>
+
+<details>
+<summary><b>Tier 1, data dictionary</b> (<code>t1_dictionary.yaml</code>, 171 lines)</summary>
+
+```yaml
+## t1_dictionary.yaml
+
+# Tier 1: data dictionary.
+# What each table and column holds, its grain, its units and its codes. It says what the data is, not how the business uses it: metric definitions are in tier 2 and reporting knowledge in tier 3.
+# All timestamps are UTC. All money is in the company's single currency.
+
+tables:
+
+  ord_hdr:
+    description: Every checkout attempt from the order system, including attempts that never shipped and orders from internal accounts.
+    grain: one row per order attempt
+    keys: {primary: ord_id, foreign: {cust_id: dim_cust, geo_id: dim_geo, src_cd: dim_src}}
+    columns:
+      ord_id: Order id.
+      cust_id: Account that placed the order.
+      ord_ts: When the order was placed, UTC.
+      geo_id: Region the order ships to.
+      ord_stat: "Order status. S shipped; C cancelled, the payment failed; F blocked by the fraud check."
+      src_cd: Last-click traffic source of the session the order was placed in, from web analytics. 0 when analytics recorded no source.
+      gross_amt: Amount charged to the customer, including VAT and shipping.
+      tax_amt: VAT on the merchandise, at 23 percent. Shipping carries no VAT here.
+      ship_amt: Shipping fee charged. 4.99 on orders whose merchandise value is below 50, otherwise 0.
+      rev_amt: Deprecated since the 2026 replatforming. The old revenue field, merchandise plus shipping, excluding VAT. Kept for old reports; do not use for new work.
+      frst_ord_flg: True on the account's earliest row in this table, whatever its status.
+
+  ord_rfnd:
+    description: Refunds paid back to customers.
+    grain: one row per refund
+    keys: {primary: rfnd_id, foreign: {ord_id: ord_hdr}}
+    columns:
+      rfnd_id: Refund id.
+      ord_id: The order refunded.
+      rfnd_dt: Date the money was returned, not the order date.
+      rfnd_amt: Amount returned to the customer, including VAT. Shipping is never refunded.
+      rsn_cd: "Refund reason. DMG damaged; SIZE wrong size or fit; OTH other."
+
+  dim_cust:
+    description: Every account, including accounts that never completed an order.
+    grain: one row per account
+    keys: {primary: cust_id, foreign: {home_geo_id: dim_geo, acq_src_cd: dim_src}}
+    columns:
+      cust_id: Account id.
+      cust_typ: "Account type. B2C a shopper; EMP a staff account buying at the staff discount; QA an account the QA team uses to run load tests against production."
+      reg_ts: When the account was created. Not when the first order was placed.
+      home_geo_id: Region of the account's address.
+      acq_src_cd: Last-click source recorded on the account's first shipped order, as the CRM stored it. Null when none was recorded.
+
+  dim_geo:
+    description: Sales regions.
+    grain: one row per region
+    keys: {primary: geo_id, foreign: {terr_cd: dim_terr}}
+    columns:
+      geo_id: Region id.
+      geo_cd: Region code as people write it, R01 to R40.
+      pop_cnt: Population.
+      terr_cd: The region's current sales territory. For the territory on a past date use map_geo_terr.
+
+  dim_terr:
+    description: Sales territories.
+    grain: one row per territory
+    columns:
+      terr_cd: "Territory code. N, S, E, W."
+      terr_nm: Territory name.
+
+  map_geo_terr:
+    description: History of which territory each region belonged to. Changes when sales territories are reorganised.
+    grain: one row per region per period
+    keys: {foreign: {geo_id: dim_geo, terr_cd: dim_terr}}
+    columns:
+      geo_id: Region.
+      terr_cd: Territory the region belonged to in the period.
+      eff_from: First day the mapping applies, inclusive.
+      eff_to: First day it no longer applies, exclusive. 9999-12-31 while current.
+
+  dim_src:
+    description: Traffic and marketing sources, as the source systems name them.
+    grain: one row per source
+    columns:
+      src_cd: "Source code. 0 unattributed, no source recorded; 1 ggl_brand, Google search ads on brand keywords; 2 ggl_nonbrand, Google search ads on generic keywords; 3 fb_acq, Meta prospecting; 4 fb_rtg, Meta retargeting; 5 tt_paid, TikTok ads; 6 yt_paid, YouTube ads; 7 seo, organic search; 8 direct; 9 crm_email, email; 10 aff_net, affiliate network."
+      src_nm: Source name in the source systems.
+      src_typ: "paid, owned, earned, or none."
+      is_actv: False for a source that was set up and never used.
+
+  fct_mkt_dly:
+    description: Ad platform delivery and the platforms' own conversion reporting, loaded daily from each platform's API.
+    grain: one row per day, source, region and load. Days that were reloaded have one row per load; the row with the latest load_ts is the current one.
+    keys: {foreign: {src_cd: dim_src, geo_id: dim_geo}}
+    columns:
+      dt: Delivery date.
+      src_cd: Paid source, 1 to 6.
+      geo_id: Region.
+      cost: Media cost as the platform reports it. Google Ads (src_cd 1 and 2) reports in micros, millionths of a currency unit; every other platform reports in currency units.
+      impr: Impressions.
+      clk: Clicks.
+      pltf_conv: Conversions the platform claims, by its own attribution. Platforms overlap, so the sum across sources exceeds orders.
+      pltf_conv_val: Order value the platform claims for those conversions.
+      load_ts: When the ingestion job loaded the row.
+
+  fct_web_sess:
+    description: Web analytics sessions.
+    grain: one row per day, region and source
+    keys: {foreign: {src_cd: dim_src, geo_id: dim_geo}}
+    columns:
+      dt: Date.
+      geo_id: Region.
+      src_cd: Session source. 0 when analytics recorded no source, mostly visitors who declined cookies.
+      sess_cnt: Sessions.
+
+  eml_sub:
+    description: Email list membership.
+    grain: one row per subscriber
+    keys: {foreign: {cust_id: dim_cust}}
+    columns:
+      cust_id: Account.
+      sub_ts: When they subscribed.
+      unsub_ts: When they unsubscribed. Null while still subscribed.
+
+  eml_cmp:
+    description: Email campaigns sent.
+    grain: one row per campaign
+    columns:
+      cmp_id: Campaign id.
+      snd_dt: Send date.
+      rcpt_cnt: Recipients.
+      open_cnt: Opens.
+      clk_cnt: Clicks.
+
+  mkt_chg_log:
+    description: Planned marketing changes, as the marketing team logged them.
+    grain: one row per change
+    keys: {foreign: {src_cd: dim_src}}
+    columns:
+      chg_dt: Date the change took effect.
+      src_cd: Source changed.
+      geo_scope: ALL, or a comma-separated list of region codes.
+      chg_typ: "BUDG budget change; PAUS pause; LNCH launch; RSUM resume; PRCE price change."
+      old_val: Value before. Daily budget for BUDG, price index for PRCE.
+      new_val: Value after.
+
+  mkt_exp:
+    description: Register of marketing experiments.
+    grain: one row per experiment
+    keys: {foreign: {src_cd: dim_src}}
+    columns:
+      exp_id: Experiment id.
+      exp_design: Design, in words.
+      src_cd: Source tested.
+      trt_geos: Treated regions, comma-separated region codes.
+      ctl_geos: Control regions, comma-separated region codes.
+      start_dt: First day of the treatment.
+      end_dt: Last day of the treatment.
+
+  cal_fsc:
+    description: Fiscal calendar.
+    grain: one row per calendar day
+    columns:
+      cal_dt: Calendar date.
+      fsc_yr: Fiscal year. Named after the calendar year in which it starts.
+      fsc_qtr: Fiscal quarter, 1 to 4.
+      fsc_prd: Fiscal period, 1 to 12. Quarters are 4, 5 and 4 weeks.
+      fsc_wk: Fiscal week of the year, 1 to 52, or 53 in a long year.
+      wk_start_dt: Monday that starts the fiscal week.
+      dow: Day of week, 1 Monday to 7 Sunday.
+
+joins:
+  - ord_hdr.cust_id = dim_cust.cust_id
+  - ord_hdr.geo_id = dim_geo.geo_id
+  - ord_hdr.src_cd = dim_src.src_cd
+  - ord_rfnd.ord_id = ord_hdr.ord_id, zero or more refunds per order; aggregate refunds per order before joining to avoid fan-out
+  - map_geo_terr.geo_id = dim_geo.geo_id, with the date between eff_from inclusive and eff_to exclusive
+  - cal_fsc.cal_dt = CAST(timestamp AS DATE)
+```
+
+</details>
+
+<details>
+<summary><b>Tier 2, business definitions</b> (<code>t2_metrics.yaml</code>, 157 lines)</summary>
+
+```yaml
+## t2_metrics.yaml
+
+# Tier 2: business definitions.
+# How the company turns the tables in tier 1 into the numbers people ask for: conventions, default filters, entities, channel groups and metrics, each with its canonical SQL.
+# When a question uses a word below, it means what this file says, even when another meaning is common elsewhere.
+
+conventions:
+  periods:
+    - A year or a quarter in a business question is fiscal unless the question says calendar. "2025" means fiscal 2025, "Q3 2026" means fiscal 2026 quarter 3. Use cal_fsc.
+    - A fiscal year is named after the calendar year it starts in. Fiscal 2025 runs from 2025-02-03 to 2026-02-01.
+    - A month is a calendar month. "June 2026" means 1 to 30 June 2026.
+    - A week is a fiscal week, Monday to Sunday.
+    - An explicit date range is taken as written, both ends inclusive.
+  dates:
+    - Order metrics, including refunds, are dated by the order date (ord_ts), not by the refund date.
+    - Spend metrics are dated by the delivery date (dt).
+  money:
+    - Every money metric excludes VAT unless its definition says otherwise.
+    - Spend is in currency units. Convert Google Ads cost from micros by dividing by 1,000,000.
+  territory:
+    - An order belongs to the territory its region was in on the order date, from map_geo_terr. dim_geo.terr_cd is only the current territory.
+
+default_filters:
+  valid_order:
+    description: Applies to every order and customer metric. A valid order is a shipped order placed by a shopper.
+    sql: ord_hdr.ord_stat = 'S' AND dim_cust.cust_typ = 'B2C'
+  current_spend:
+    description: Applies to every metric on fct_mkt_dly. Keep the latest load of each day, source and region.
+    sql: QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1
+
+entities:
+  customer: A B2C account with at least one valid order. Accounts with only cancelled or fraud-blocked orders are not customers, and staff and QA accounts never are.
+  new customer: A customer counted in the period of their first valid order. Not frst_ord_flg, which also fires on cancelled and fraud-blocked orders.
+  returning order: A valid order that is not the customer's first valid order.
+  active customer: A customer with at least one valid order in the 365 days ending on the reference date, both ends inclusive.
+  email subscriber: An account subscribed at the reference moment, sub_ts before it and unsub_ts null or after it.
+
+channel_groups:
+  Paid Search: [ggl_brand (1), ggl_nonbrand (2)]
+  Paid Social: [fb_acq (3), fb_rtg (4), tt_paid (5)]
+  Online Video: [yt_paid (6)]
+  Owned: [crm_email (9)]
+  Unpaid: [seo (7), direct (8)]
+  Unattributed: [unattributed (0)]
+  note: Paid channels are sources 1 to 6. Performance channels are the paid channels without brand search, sources 2 to 6; brand search is treated as demand capture, not acquisition.
+
+synonyms:
+  revenue: Net Sales
+  sales: Net Sales
+  turnover: Net Sales
+  orders: Orders, valid orders only
+  customers: customers as defined under entities
+  ROAS: last-click ROAS
+  platform ROAS: pROAS
+  CAC: Blended CAC, unless a channel is named, then Channel CAC
+  spend: Marketing Spend, or the named channel's spend
+  marketing efficiency: MER
+
+metrics:
+
+  merchandise_sales:
+    name: Merchandise Sales
+    description: Value of the goods in valid orders, before refunds, without VAT and shipping.
+    sql: SUM(gross_amt - tax_amt - ship_amt) over valid orders
+
+  net_sales:
+    name: Net Sales
+    description: The company's revenue. Merchandise Sales minus refunds, with refunds taken without VAT and dated by the order they refund. Not rev_amt, which is deprecated and includes shipping.
+    sql: |
+      WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
+      r AS (SELECT ord_id, SUM(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id)
+      SELECT SUM(v.gross_amt - v.tax_amt - v.ship_amt) - COALESCE(SUM(r.rfnd_net), 0)
+      FROM v LEFT JOIN r USING (ord_id)
+      WHERE v.ord_ts >= :start AND v.ord_ts < :end
+
+  gmv:
+    name: GMV
+    description: Everything charged on valid orders, including VAT and shipping, before refunds.
+    sql: SUM(gross_amt) over valid orders
+
+  orders:
+    name: Orders
+    description: Count of valid orders. Refunded orders still count.
+    sql: COUNT(*) over valid orders
+
+  aov:
+    name: AOV, average order value
+    description: Merchandise Sales over Orders. Before refunds, by convention, so that AOV does not move when refunds arrive weeks later.
+    sql: SUM(gross_amt - tax_amt - ship_amt) / COUNT(*) over valid orders
+
+  new_customers:
+    name: New Customers
+    description: Customers whose first valid order falls in the period.
+    sql: |
+      WITH f AS (SELECT o.cust_id, MIN(o.ord_ts) AS first_ts FROM ord_hdr o JOIN dim_cust c USING (cust_id)
+                 WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C' GROUP BY o.cust_id)
+      SELECT COUNT(*) FROM f WHERE first_ts >= :start AND first_ts < :end
+
+  returning_order_share:
+    name: Returning order share
+    description: Returning orders over all valid orders in the period.
+
+  active_customers:
+    name: Active Customers
+    description: Count of active customers on the reference date, as defined under entities.
+
+  marketing_spend:
+    name: Marketing Spend
+    description: Media cost of all paid channels, sources 1 to 6, latest load, in currency units.
+    sql: |
+      SELECT SUM(CASE WHEN src_cd IN (1, 2) THEN cost / 1e6 ELSE cost END) FROM (
+        SELECT * FROM fct_mkt_dly WHERE dt BETWEEN :start AND :end
+        QUALIFY row_number() OVER (PARTITION BY dt, src_cd, geo_id ORDER BY load_ts DESC) = 1)
+
+  performance_spend:
+    name: Performance Spend
+    description: Marketing Spend without brand search, sources 2 to 6.
+
+  channel_net_sales:
+    name: Last-click Net Sales
+    description: Net Sales of the valid orders whose src_cd is the channel or a source in the group.
+
+  roas:
+    name: ROAS
+    description: Last-click Net Sales of a channel or group over its spend, same period. This is the company's ROAS. It is attributed, not incremental.
+
+  proas:
+    name: pROAS, platform ROAS
+    description: The platform's claimed conversion value over the platform's cost, pltf_conv_val over cost, converted to currency units. Platform-reported, overlapping between platforms, not incremental.
+
+  blended_cac:
+    name: Blended CAC
+    description: Performance Spend over New Customers, same period. All new customers count, whatever their source.
+
+  channel_cac:
+    name: Channel CAC
+    description: The channel's spend over the New Customers whose first valid order has that channel as src_cd, same period.
+
+  mer:
+    name: MER, marketing efficiency ratio
+    description: Net Sales over Marketing Spend, same period. Brand search is included.
+
+  unattributed_share:
+    name: Unattributed share
+    description: Share of valid orders with src_cd 0.
+
+  cpc:
+    name: CPC
+    description: Spend over clicks, from fct_mkt_dly.
+
+  ctr:
+    name: CTR
+    description: Clicks over impressions, from fct_mkt_dly.
+
+  cpm:
+    name: CPM
+    description: Spend over impressions, times 1,000.
+```
+
+</details>
+
+<details>
+<summary><b>Tier 3, team knowledge</b> (<code>t3_knowledge.md</code>, 49 lines)</summary>
+
+```markdown
+## t3_knowledge.md
+
+# Tier 3: what the team knows
+
+What the analysts and marketers carry in their heads: incidents, reporting rules, history and the limits of the data. None of it can be read from the tables.
+
+## Reporting rules
+
+Incident days are left out of official channel figures. When an incident below makes a series unreliable, the official figure for any period containing it is computed without the incident days, in both numerator and denominator. A tracking incident on an ad platform removes those days from that platform's pROAS, platform conversions and CPA. A site tag incident removes those days from every last-click figure: last-click Net Sales, ROAS, Channel CAC and the unattributed share, with spend for the same days removed too. Company totals such as Net Sales, Orders and Marketing Spend keep every day, because orders and spend were recorded correctly.
+
+Attributed figures are not compared across the consent change of 4 May 2026. A fall in last-click or platform numbers that starts that week is a measurement change, not a performance change.
+
+ROAS and pROAS are attributed figures. Nobody in the company uses them as incremental returns, and a question about incremental return, lift or what a channel caused cannot be answered from the warehouse alone. Incremental figures come from experiments in mkt_exp or from the marketing mix model.
+
+## Incidents
+
+Meta pixel outage, 12 to 15 May 2025. Meta's conversion tracking recorded about 15 percent of conversions for both Meta prospecting and Meta retargeting. Orders and spend were unaffected. It was a measurement incident, not a performance drop.
+
+Site analytics tag outage, 22 to 24 July 2025. The site tag recorded about 10 percent of sessions and attributions, so sessions fell and most orders came through with src_cd 0. Orders themselves were unaffected.
+
+Google generic search budget cap, 3 to 11 November 2025. The account hit its budget cap and delivered about 55 percent of planned spend. Nobody planned it, so it is not in mkt_chg_log.
+
+Competitor entry in Google generic search, from 19 January 2026. A competitor entered the generic search auction and cost per click rose about 60 percent and stayed there. Spend did not change, so clicks and conversions fell. It is permanent, not a blip, and it was a market change, not one of ours.
+
+Consent change, from 4 May 2026. The cookie consent rate fell from about 85 percent to about 60 percent. Last-click attribution lost signal and the unattributed share of orders rose. Platforms began adding modelled conversions to make up for the lost tracking. No channel's real effect changed.
+
+Spend reload, 30 March to 12 April 2026. The first load of those days was preliminary. The platforms were reloaded on 20 April 2026 and both loads are in fct_mkt_dly.
+
+## Promotions and pricing
+
+Spring promotion, 9 to 18 March 2026. Site-wide, so demand rose across every channel at once and every platform reported better results. No channel caused it.
+
+Q4 price premium, from 1 October to 1 January each year, on every channel. Logged as PRCE rows in mkt_chg_log.
+
+## Experiments
+
+Meta prospecting geo holdout, 29 June to 23 August 2026. Meta prospecting was paused in 10 randomly chosen treated regions and the spend was not moved elsewhere. Its result, not ROAS, is the company's estimate of what Meta prospecting causes.
+
+Brand search pause, 5 October to 29 November 2026. Brand search was paused in one whole sales territory, the one whose territory manager volunteered. It was not randomised, and that territory had been growing faster than the rest, so a simple before and after comparison overstates what brand search lost.
+
+## History
+
+The 2026 replatforming went live in January 2026. rev_amt was deprecated with it, and the old "revenue" reports that used it included shipping.
+
+QA has run load tests against production since 5 January 2026, with QA accounts placing real-looking orders in region R01. Staff buy through EMP accounts at a discount. Neither is a customer.
+
+The sales territories were reorganised on 2 February 2026, at the start of fiscal 2026, and four regions changed territory. Territory figures before that date use the old territories.
+
+The affiliate source, aff_net, was set up for a programme that never launched.
+```
+
+</details>
+
 A run ends as `submitted`, `no_submit` (the model ended its turn without submitting), `tool_limit`, `max_tokens`, `refusal` or `error`.
 
 ## 5. Evaluation strategy
