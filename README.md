@@ -967,12 +967,12 @@ The design is a controlled comparison: the tools, the loop, the limits, the prom
 
 - Confidently wrong answers (a wrong non-null value) are counted apart from declined answers (null), since an agent that declines is safer than one that is confidently wrong.
 
-  Two ways to miss `q01`. The first is the value submitted at tiers 0 and 1, the second is an illustration, since no run declined a number or date question:
+  Two ways to miss `q01`. The first is a real run at tier 1 (`46ab26d4`), the second is an illustration, since no run declined a number or date question:
 
-  ```text
-  submit_answer(value=146404, explanation="...")                              -> wrong (confidently)
-  submit_answer(value=null, explanation="Order statuses are not documented")  -> declined
-  ```
+  | Submitted value | Explanation | Graded as |
+  |:---:|:---:|:---:|
+  | `146404` | "Counted all rows in ord_hdr table where the order timestamp (ord_ts) fell in June 2026. This includes all order attempts regardless of status (shipped, cancelled, or fraud-blocked)." | Confidently wrong |
+  | `null` | "Order statuses are not documented" | Declined |
 
 - Cost is measured per run and per correct answer from the token counts of every model response.
 
