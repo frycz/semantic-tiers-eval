@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse traps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1320;--panel:#151d2e;--line:#2a3550}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+.band{max-width:700px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,16px)}
+.wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="wrap">
+<svg id="svg" viewBox="226 362 552 178" role="img" aria-label="Animated diagram: a data warehouse of 14 tables, with eight traps appearing around it">
+<g id="ph" fill="none" stroke="#3a4766" stroke-width="1.5" stroke-dasharray="6 5"></g>
+<g id="wh">
+<path d="M420,400v90a80,14 0 0 0 160,0v-90" fill="#1b2540" stroke="#2a3550"/>
+<ellipse cx="500" cy="400" rx="80" ry="14" fill="#233054" stroke="#2a3550"/>
+<text x="500" y="444" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf6">Warehouse</text>
+<text x="500" y="464" text-anchor="middle" font-size="12" fill="#8f9bb3">14 tables, raw SQL</text>
+</g>
+<text x="246" y="392" font-size="12" fill="#8f9bb3">Traps</text>
+<g id="traps"></g>
+</svg>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e};
+
+const C={warn:'#ffa24c',warnText:'#ffcf9e',chip:'#1b2540'};
+
+const traps=['Source codes','Cost in micros','Staff and QA orders','Cancelled and fraud','VAT, shipping, refunds','Reloaded spend days','Fiscal quarters','Incident days'];
+const chips=traps.map((n,i)=>{const x=i<4?246:598,y=402+(i%4)*30,g=el('g',{});
+g.append(el('rect',{x,y,width:160,height:24,rx:12,fill:C.chip,stroke:C.warn}),el('text',{x:x+24,y:y+16,'font-size':12,fill:C.warnText},n),el('circle',{cx:x+13,cy:y+12,r:4,fill:C.warn}));
+$('#traps').append(g);$('#ph').append(el('rect',{x,y,width:160,height:24,rx:12}));return g});
+
+// With reduced motion, the warehouse and all traps stay on screen without animation.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+gsap.set(chips,{opacity:0});
+gsap.timeline({repeat:-1})
+.set('#svg',{opacity:1})
+.to(chips,{opacity:1,duration:.3,stagger:.25},'+=.3')
+.to('#svg',{opacity:0,duration:.3},'+=2.5');
+}
+}
+</script>
+</body>
+</html>
