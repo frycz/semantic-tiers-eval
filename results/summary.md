@@ -1178,12 +1178,75 @@ The planned next steps are in `next-steps.md`: a stronger or newer model at tier
 
 ## 11. Reproduction
 
+Only `ask` and `batch` call the Anthropic API and cost money. Everything else is free, including re-grading the logged runs. Each command has its own `--help`.
+
+### 11.1 Setup
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
 ```sh
+git clone https://github.com/frycz/semantic-tiers-eval.git
+cd semantic-tiers-eval
 uv sync
-uv run ste fetch-data
-uv run ste batch --tiers 0-3 --repeats 3      # needs ANTHROPIC_API_KEY, about $10
-uv run ste summary -f                         # graded results, no model calls
-uv run ste export                             # results/results.json, no model calls
+uv run ste fetch-data          # the warehouse, about 100 MB, checked against data/warehouse.sha256
 ```
 
-The run logs of this experiment are in `logs/experiments.jsonl` and are the primary record of the results.
+To ask questions or run a batch, also create `.env`, which `ste` loads itself:
+
+```sh
+cp .env.example .env           # then set ANTHROPIC_API_KEY, and ANTHROPIC_MODEL if not claude-haiku-4-5
+```
+
+### 11.2 Check the published results
+
+These commands read the runs in `logs/experiments.jsonl`, the primary record of the results, and need no API key:
+
+```sh
+uv run ste questions                           # the questions, one per line, without answers
+uv run ste questions q05 q22                   # with their type, the tier they need and their traps
+uv run ste summary                             # accuracy and cost by tier, kind, trap and question
+uv run ste summary -f                          # also every wrong run and every rubric run
+uv run ste summary -f --question q05           # one question
+uv run ste export                              # writes results/results.json
+uv run --group charts python scripts/charts.py # draws the charts from results/results.json
+```
+
+The logs can also be queried directly with the DuckDB command line:
+
+```sh
+duckdb -c "select tier, count(*) as runs, round(sum(totals.cost_usd), 2) as cost_usd from read_json_auto('logs/experiments.jsonl') group by tier order by tier"
+```
+
+### 11.3 Ask one question
+
+```sh
+uv run ste ask q05 --tier 1                    # a listed question, with the full trace
+uv run ste ask "How many customers bought?"    # any other question, at tier 3 by default
+uv run ste ask q05 --tier 1 -y -s              # no confirmation, only the answer
+```
+
+A question that is not on the list goes to `logs/adhoc.jsonl` and is not graded.
+
+### 11.4 Run the experiment again
+
+The full experiment is 432 runs and cost about $10. A separate log folder keeps the new runs apart from the published ones:
+
+```sh
+uv run ste batch c01 q05 --tiers 0-3 --repeats 1 --log-dir logs-trial          # a small trial: 8 runs
+uv run ste batch --tiers 0-3 --repeats 3 --max-cost 15 --log-dir logs-rerun    # every question at every tier, 3 times
+uv run ste summary -f --log-dir logs-rerun
+uv run ste export --log-dir logs-rerun --out logs-rerun/results.json
+```
+
+- `batch` prints the plan and asks before it starts. `--max-cost` stops it once that much is spent, and it also stops after 3 failed runs in a row.
+- It refuses to start while the repo has uncommitted changes, so that every run maps to a commit. The log folder does not count, and `--allow-dirty` overrides the check.
+- New rubric runs stay ungraded until they are graded by hand, in a file like `results/rubric_grades.yaml` passed with `--grades`.
+- The model is not deterministic, so a new batch gives slightly different numbers.
+
+### 11.5 Tests
+
+The tests run offline, with a scripted model and a small DuckDB file:
+
+```sh
+uv run pytest
+```
