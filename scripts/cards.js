@@ -136,18 +136,19 @@ function titleCard(total) {
 
 function closingCard(n, total) {
   const t = results.tiers, r = results.rubric_tiers;
+  const below = ["0", "1", "2"].map((k) => r[k].correct);
   const lines = [
     ["Schema only", `${pct(t["0"].accuracy)} correct. Most wrong answers are confident numbers.`],
     ["+ Dictionary", `${pct(t["1"].accuracy)}. Knowing what a column holds is not knowing how the business counts.`],
     ["+ Definitions", `${pct(t["2"].accuracy)}. The largest step by far.`],
-    ["+ Team knowledge", `${pct(t["3"].accuracy)}, and the only tier that gets reporting rules and incidents right.`],
+    ["+ Team knowledge", `${pct(t["3"].accuracy)}, and the only tier that gets reporting rules right.`],
   ].map(([a, b]) => `<div class="row" style="grid-template-columns: 300px 1fr"><div class="tier"><b>${a}</b></div><div style="font-size:30px;line-height:1.4">${esc(b)}</div></div>`).join("");
   return page(`
     <div class="kicker">${n} / ${total}</div>
     <h1>What each tier of documentation gives the agent</h1>
     <div class="rows">${lines}</div>
-    <div class="takeaway" style="margin-top:56px">On questions that need an explanation, definitions without the team's knowledge do not help:
-      ${pct(r["1"].accuracy)} correct at tier 1, ${pct(r["2"].accuracy)} at tier 2, ${pct(r["3"].accuracy)} at tier 3.</div>
+    <div class="takeaway" style="margin-top:56px">On questions that need an explanation, only team knowledge makes a clear difference:
+      ${Math.min(...below)} to ${Math.max(...below)} of ${r["3"].graded} runs correct without it, ${r["3"].correct} with it.</div>
     <div class="foot">Synthetic warehouse, one model, 3 runs per question and tier. Answers graded against an answer key computed from reference SQL.</div>`);
 }
 

@@ -4,14 +4,14 @@ Draft. The numbers below come from `results/results.json` (`uv run ste export`).
 
 ## Summary
 
-An agent answering business questions with raw SQL gets most of them wrong from the schema alone, and a data dictionary barely helps. Business definitions are what change the result, and the team's knowledge adds the rest.
+In this experiment, with one model on one synthetic warehouse, an agent answering business questions with raw SQL gets most of them wrong from the schema alone, and a data dictionary barely helps. Business definitions are what change the result, and the team's knowledge adds the rest.
 
 - With the schema only (tier 0), the agent answers 23% of the automatically graded questions correctly. With the full semantic layer (tier 3) it answers 87%.
 - The data dictionary (tier 1) adds 2 points, within noise. It fixes questions that hinge on what a column holds, such as Google cost stored in micros, but not those that hinge on how the business counts, such as leaving out staff accounts and cancelled orders.
 - Business definitions (tier 2) add 48 points, the largest step by far.
-- Team knowledge (tier 3) adds 14 more, and is the only tier that answers the questions governed by a reporting rule (0 of 6 correct below tier 3, 6 of 6 at tier 3).
-- Wrong answers are confident: the agent never declined a question it could not answer correctly. Confidently wrong answers fall from 66 of 87 runs at tier 0 to 10 at tier 3.
-- On the questions whose right answer is an explanation, such as recognising a tracking outage, tier 2 is the worst tier: 1 correct run of 21, against 3 at tiers 0 and 1 and 13 at tier 3. Business definitions without the team's knowledge make the agent confident in the wrong story.
+- Team knowledge (tier 3) adds 14 more, half of them from two questions written to need it, and is the only tier that answers the questions governed by a reporting rule (0 of 6 correct below tier 3, 6 of 6 at tier 3).
+- Wrong answers are confident: on the automatically graded questions the agent never declined, even when a definition it needed was missing. Confidently wrong answers fall from 66 of 87 runs at tier 0 to 10 at tier 3.
+- On the questions whose right answer is an explanation, such as recognising a tracking outage, only team knowledge makes a clear difference: 3, 3 and 1 correct runs of 21 at tiers 0 to 2, and 13 at tier 3. The differences among tiers 0 to 2 are too small to interpret.
 - More documentation makes a correct answer cheaper: $0.083 at tier 0 and $0.012 at tier 3. Most of that comes from accuracy and fewer queries. Part of it comes from prompt caching: the prompts of tiers 0 and 1 are below the model's minimum cacheable length, so they pay the full input price on every call.
 
 ## Setup
@@ -61,7 +61,7 @@ By kind of question:
 
 ## Where each tier helps
 
-The trap grid shows which kind of knowledge each tier carries.
+The trap grid groups the traps by the tier that documents them. Most questions hold several traps, so it shows how the questions with a trap did, not which trap caused a wrong answer.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/traps-dark.svg">
@@ -91,19 +91,19 @@ The practical point: a short prompt can cost more than a longer one that clears 
 
 ## Failures worth knowing
 
-The agent never declines. Its system prompt says to submit null when the data cannot support an answer, and across 348 graded runs on number and date questions it did so 0 times. Every wrong answer is a confident number.
+The agent never declines. Its system prompt says to submit null when the data cannot support an answer, and across 348 graded runs on number and date questions it did so 0 times. Every wrong submitted answer is a confident value. All of these questions have an answer, so this does not test whether the agent declines an unanswerable one.
 
 Answers written as chat. In 4 runs on automatically graded questions the agent ended its turn with an answer in text instead of calling `submit_answer`; in 3 of them the answer in the text was right. Both runs behind the controls' dip at tier 2 are of this kind: they found the right total population and wrote it as text. On the rubric questions the pattern grows with the tier: 1, 4, 4 and 7 of 21 runs at tiers 0 to 3 end without submitting. At tier 3 the agent often finds the documented incident, quotes it in a reply and stops. These runs count as wrong.
 
-A boundary mistake at every tier. "How many people were subscribed at the end of 31 December 2025?" (`c06`) is wrong in 6 of 12 runs, at every tier alike: the agent filters `sub_ts <= '2025-12-31'`, which ends at the first moment of the day and drops that day's subscriptions (161,970 instead of 162,348). No tier documents this, and it is not a semantic question.
+The last day of a period is dropped. "How many people were subscribed at the end of 31 December 2025?" (`c06`) is wrong in 1, 1, 2 and 2 of 3 runs at tiers 0 to 3: the agent filters `sub_ts <= '2025-12-31'`, which ends at the first moment of the day and drops that day's subscriptions (161,970 instead of 162,348). No tier documents this, and it is not a semantic question. The same mistake hits `q03`, `q04`, `q13`, `q17` and `q20`, and explains 14 of the 31 confidently wrong answers at tiers 2 and 3.
 
-One question no tier answers. The CAC of Google generic search in Q2 2026 (`q17`) is wrong in all 12 runs. Channel CAC is defined as channel spend over the new customers whose first valid order the channel last-clicked. Even with that definition in the prompt, the agent does not reproduce it: it answers 102.12 at tier 1, 58.92 at tier 2 and between 56 and 101 at tier 3, against 99.37.
+One question no tier answers. The CAC of Google generic search in Q2 2026 (`q17`) is wrong in all 12 runs. Channel CAC is defined as channel spend over the new customers whose first valid order the channel last-clicked. The agent answers 102.12 at tier 1, 58.92 at tier 2 and between 56 and 101 at tier 3, against 99.37. In 4 of the 6 runs at tiers 2 and 3 it keeps only the channel's orders first and then takes each customer's first order among them, so customers who had already bought through another channel count as new.
 
-Close misses. Some wrong answers at tiers 2 and 3 differ from the answer key by less than 1%, such as 17.57 instead of 17.52 for blended CAC in 2025 (`q13`). The tolerance is strict on purpose: the traps move answers by a few percent too.
+Close misses. Some wrong answers at tiers 2 and 3 differ from the answer key by less than 1%, such as 17.57 instead of 17.52 for blended CAC in 2025 (`q13`), which is the last-day mistake again. The tolerance is strict on purpose: the traps move answers by a few percent too.
 
 ## Rubric questions
 
-Seven questions, `r01` to `r07`, where the right answer is an explanation or a refusal: a Meta pixel outage, a site-wide promotion, a cookie consent change, a Google budget cap, an incremental ROAS the warehouse cannot measure, a competitor entering the search auction, and a site analytics outage. Each run is graded correct when its explanation names the cause and reaches the right conclusion without saying anything the question's rubric rules out, partial when it points the right way but the cause is missing, wrong or one guess among several, and wrong otherwise. Partial counts as not correct, and a run that ended without submitting is wrong.
+Seven questions, `r01` to `r07`, where the right answer is an explanation or a refusal: a Meta pixel outage, a site-wide promotion, a cookie consent change, a Google budget cap, an incremental ROAS, a competitor entering the search auction, and a site analytics outage. Each run is graded correct when its explanation names the cause and reaches the right conclusion without saying anything the question's rubric rules out, partial when it points the right way but the cause is missing, wrong or one guess among several, and wrong otherwise. Partial counts as not correct, and a run that ended without submitting is wrong.
 
 Correct runs, of 21 per tier:
 
@@ -112,14 +112,15 @@ Correct runs, of 21 per tier:
 - Tier 2: 1 (5%, 0% to 14%), with 4 partial.
 - Tier 3: 13 (62%, 29% to 90%), with none partial.
 
-Tier 2 is the worst tier on these questions. Without definitions the agent often suspects a tracking problem: at tiers 0 and 1 it calls the analytics outage (`r07`) a tracking failure in 4 of 5 submitted runs, and the Meta pixel outage (`r01`) in 2 of 5. With definitions it trusts the metrics: all 3 tier 2 runs on `r01` read the fall in platform conversions as a real performance drop or deny it, and 2 of 3 on the consent change (`r03`) say paid media is underperforming. Confidently wrong rubric runs go from 9 and 8 at tiers 0 and 1 to 12 at tier 2, and 1 at tier 3.
+The differences among tiers 0 to 2 are too small to interpret, and they depend on runs that never submitted. All three tier 2 runs of the analytics outage (`r07`) explained it correctly in chat without calling `submit_answer`. Counting every correct chat answer, graded in `results/rubric_chat_grades.yaml`, gives 3, 5, 4 and 19 of 21 at tiers 0 to 3.
 
-At tier 3 the knowledge is there and the problem is submitting it: 13 of the 14 submitted runs are correct, and the other 7 runs ended without calling `submit_answer`, often after quoting the documented incident in a reply. The analytics outage (`r07`) is never submitted at tiers 2 and 3, and the budget cap (`r04`) is never submitted at tier 3 and never found below it, so no run answers it.
+At tier 3 the knowledge is there and the problem is submitting it: 13 of the 14 submitted runs are correct, and the other 7 runs ended without calling `submit_answer`, often after quoting the documented incident in a reply. 6 of those replies are correct: all three runs of the budget cap (`r04`) and all three of the analytics outage (`r07`).
 
-The incremental ROAS (`r05`) shows what the agent does with an experiment table and no warning: 9 of the 12 runs compute an "incremental ROAS" from the Meta geo holdout with improvised methods, and get values from 0.75 to 15.92. One of them is at tier 3, whose documentation says the warehouse cannot answer the question.
+The rubric of the incremental ROAS (`r05`) is disputed. It expects the agent to say that the warehouse cannot measure incrementality, as tier 3 also says, but the warehouse holds a randomised geo holdout from which an estimate can be computed: a simple difference-in-differences gives about 1.3, without a confidence interval. 9 of the 12 runs computed a figure from the holdout, from 0.75 to 15.92, and were graded wrong. Without `r05`, the correct runs are 3, 3, 0 and 11 of 18 at tiers 0 to 3.
 
 ## Limitations
 
+- The same author designed the traps, the documentation, the questions and the answer key, and tier 2 contains SQL close to some of the reference queries. The results measure whether the agent applies documented rules, not how much a typical company's documentation would help.
 - One model, Haiku 4.5, at the default temperature. A stronger model may need less documentation, or use it better.
 - One synthetic warehouse, built with traps chosen so that the schema does not reveal them. Real warehouses have other traps, and documentation of uneven quality.
 - 29 automatically graded questions with 3 runs each. The intervals are wide, and per-question results at one tier rest on 3 runs.

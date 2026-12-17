@@ -40,11 +40,11 @@ What they show:
 
 - **Business definitions help the most** (+48 points). They turn descriptions of columns into rules the agent applies.
 - **A data dictionary alone barely helps** (+2 points, within noise).
-- **Only team knowledge answers questions about incidents and reporting rules** (+14 points). No table records it.
+- **Team knowledge adds another 14 points**, half of them from the two reporting-rule questions, which the agent got right only with it. No table records this knowledge.
 - **More documentation makes a correct answer cheaper**, through higher accuracy, fewer queries and prompt caching.
 - **Wrong answers are confident.** On these 29 questions the agent never declined to answer, and nearly every mistake was a wrong number submitted as if it were right.
 
-This is one model on one synthetic warehouse. The [limitations](results/summary.md#8-limitations) are in the summary.
+This is one model on one synthetic warehouse, and the same author wrote the traps, the documentation, the questions and the answer key. The results show whether the agent applies documented rules, not how much a typical company's documentation would help. The [limitations](results/summary.md#8-limitations) are in the summary.
 
 ## Quick start
 
@@ -63,7 +63,7 @@ cp .env.example .env           # then set ANTHROPIC_API_KEY
 uv run ste ask q05 --tier 1    # one question at one tier, with the full trace
 ```
 
-All commands, including how to run the whole experiment again, are under [Reproduction](results/summary.md#10-reproduction).
+All commands, including how to run the whole experiment again, are under [Reproduction](results/summary.md#11-reproduction).
 
 ## More
 

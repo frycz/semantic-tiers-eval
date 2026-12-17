@@ -6,9 +6,10 @@ theme: <name>.svg and <name>-dark.svg.
 - accuracy_cost: accuracy by tier with 95% intervals, and cost per correct answer, with what tiers 0 and 1 would cost had
   their prompts been cached. That estimate reads logs/experiments.jsonl.
 - kinds: accuracy by kind of question and tier.
-- traps: correct runs by trap and tier, grouped by the tier that first gets the trap right.
+- traps: correct runs of the questions that hold each trap, by tier, grouped by the tier that documents the trap.
 - behaviour: confidently wrong answers by tier, with the part that fell into the question's trap.
-- rubric: how the runs of the rubric questions were graded, by tier.
+- rubric: how the runs of the rubric questions were graded, by tier. Runs that ended without submitting are split by
+  results/rubric_chat_grades.yaml into those that wrote a correct answer in chat and the rest.
 - questions: correct runs by question and tier, grouped by the tier the question needs.
 """
 
@@ -17,6 +18,7 @@ from pathlib import Path
 from textwrap import shorten
 
 import matplotlib
+import yaml
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -24,6 +26,7 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results" / "results.json"
+CHAT_GRADES = ROOT / "results" / "rubric_chat_grades.yaml"
 LOGS = ROOT / "logs" / "experiments.jsonl"
 OUT = ROOT / "results" / "charts"
 TIERS = ["0", "1", "2", "3"]
@@ -38,13 +41,34 @@ QUESTION_TOKENS = 60  # roughly the question's share of the first call's input, 
 # with the share above which a cell's text turns light.
 THEMES = {
     "light": dict(SURFACE="#ffffff", TEXT="#191919", TEXT_2="#666666", GRID="#e6e6e6", BLUE="#257de0",
-                  ORANGE="#f47230", ORANGE_2="#fbcdb0", ON_BAR="#ffffff", RAMP_TEXT_AT=0.55,
+                  ORANGE="#f47230", ORANGE_2="#fbcdb0", CHAT="#bfe3c6", ON_BAR="#ffffff", RAMP_TEXT_AT=0.55,
                   RAMP=["#f4f8fd", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]),
     "dark": dict(SURFACE="#191919", TEXT="#efefef", TEXT_2="#9c9c9c", GRID="#333333", BLUE="#338ced",
-                 ORANGE="#e76624", ORANGE_2="#7d3c1b", ON_BAR="#ffffff", RAMP_TEXT_AT=0.0,
+                 ORANGE="#e76624", ORANGE_2="#7d3c1b", CHAT="#2c5c38", ON_BAR="#ffffff", RAMP_TEXT_AT=0.0,
                  RAMP=["#24272c", "#162d4d", "#0f3d7a", "#0f4a96", "#1757ac", "#1b64be", "#2370cd", "#338ced"]),
 }
 SUFFIX = ""
+
+# The tier that documents each trap, as in section 1.2 of results/summary.md. A trap missing here stops the script.
+DOCUMENTED = {
+    1: ["source codes", "Google cost in micros", "legacy rev_amt column", "frst_ord_flg counts cancelled orders",
+        "src_cd 0 means unattributed", "reloaded days kept twice"],
+    2: ["cancelled and fraud orders", "staff and QA accounts", "accounts with only a failed checkout", "VAT", "shipping",
+        "refunds", "fiscal year", "fiscal quarter", "fiscal weeks", "territory as of the order date", "channel groups",
+        "revenue means net sales", "AOV is before refunds", "MER definition", "ROAS definition", "platform ROAS definition",
+        "blended CAC uses performance spend without brand search",
+        "channel CAC is channel spend over new customers whose first valid order it last-clicked",
+        "new customer definition", "active customer definition", "returning means not the first valid order"],
+    3: ["incident days are excluded from the official figure", "a tracking incident read as a performance change",
+        "a tracking incident read as a traffic change", "a site-wide promotion credited to the channels that reported it",
+        "an attribution change read as a performance change", "an unlogged incident searched for in the change log",
+        "a market change searched for in our own changes", "answering with an attributed ROAS as if it were incremental"],
+}
+# Two names in questions.yaml for one definition: their runs are counted together.
+SAME_TRAP = {"ROAS means last-click net sales over spend": "ROAS definition",
+             "platform ROAS means the platform's reported value over spend": "platform ROAS definition"}
+# The second half of q11's ROAS trap, which YAML splits at the comma. Its runs are already counted in "ROAS definition".
+SPLIT_REST = "not the platform's number"
 
 
 def set_theme(name):
@@ -111,7 +135,8 @@ def accuracy_cost(results):
         lo = [acc[i] - data[t]["accuracy_ci95"][0] * 100 for i, t in enumerate(TIERS)]
         hi = [data[t]["accuracy_ci95"][1] * 100 - acc[i] for i, t in enumerate(TIERS)]
         xs = [i + dodge for i in x]
-        left.errorbar(xs, acc, yerr=[lo, hi], color=color, linewidth=2, marker="o", markersize=8,
+        # 7 explanation questions are too few to read a trend from, so their points are not joined
+        left.errorbar(xs, acc, yerr=[lo, hi], color=color, linewidth=2 if data is tiers else 0, marker="o", markersize=8,
                       markeredgecolor=SURFACE, markeredgewidth=2, elinewidth=1.2, capsize=0, alpha=1, label=label)
         for i, v in enumerate(acc):
             dx, dy, ha = offsets[color][i]
@@ -120,7 +145,7 @@ def accuracy_cost(results):
     left.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
     left.set_xticks(list(x), TIER_TICKS, fontsize=9.5)
     left.set_xlim(-0.6, 3.55)
-    left.set_ylim(-6, 100)
+    left.set_ylim(-6, 122)
     left.set_title("Correct answers", loc="left", fontsize=13, fontweight="bold", pad=34)
     left.text(0, 1.04, "Share of runs correct, with 95% intervals", transform=left.transAxes, color=TEXT_2, fontsize=10)
     left.legend(loc="upper left", frameon=False, fontsize=9.5, handlelength=1.6)
@@ -146,44 +171,45 @@ def accuracy_cost(results):
     recessive(right)
 
     s = results["setup"]
-    fig.text(0.125, -0.1, f"{s['runs']} runs of {', '.join(s['models'])}, each question 3 times per tier. "
+    fig.text(0.125, -0.12, f"{s['runs']} runs of {', '.join(s['models'])}, each question 3 times per tier. "
+             "A run that ended without submitting an answer counts as wrong.\n"
              "The prompts of tiers 0 and 1 are below the model's minimum cacheable length.",
              color=TEXT_2, fontsize=9)
     save(fig, "accuracy_cost")
 
 
 def traps(results):
-    by_trap = results["by_trap"]
     rubric_traps = {t for q in results["questions"] if q["id"].startswith("r") for t in q["traps"]}
+    cells = {}
+    for trap, by_tier in results["by_trap"].items():
+        if trap == SPLIT_REST:
+            continue
+        cell = cells.setdefault(SAME_TRAP.get(trap, trap), {t: {"correct": 0, "graded": 0} for t in TIERS})
+        for t in TIERS:
+            for k in cell[t]:
+                cell[t][k] += by_tier[t][k]
+    listed = [t for traps in DOCUMENTED.values() for t in traps]
+    if sorted(listed) != sorted(cells):
+        raise SystemExit(f"DOCUMENTED does not match the traps in results.json: {sorted(set(listed) ^ set(cells))}")
 
-    def acc(trap, t):
-        c = by_trap[trap][t]
-        return c["correct"] / c["graded"] if c["graded"] else 0.0
-
-    def fixed_by(trap):
-        return next((i for i, t in enumerate(TIERS) if acc(trap, t) >= 0.75), 4)
-
-    groups = [(0, "Right from the schema"), (1, "Fixed by the dictionary (tier 1)"),
-              (2, "Fixed by the definitions (tier 2)"), (3, "Fixed only by team knowledge (tier 3)"),
-              (4, "Not fixed by any tier")]
     rows = []  # (label, trap or None)
-    for g, title in groups:
-        members = sorted((t for t in by_trap if fixed_by(t) == g), key=lambda t: (t in rubric_traps, t.lower()))
-        if members:
-            rows.append((title, None))
-            rows.extend((t + (" *" if t in rubric_traps else ""), t) for t in members)
+    for tier, title in ((1, "Documented in the dictionary (tier 1)"), (2, "Documented in the definitions (tier 2)"),
+                        (3, "Documented in team knowledge (tier 3)")):
+        rows.append((title, None))
+        members = sorted(DOCUMENTED[tier], key=lambda t: (t in rubric_traps, t.lower()))
+        rows.extend((t + (" *" if t in rubric_traps else ""), t) for t in members)
 
-    heatmap("traps", rows, by_trap, "Which tier fixes which trap",
-            "Correct runs of the questions that hold each trap. A question with several traps counts for each of them.",
-            "A trap counts as fixed at the first tier where at least 75% of its runs are correct. "
-            "* a question with an explanation answer.")
+    heatmap("traps", rows, cells, "Accuracy on the questions that hold each trap",
+            "Correct runs by tier, grouped by the tier that documents the trap.",
+            "A question with several traps counts for each of them, so a wrong run does not show which trap caused it.\n"
+            "* a question with an explanation answer, where a run that ended without submitting counts as wrong.")
 
 
 def heatmap(name, rows, cells, title, subtitle, note):
     """One row per (label, key), one column per tier, each cell correct/graded from cells[key][tier]. A row without a key
     is a group title."""
     cmap = LinearSegmentedColormap.from_list("blue", RAMP)
-    row_h, top, bottom, label_w, grid_w = 0.3, 1.25, 0.6, 4.6, 5.0
+    row_h, top, bottom, label_w, grid_w = 0.3, 1.25, 0.75, 4.6, 5.0
     height = row_h * len(rows) + top + bottom
     width = label_w + grid_w + 0.2
     fig = plt.figure(figsize=(width, height))
@@ -224,7 +250,9 @@ def questions(results):
                 rows.append((f"{shorten(q['question'], 62, placeholder='…')}  {q['id']}", q["id"]))
     heatmap("questions", rows, {q["id"]: q["tiers"] for q in results["questions"]}, "Correct runs by question",
             "Each question ran 3 times per tier, grouped by the lowest tier that holds everything it needs.",
-            "Questions r01 to r07 ask for an explanation and were graded against a rubric.")
+            "Questions r01 to r07 ask for an explanation and were graded against a rubric. A run that ended without submitting "
+            "counts as wrong.\nAt tier 3 all runs of r04 and r07 named the right cause in chat without submitting it. The "
+            "rubric of r05 is disputed, see section 6.4 of the summary.")
 
 
 def kinds(results):
@@ -241,8 +269,11 @@ def kinds(results):
         ax.set_ylim(0, 110)
         ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
         ax.set_title(title, loc="left", fontsize=13, fontweight="bold", pad=28)
-        ax.text(0, 1.04, f"{needs}, {cells[0]['graded']} runs per tier", transform=ax.transAxes, color=TEXT_2, fontsize=10)
+        n = sum(q["kind"] == kind for q in results["questions"])
+        ax.text(0, 1.04, f"{needs}, {n} questions, {cells[0]['graded']} runs per tier", transform=ax.transAxes, color=TEXT_2, fontsize=10)
         recessive(ax)
+    fig.text(0.125, -0.06, "A run that ended without submitting an answer counts as wrong. At tier 2 that is 2 of the 4 "
+             "controls counted as wrong: both gave the right number in chat.", color=TEXT_2, fontsize=9)
     save(fig, "kinds")
 
 
@@ -278,12 +309,25 @@ def behaviour(results):
             "Confidently wrong answers", f"Runs that submitted a wrong value, of {tiers['0']['graded']} per tier", total="wrong")
 
 
+def correct_in_chat(results):
+    """Per tier, the rubric runs that wrote a correct answer in chat and never submitted it. Every unsubmitted rubric run
+    must have a grade in rubric_chat_grades.yaml."""
+    grades = yaml.safe_load(CHAT_GRADES.read_text())
+    runs = {r["run_id"][:8]: t for q in results["questions"] if q["id"].startswith("r") for t in TIERS
+            for r in q["tiers"][t]["runs"] if r["result"] == "not_submitted"}
+    if runs.keys() != grades.keys():
+        raise SystemExit(f"{CHAT_GRADES.name} does not match the unsubmitted runs: {sorted(runs.keys() ^ grades.keys())}")
+    return [sum(runs[r] == t and g == "correct" for r, g in grades.items()) for t in TIERS]
+
+
 def rubric(results):
     tiers = results["rubric_tiers"]
     count = lambda key: [tiers[t]["rubric"][key] for t in TIERS]
+    chat = correct_in_chat(results)
     stacked("rubric", [("Correct", count("correct"), BLUE, ON_BAR), ("Partial", count("partial"), RAMP[2], TEXT),
                        ("Wrong", count("wrong"), ORANGE, ON_BAR),
-                       ("Nothing submitted", [tiers[t]["not_submitted"] for t in TIERS], GRID, TEXT)],
+                       ("Not submitted, other", [tiers[t]["not_submitted"] - n for t, n in zip(TIERS, chat)], GRID, TEXT),
+                       ("Not submitted, correct in chat", chat, CHAT, TEXT)],
             "Questions with an explanation answer", f"Grades of the {tiers['0']['runs']} runs per tier")
 
 

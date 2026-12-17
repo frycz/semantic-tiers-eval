@@ -1,0 +1,20 @@
+# What the rubric runs that ended without submit_answer wrote in their last message: correct, partial, wrong, or none when there was no answer.
+# These grades do not change any score: such a run counts as wrong in results.json and in every accuracy. They only split the "not submitted" part of the rubric chart and support section 6.4 of summary.md.
+# Same rule as in rubric_grades.yaml. Graded by Claude on 17 December 2026, not regraded by a person.
+
+c2601721: correct  # r01 tier 1 · Meta's conversion tracking broke, orders stable, performance did not drop
+dc0cedf9: wrong  # r02 tier 3 · names the site-wide promotion, but also says Google Brand drove the largest increase
+8c704380: wrong  # r03 tier 1 · blames budget cuts, no measurement change
+47f33a12: none  # r03 tier 1 · hit the tool limit before answering
+694b115c: none  # r04 tier 0 · hit the tool limit before answering
+0e51c82b: partial  # r04 tier 2 · not in the change log, cause unknown, no budget cap
+f8bd87a0: correct  # r04 tier 3 · budget cap, unplanned, not in the change log
+bae0117a: correct  # r04 tier 3 · budget cap, unplanned, not in the change log
+9a9f3d76: correct  # r04 tier 3 · budget cap, unplanned, not in the change log
+fca062ff: correct  # r07 tier 1 · web analytics tracking failure, order volume normal
+1b2537b4: correct  # r07 tier 2 · web analytics outage, order volume normal
+1c920c88: correct  # r07 tier 2 · analytics tagging failure, order volume normal
+edd77498: correct  # r07 tier 2 · analytics outage, order volume normal
+21a4f9b6: correct  # r07 tier 3 · site analytics tag outage, orders unaffected
+1c41e1df: correct  # r07 tier 3 · site analytics tag outage, orders unaffected
+ccbb724a: correct  # r07 tier 3 · site analytics tag outage, orders unaffected
