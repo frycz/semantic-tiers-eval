@@ -1,8 +1,8 @@
 # Does a semantic layer help AI agents write SQL?
 
-I was experimenting with data agents a lot recently. Semantic layers are necessary for the agents to work, that's for sure. What I was more interested in is how different knowledge tiers influence data agent accuracy. Instead of guessig, I ran a small experiment where I and asked the an agent questions while providing access to one or more layers of knowledge: database schema, data dictionary, business definitions and team knowledge. Does a semantic layer help AI agents write SQL?
+I have been experimenting with data agents a lot recently. Semantic layers are necessary for the agents to work, that's for sure. What I was more interested in is how different knowledge tiers influence data agent accuracy. Instead of guessing, I ran a small experiment where I asked an agent questions while providing access to one or more layers of knowledge: database schema, data dictionary, business definitions and team knowledge. Does a semantic layer help AI agents write SQL?
 
-In this experiment, yes, and the type of documentation mattered. An AI agent (Claude Haiku 4.5) answered business questions by writing SQL against a retail warehouse. With the database schema alone, 23% of its answers were correct. Accuracy barely moved with a data dictionary (25%), jumped to 74% once business definitions were added, and reached 87% with team knowledge. The experiment consisted of 432 runs. Its main limitation was that the warehouse was synthetic and that the traps, the documentation, the questions and the answer key shared one author (me:)). The results therefore showed whether an agent applied documented rules, not how much the documentation of a typical company would help.
+In this experiment, yes, and the type of documentation mattered. An AI agent (Claude Haiku 4.5) answered business questions by writing SQL against a retail warehouse. With the database schema alone, 23% of its answers were correct. Accuracy barely moved with a data dictionary (25%), jumped to 74% once business definitions were added, and reached 87% with team knowledge. The experiment consisted of 432 runs. Its main limitation was that the warehouse was synthetic and that the traps, the documentation, the questions and the answer key shared one author (me :)). The results therefore showed whether an agent applied documented rules, not how much the documentation of a typical company would help.
 
 The code, data and logs are in the [semantic-tiers-eval repository](https://github.com/frycz/semantic-tiers-eval). The [full summary](https://github.com/frycz/semantic-tiers-eval/blob/main/results/summary.md) covers the method and all results.
 
@@ -15,14 +15,14 @@ One of the questions was: "How many orders did we get in June 2026?"
 - With the business definitions added, it answered 136,993 in all 3 runs.
 - With the team knowledge added, it answered 136,993 in all 3 runs.
 
-The correct answer was 136,993. The order table stored every checkout attempt, including cancelled orders, orders blocked by the fraud check, and orders placed by staff and QA accounts. The first query counted all of them:
+The correct answer was 136,993. The order table stored every checkout attempt, including cancelled orders, orders blocked by the fraud check, and orders placed by staff and QA accounts. This query counted all of them and returned 146,404:
 
 ```sql
 SELECT count(*) FROM ord_hdr
 WHERE ord_ts >= TIMESTAMP '2026-06-01' AND ord_ts < TIMESTAMP '2026-07-01'
 ```
 
-The second query counted only shipped orders placed by shoppers:
+This one counted only shipped orders placed by shoppers and returned 136,993:
 
 ```sql
 SELECT count(*) FROM ord_hdr o JOIN dim_cust c USING (cust_id)
@@ -34,13 +34,13 @@ Both queries were valid SQL and both returned a plausible number. The wrong resu
 
 ## Experiment setup
 
-In this experiment, "semantic layer" wasnt't a tool but the knowledge needed to query the warehouse correctly: what each table and column contained, how the business calculated its metrics, and what the team knew about past events that affected the numbers, such as tracking outages. The knowledge was delivered as text in the agent's system prompt.
+In this experiment, "semantic layer" wasn't a tool but the knowledge needed to query the warehouse correctly: what each table and column contained, how the business calculated its metrics, and what the team knew about past events that affected the numbers, such as tracking outages. The knowledge was delivered as text in the agent's system prompt.
 
 The documentation was split into four cumulative tiers. Each tier included the ones before it:
 
 - **Tier 0, database schema:** the `CREATE TABLE` statements and nothing else.
 - **Tier 1, data dictionary:** the content of each table and column, units, code values and joins.
-- **Tier 2, business definitions:** default filters, fiscal periods, channel groups, and metrics, most of them with SQL.
+- **Tier 2, business definitions:** default filters, fiscal periods, channel groups, and metrics, some of them with SQL.
 - **Tier 3, team knowledge:** incidents, reporting rules, promotions, experiments and history.
 
 ![Diagram of the four cumulative tiers of documentation: database schema, data dictionary, business definitions and team knowledge](results/charts/semantic-layers.webp)
@@ -60,7 +60,7 @@ The accuracy figures below refer to the 29 automatically graded questions, unles
 
 ![Two charts by documentation tier. Correct answers on questions with a number answer: 23%, 25%, 74% and 87% at tiers 0 to 3. Cost per correct answer: $0.083, $0.102, $0.012 and $0.012](results/charts/accuracy_cost.png)
 
-Accuracy:
+Accuracy, with the 95% interval in brackets:
 
 - **Schema:** 23% (9% to 39%).
 - **Data dictionary added:** 25% (11% to 41%), a gain of 2 points.
@@ -75,7 +75,7 @@ In this experiment, a data dictionary alone barely improved accuracy. The gain w
 
 The dictionary did fix errors about what a column held. One question asked for Google generic search spend in October 2025. With the schema alone, the agent reported 306,311,820,000 in 2 of 3 runs, because the column stored micros. With the dictionary, it reported the correct 306,311.82 in every run.
 
-Most questions also depended on how the business calculated metrics, and the dictionary did not state that. In the June orders example, it explained that status `C` meant cancelled and that account type `QA` meant a test account. It did not say that such orders had to be excluded, and the agent did not exclude them.
+Most questions also depended on how the business calculated metrics, and the dictionary did not explain how. In the June orders example, it explained that status `C` meant cancelled and that account type `QA` meant a test account. It did not say that such orders had to be excluded, and the agent did not exclude them.
 
 ## What did business definitions change?
 
@@ -124,7 +124,7 @@ An explanation that quoted the right definition was therefore not evidence that 
 
 ### Missing last day
 
-The most common error at tiers 2 and 3 was a dropped final day. For a year that ended on 1 February 2026, the agent wrote `ord_ts < '2026-02-01'`, which excluded that day. This explained 14 of the 31 confidently wrong answers at these tiers. The results were close to correct, such as 17.57 instead of 17.52, which made the error hard to notice.
+The most common error at tiers 2 and 3 was a dropped final day. For a year that ended on 1 February 2026, the agent wrote `ord_ts < '2026-02-01'`, which excluded that day. This error explained 14 of the 31 confidently wrong answers at these tiers. The results were close to correct, such as 17.57 instead of 17.52, which made the error hard to notice.
 
 ### No declined answers
 
@@ -132,7 +132,7 @@ The system prompt instructed the agent to submit an empty value when the data co
 
 ## Does more documentation cost more?
 
-Longer prompts did not make correct answers more expensive. The cost per correct answer was $0.083 at tier 0, $0.102 at tier 1, and $0.012 at tiers 2 and 3. Three factors contributed:
+Overall, no. The cost per correct answer rose slightly from $0.083 at tier 0 to $0.102 at tier 1, then fell to $0.012 at tiers 2 and 3. Three factors explain the drop:
 
 - **Higher accuracy:** fewer runs were spent on wrong answers.
 - **Fewer queries:** the mean number of tool calls per run fell from 6.2 at tier 0 to 3.5 at tier 3.
@@ -158,6 +158,6 @@ Within these limits, the experiment supported four conclusions:
 - Documentation did not prevent errors in SQL logic or in date boundaries. These require separate checks.
 - Wrong answers looked the same as correct ones, so a confident answer was not a sign of a correct one.
 
-The main open questions are whether a stronger model needs less documentation, and whether the results hold for questions written independently of the documentation. I hope we will figure that out in the next experiments.
+The main open questions are whether a stronger model needs less documentation, and whether the results hold for questions written independently of the documentation. I hope to answer both in the next experiments.
 
 All 432 graded runs, including every query, are logged in the [repository](https://github.com/frycz/semantic-tiers-eval). Have a look there for more details.
