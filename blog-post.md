@@ -2,7 +2,7 @@
 
 I was experimenting with data agents a lot recently. Semantic layers are necessary for the agents to work, that's for sure. What I was more interested in is how different knowledge tiers influence data agent accuracy. Instead of guessig, I ran a small experiment where I and asked the an agent questions while providing access to one or more layers of knowledge: database schema, data dictionary, business definitions and team knowledge. Does a semantic layer help AI agents write SQL?
 
-In this experiment, yes, and the type of documentation mattered. An AI agent (Claude Haiku 4.5) answered business questions by writing SQL against a retail warehouse. With the database schema alone, 23% of its answers were correct. Adding a data dictionary gave 25%, adding business definitions gave 74%, and adding team knowledge gave 87%. The experiment consisted of 432 runs. Its main limitation was that the warehouse was synthetic and that the traps, the documentation, the questions and the answer key shared one author. The results therefore showed whether an agent applied documented rules, not how much the documentation of a typical company would help.
+In this experiment, yes, and the type of documentation mattered. An AI agent (Claude Haiku 4.5) answered business questions by writing SQL against a retail warehouse. With the database schema alone, 23% of its answers were correct. Accuracy barely moved with a data dictionary (25%), jumped to 74% once business definitions were added, and reached 87% with team knowledge. The experiment consisted of 432 runs. Its main limitation was that the warehouse was synthetic and that the traps, the documentation, the questions and the answer key shared one author (me:)). The results therefore showed whether an agent applied documented rules, not how much the documentation of a typical company would help.
 
 The code, data and logs are in the [semantic-tiers-eval repository](https://github.com/frycz/semantic-tiers-eval). The [full summary](https://github.com/frycz/semantic-tiers-eval/blob/main/results/summary.md) covers the method and all results.
 
@@ -34,7 +34,7 @@ Both queries were valid SQL and both returned a plausible number. The wrong resu
 
 ## Experiment setup
 
-In this experiment, "semantic layer" meant the knowledge, not a tool: what the data meant, how the business counted it, and what the team knew about it. The knowledge was delivered as text in the agent's system prompt. Semantic layer tools that an agent queries instead of writing SQL, such as dbt metrics or Cube, were out of scope.
+In this experiment, "semantic layer" wasnt't a tool but the knowledge needed to query the warehouse correctly: what each table and column contained, how the business calculated its metrics, and what the team knew about past events that affected the numbers, such as tracking outages. The knowledge was delivered as text in the agent's system prompt.
 
 The documentation was split into four cumulative tiers. Each tier included the ones before it:
 
