@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:26:20.036249+00:00",
+  "generated_at": "2026-12-17T15:53:52.209901+00:00",
   "setup": {
     "models": [
       "claude-haiku-4-5"
@@ -763,25 +763,7 @@
         "graded": 3
       }
     },
-    "ROAS means last-click net sales over spend": {
-      "0": {
-        "correct": 0,
-        "graded": 3
-      },
-      "1": {
-        "correct": 0,
-        "graded": 3
-      },
-      "2": {
-        "correct": 3,
-        "graded": 3
-      },
-      "3": {
-        "correct": 3,
-        "graded": 3
-      }
-    },
-    "not the platform's number": {
+    "ROAS means last-click net sales over spend, not the platform's number": {
       "0": {
         "correct": 0,
         "graded": 3
@@ -3536,8 +3518,7 @@
       "answer_type": "number",
       "needs_tier": 2,
       "traps": [
-        "ROAS means last-click net sales over spend",
-        "not the platform's number"
+        "ROAS means last-click net sales over spend, not the platform's number"
       ],
       "gold": 1.0472,
       "trap_value": 4.7922,

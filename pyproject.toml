@@ -3,6 +3,8 @@ name = "semantic-tiers-eval"
 version = "0.1.0"
 description = "How much does a semantic layer help an AI agent that answers business questions with raw SQL? The same agent, four tiers of documentation, one answer key."
 readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-CC-BY-4.0"]
 requires-python = ">=3.12"
 dependencies = [
     "modular-agents==0.1.4",

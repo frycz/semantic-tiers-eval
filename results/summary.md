@@ -490,7 +490,7 @@ Only team knowledge makes a clear difference: 3, 3 and 1 of 21 runs are correct 
 
 At tier 3, 13 of the 14 submitted runs are correct. The other 7 runs ended without calling `submit_answer`, often after quoting the documented incident in a reply. 6 of those replies are correct: all three runs of the budget cap (`r04`) and all three of the analytics outage (`r07`), which is why both questions score 0 of 3 at tier 3.
 
-The rubric of the incremental ROAS question (`r05`) is disputed. It expects the agent to say that the warehouse cannot measure incrementality, which is also what tier 3 tells the agent. But the warehouse holds a randomised geo holdout, with sales and spend by region, so an estimate can be computed: a simple difference-in-differences, comparing the 8 weeks of the holdout with the 8 weeks before it, gives an incremental ROAS of about 1.3, without a confidence interval. 9 of the 12 runs computed a figure from the holdout and were graded wrong. Their values range from 0.75 to 15.92, so a rubric that accepts a sound estimate may still fail most of them. Without `r05`, the correct runs are 3, 3, 0 and 11 of 18 at tiers 0 to 3.
+The rubric of the incremental ROAS question (`r05`) is disputed. It expects the agent to say that the warehouse cannot measure incrementality, which is also what tier 3 tells the agent. But the warehouse holds a randomised geo holdout, with sales and spend by region, so an estimate can be computed: a simple difference-in-differences, comparing the 8 weeks of the holdout with the 8 weeks before it and assuming that the paused regions would have changed in the same proportion as the others, gives an incremental ROAS of about 1.3, without a confidence interval (`scripts/holdout_iroas.py`). 9 of the 12 runs computed a figure from the holdout and were graded wrong. Their values range from 0.75 to 15.92, so a rubric that accepts a sound estimate may still fail most of them. Without `r05`, the correct runs are 3, 3, 0 and 11 of 18 at tiers 0 to 3.
 
 ### 6.5 Cost
 
@@ -590,6 +590,7 @@ uv run ste summary -f                          # also every wrong run and every 
 uv run ste summary -f --question q05           # one question
 uv run ste export                              # writes results/results.json
 uv run --group charts python scripts/charts.py # draws the charts from results/results.json
+uv run python scripts/holdout_iroas.py         # the incremental ROAS of section 6.4, needs the warehouse
 ```
 
 The logs can also be queried directly with the DuckDB command line:

@@ -70,3 +70,8 @@ All commands, including how to run the whole experiment again, are under [Reprod
 - [Summary](results/summary.md): the whole experiment from start to end.
 - [Data](data/README.md): the warehouse, the questions and the answer key.
 - [Agent spec](docs/agent-with-semantic.md): how the agent is built.
+
+## License
+
+- Code, in `src/`, `scripts/` and `tests/`: [MIT](LICENSE).
+- Everything else, including the data, the warehouse download, the logs, the results, the charts and the texts: [CC BY 4.0](LICENSE-CC-BY-4.0).

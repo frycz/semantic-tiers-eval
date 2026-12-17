@@ -223,7 +223,7 @@ questions:
     unit: ratio
     tolerance: 0.005
     tier: 2
-    traps: [ROAS means last-click net sales over spend, not the platform's number]
+    traps: ["ROAS means last-click net sales over spend, not the platform's number"]
     gold_sql: |
       WITH v AS (SELECT o.* FROM ord_hdr o JOIN dim_cust c USING (cust_id) WHERE o.ord_stat = 'S' AND c.cust_typ = 'B2C'),
       r AS (SELECT ord_id, sum(rfnd_amt) / 1.23 AS rfnd_net FROM ord_rfnd GROUP BY ord_id),

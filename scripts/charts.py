@@ -65,10 +65,8 @@ DOCUMENTED = {
         "a market change searched for in our own changes", "answering with an attributed ROAS as if it were incremental"],
 }
 # Two names in questions.yaml for one definition: their runs are counted together.
-SAME_TRAP = {"ROAS means last-click net sales over spend": "ROAS definition",
+SAME_TRAP = {"ROAS means last-click net sales over spend, not the platform's number": "ROAS definition",
              "platform ROAS means the platform's reported value over spend": "platform ROAS definition"}
-# The second half of q11's ROAS trap, which YAML splits at the comma. Its runs are already counted in "ROAS definition".
-SPLIT_REST = "not the platform's number"
 
 
 def set_theme(name):
@@ -182,8 +180,6 @@ def traps(results):
     rubric_traps = {t for q in results["questions"] if q["id"].startswith("r") for t in q["traps"]}
     cells = {}
     for trap, by_tier in results["by_trap"].items():
-        if trap == SPLIT_REST:
-            continue
         cell = cells.setdefault(SAME_TRAP.get(trap, trap), {t: {"correct": 0, "graded": 0} for t in TIERS})
         for t in TIERS:
             for k in cell[t]:
