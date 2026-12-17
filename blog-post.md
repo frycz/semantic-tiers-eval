@@ -60,7 +60,7 @@ The accuracy figures below refer to the 29 automatically graded questions, unles
 
 ![Two charts by documentation tier. Correct answers on questions with a number answer: 23%, 25%, 74% and 87% at tiers 0 to 3. Cost per correct answer: $0.083, $0.102, $0.012 and $0.012](results/charts/accuracy_cost.png)
 
-Accuracy with 95% bootstrap intervals:
+Accuracy:
 
 - **Schema:** 23% (9% to 39%).
 - **Data dictionary added:** 25% (11% to 41%), a gain of 2 points.
@@ -75,7 +75,7 @@ In this experiment, a data dictionary alone barely improved accuracy. The gain w
 
 The dictionary did fix errors about what a column held. One question asked for Google generic search spend in October 2025. With the schema alone, the agent reported 306,311,820,000 in 2 of 3 runs, because the column stored micros. With the dictionary, it reported the correct 306,311.82 in every run.
 
-Most questions also depended on how the business counted, and the dictionary did not state that. In the June orders example, it explained that status `C` meant cancelled and that account type `QA` meant a test account. It did not say that such orders had to be excluded, and the agent did not exclude them.
+Most questions also depended on how the business calculated metrics, and the dictionary did not state that. In the June orders example, it explained that status `C` meant cancelled and that account type `QA` meant a test account. It did not say that such orders had to be excluded, and the agent did not exclude them.
 
 ## What did business definitions change?
 
@@ -87,7 +87,7 @@ valid_order:
   sql: ord_hdr.ord_stat = 'S' AND dim_cust.cust_typ = 'B2C'
 ```
 
-The dictionary described the two columns. The definition turned that description into a rule, and the agent applied the rule.
+The dictionary described the two columns. The definition turned that description into a rule, and the agent applied it.
 
 The same pattern appeared with duplicated spend data. The dictionary stated that reloaded days had one row per load and that the latest load was current. The agent still did not answer the affected question correctly until tier 2 stated the deduplication as a default filter.
 
@@ -154,10 +154,10 @@ Priced as if they had been cached, tiers 0 and 1 would have cost about $0.050 an
 Within these limits, the experiment supported four conclusions:
 
 - Descriptions of columns were not enough. Accuracy rose when the documentation stated rules: which rows to exclude, which periods to use and how to calculate each metric.
-- Knowledge that existed in no table, such as incidents and reporting rules, changed official figures and had to be written down for the agent to use it.
+- Knowledge that didn't exist in any table, such as incidents and reporting rules, changed official figures and had to be written down for the agent to use it.
 - Documentation did not prevent errors in SQL logic or in date boundaries. These require separate checks.
 - Wrong answers looked the same as correct ones, so a confident answer was not a sign of a correct one.
 
-The main open questions are whether a stronger model needs less documentation, and whether the results hold for questions written independently of the documentation.
+The main open questions are whether a stronger model needs less documentation, and whether the results hold for questions written independently of the documentation. I hope we will figure that out in the next experiments.
 
-All 432 graded runs, including every query, are logged in the [repository](https://github.com/frycz/semantic-tiers-eval). The results can be recalculated from the logs without an API key.
+All 432 graded runs, including every query, are logged in the [repository](https://github.com/frycz/semantic-tiers-eval). Have a look there for more details.
